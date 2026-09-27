@@ -79,6 +79,7 @@ button.secondary{background:transparent;color:var(--sky);border:1.5px solid var(
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
 <script src="shared.js"></script>
 <script>
 // firebaseConfig / firebase.initializeApp / auth / db come from shared.js,
@@ -270,16 +271,19 @@ async function submitPicture() {
     var data = await res.json();
     if (!data.secure_url) throw new Error((data.error && data.error.message) || 'Upload failed');
 
-    // status is always 'pending_review' here AND enforced again by
-    // firestore.rules — a client cannot submit itself pre-accepted.
-    await db.collection('submissions').add({
-      uploaderId: currentUploaderId,
+    // FIXED — this used to write straight to db.collection('submissions')
+    // from the browser. imageHash was captured but nothing ever checked
+    // it against anything, so two uploads of the same picture just sat
+    // there as two separate "possible duplicates" until an admin noticed
+    // by eye. submitPicture (Cloud Function) checks the hash against
+    // every existing submission before creating this one — a real
+    // check, not a recorded-but-unused field.
+    var submitPictureFn = firebase.functions().httpsCallable('submitPicture');
+    await submitPictureFn({
       imageUrl: data.secure_url,
       imageHash: data.etag || null,
       category: category,
-      subcategory: subcategory,
-      status: 'pending_review',
-      submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+      subcategory: subcategory
     });
 
     statusEl.textContent = '✓ Submitted — waiting for review.';
@@ -291,7 +295,9 @@ async function submitPicture() {
     document.getElementById('subSelect').classList.add('hidden');
     setTimeout(function () { statusEl.textContent = ''; loadRecent(); }, 1500);
   } catch (e) {
-    statusEl.textContent = 'Could not submit: ' + e.message;
+    statusEl.textContent = e.code === 'already-exists'
+      ? '⚠️ This exact picture has already been submitted — pick a different one.'
+      : 'Could not submit: ' + e.message;
     statusEl.style.color = 'var(--danger)';
     btn.disabled = false;
   }

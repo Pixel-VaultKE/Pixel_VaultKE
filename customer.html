@@ -101,6 +101,27 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 #miniCartBar .count{color:var(--muted);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700}
 #miniCartBar .amount{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.5px}
 #miniCartBar button{width:auto;padding:11px 20px;font-size:0.85rem}
+
+/* Catalog category list — the actual shop-category picker. Rows are
+   visible and clickable immediately: no accordion, no tap-to-reveal,
+   no separate container hiding the count. Name + count + arrow, done. */
+.catList{display:flex;flex-direction:column;gap:8px}
+.catRow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 16px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:var(--radius-sm);cursor:pointer;
+  transition:border-color .15s var(--ease),transform .12s var(--ease),background .15s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.catRow:active{transform:scale(0.98);background:#26262d}
+.catRow:hover{border-color:var(--hot)}
+.catRowName{font-family:'Bebas Neue',sans-serif;letter-spacing:0.5px;font-size:1.08rem;color:var(--text);flex:1;text-transform:uppercase;line-height:1.15}
+.catRowCount{color:var(--gold);font-size:0.78rem;font-weight:800;white-space:nowrap}
+.catRowArrow{color:var(--muted);font-size:1.3rem;line-height:1;flex-shrink:0}
+.catBackLink{display:inline-block;color:var(--sky);font-size:0.85rem;text-decoration:none;margin:-4px 0 14px;font-weight:600}
+.catBackLink:active{opacity:0.7}
+.catDetailHeader{font-family:'Bebas Neue',sans-serif;letter-spacing:0.5px;font-size:1.3rem;padding:0 0 12px;color:var(--text);text-transform:uppercase}
+.catDetailHeader .cnt{color:var(--muted);font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0;text-transform:none;margin-left:6px}
 </style>
 </head>
 <body>
@@ -513,57 +534,90 @@ function renderFeaturedServices() {
   }).join('');
 }
 
-var expandedCategory = null;
+// Which category the customer has tapped into, or null for the
+// top-level category list. This is the ONLY state driving what
+// #catalogList shows — no hidden/collapsed containers anywhere.
+var selectedCategory = null;
 
 function renderCatalogGrid(searchTerm) {
   var box = document.getElementById('catalogList');
   var term = (searchTerm || '').trim().toLowerCase();
+  var backLink = '<a href="#" class="catBackLink" onclick="clearCategorySelection();return false;">‹ All Categories</a>';
 
   if (term) {
-    // SEARCH MODE — this is the actual "picker" experience: type what you
-    // want, see it, tap it. Flat across every category, no browsing
-    // required, no wondering which bucket a design lives in.
+    // SEARCH MODE — type what you want, see it, tap it. If the customer
+    // is already inside a category, search stays scoped to it; from the
+    // top-level list, search runs across everything.
+    var catsToSearch = selectedCategory ? [selectedCategory] : catalogCategoryOrder;
     var matches = [];
-    catalogCategoryOrder.forEach(function (cat) {
-      catalogByCategory[cat].forEach(function (item) {
+    catsToSearch.forEach(function (cat) {
+      (catalogByCategory[cat] || []).forEach(function (item) {
         if (item.name.toLowerCase().indexOf(term) !== -1) matches.push(item);
       });
     });
+    var scopeLabel = selectedCategory ? ' in ' + text(selectedCategory) : '';
+    var scopedBack = selectedCategory ? backLink : '';
     if (matches.length === 0) {
-      box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px 0">No stickers match "' + text(searchTerm) + '" — try a different word, or send us a WhatsApp message and we\'ll check.</p>';
+      box.innerHTML = scopedBack + '<p style="color:var(--muted);text-align:center;padding:16px 0">No stickers match "' + text(searchTerm) + '"' + scopeLabel + ' — try a different word, or send us a WhatsApp message and we\'ll check.</p>';
       return;
     }
-    box.innerHTML = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + ' — tap to add.</p>' +
+    box.innerHTML = scopedBack +
+      '<p style="color:var(--muted);font-size:0.78rem;margin:8px 0 12px">' + matches.length + ' match' + (matches.length === 1 ? '' : 'es') + scopeLabel + ' — tap to add.</p>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + matches.map(function (i) { return i.html; }).join('') + '</div>';
     return;
   }
 
-  // BROWSE MODE (nothing searched yet) — collapsed category buckets, not
-  // a wall of every product at once. Tap a bucket to open just that one.
-  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Know what you want? Search above ☝️ — or tap a category to browse.</p>';
-  html += '<div style="display:flex;flex-direction:column;gap:8px">';
-  catalogCategoryOrder.forEach(function (cat, catIndex) {
-    var items = catalogByCategory[cat];
-    var isOpen = expandedCategory === cat;
-    html += '<div style="border-bottom:1px solid var(--line)">';
-    html += '<div onclick="toggleCatalogCategory(' + catIndex + ')" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer">';
-    html += '<span style="font-family:\'Bebas Neue\',sans-serif;letter-spacing:0.5px;font-size:1rem">' + text(cat) + '</span>';
-    html += '<span style="color:var(--muted);font-size:0.78rem">' + items.length + ' design' + (items.length === 1 ? '' : 's') + ' ' + (isOpen ? '▾' : '▸') + '</span>';
-    html += '</div>';
-    if (isOpen) {
-      html += '<div style="padding:0 10px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + items.map(function (i) { return i.html; }).join('') + '</div>';
+  if (selectedCategory) {
+    // CATEGORY DETAIL — the customer tapped a category; show only its
+    // products, with the count restated and a clear way back out.
+    var items = catalogByCategory[selectedCategory] || [];
+    var headerHtml = '<div class="catDetailHeader">' + text(selectedCategory) +
+      '<span class="cnt">— ' + items.length + ' design' + (items.length === 1 ? '' : 's') + '</span></div>';
+    if (items.length === 0) {
+      box.innerHTML = backLink + headerHtml + '<p style="color:var(--muted);text-align:center;padding:16px 0">No designs in this category yet — check back soon, or send us a WhatsApp message and we\'ll sort you out.</p>';
+      return;
     }
-    html += '</div>';
+    box.innerHTML = backLink + headerHtml +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + items.map(function (i) { return i.html; }).join('') + '</div>';
+    return;
+  }
+
+  // TOP-LEVEL VIEW — every category listed as an obvious, clickable row
+  // with its real design count right on it. This is the whole point of
+  // the redesign: no card to tap open before you can even see what's in
+  // it, no hidden container — the category and its count ARE the row.
+  if (catalogCategoryOrder.length === 0) {
+    box.innerHTML = '<p style="color:#888">Catalog coming soon — contact us directly for pricing.</p>';
+    return;
+  }
+  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Tap a category to browse, or search above ☝️</p>';
+  html += '<div class="catList">';
+  catalogCategoryOrder.forEach(function (cat) {
+    var count = (catalogByCategory[cat] || []).length;
+    html += '<div class="catRow" onclick="selectCategory(\'' + cat.replace(/'/g, "\\'") + '\')">' +
+      '<span class="catRowName">' + text(cat) + '</span>' +
+      '<span class="catRowCount">' + count + ' design' + (count === 1 ? '' : 's') + '</span>' +
+      '<span class="catRowArrow">›</span>' +
+    '</div>';
   });
   html += '</div>';
   box.innerHTML = html;
 }
 
-function toggleCatalogCategory(catIndex) {
-  var cat = catalogCategoryOrder[catIndex];
-  if (cat === undefined) return;
-  expandedCategory = (expandedCategory === cat) ? null : cat;
-  renderCatalogGrid(document.getElementById('catalogSearch').value);
+function selectCategory(cat) {
+  selectedCategory = cat;
+  var searchInput = document.getElementById('catalogSearch');
+  if (searchInput) searchInput.value = '';
+  renderCatalogGrid('');
+  var box = document.getElementById('catalogList');
+  if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearCategorySelection() {
+  selectedCategory = null;
+  var searchInput = document.getElementById('catalogSearch');
+  if (searchInput) searchInput.value = '';
+  renderCatalogGrid('');
 }
 
 function filterCatalog(searchTerm) {
@@ -1074,9 +1128,19 @@ async function submitOrder(){
     log('FAIL: ' + e.code + ' — ' + e.message);
     msg.className = 'error';
     var waLink = '<a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20my%20order%20wouldn%27t%20submit%20on%20the%20website" style="color:var(--whatsapp);font-weight:bold">message us on WhatsApp</a>';
-    msg.innerHTML = e.code === 'unavailable'
-      ? 'Could not reach the server. Check your connection and tap Place Order again — or ' + waLink + '.'
-      : 'Something went wrong — please tap Place Order again. If it keeps failing, ' + waLink + '.';
+    // Cloud Functions errors thrown as HttpsError (functions/index.js)
+    // carry a message written specifically to be shown to the customer —
+    // "one of your cart items is no longer available", "enter a valid
+    // name", etc. Discarding that and always showing the same generic
+    // line (the old behavior) meant a real, specific, fixable reason was
+    // being thrown away every single time, for customer and admin alike.
+    if (e.code === 'unavailable') {
+      msg.innerHTML = 'Could not reach the server. Check your connection and tap Place Order again — or ' + waLink + '.';
+    } else if (e.message && e.code !== 'internal' && !/^internal$/i.test(e.message)) {
+      msg.innerHTML = escapeHtml(e.message) + ' If this keeps happening, ' + waLink + '.';
+    } else {
+      msg.innerHTML = 'Something went wrong — please tap Place Order again. If it keeps failing, ' + waLink + '.';
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = 'Place Order';

@@ -260,12 +260,15 @@ exports.reviewApplication = functions.https.onCall(async (data, context) => {
       displayName: appData.applicantName,
       password: Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
     });
-    // No password is communicated here on purpose — the approved
-    // applicant resets their own via the standard Firebase "forgot
-    // password" flow before their first login, so nobody ever has to
-    // hand a raw password to anyone over WhatsApp or SMS.
-    await admin.auth().generatePasswordResetLink(appData.email);
   }
+  // FIXED — this line generated a real, working password-reset link and
+  // then threw it away. generatePasswordResetLink() only returns a URL
+  // string; it does not send an email on its own, no matter what the
+  // old comment here claimed. Every approved uploader had a login that
+  // existed but no way to actually discover it. Returned below instead,
+  // so admin.html can show it and you send it the same way everything
+  // else in this app gets communicated — WhatsApp, not email.
+  const resetLink = await admin.auth().generatePasswordResetLink(appData.email);
 
   const uploaderRef = db.collection('uploaders').doc(userRecord.uid);
   await uploaderRef.set({
@@ -290,7 +293,7 @@ exports.reviewApplication = functions.https.onCall(async (data, context) => {
     reviewNotes: notes
   });
 
-  return { status: 'approved', uploaderId: userRecord.uid };
+  return { status: 'approved', uploaderId: userRecord.uid, resetLink: resetLink };
 });
 
 /**
@@ -448,4 +451,55 @@ exports.reviewSubmission = functions.https.onCall(async (data, context) => {
     });
     return { status: 'accepted', amountEarned: rate, productId: productRef.id };
   });
+});
+
+/**
+ * submitPicture — the ONLY way a picture actually becomes a submission
+ * record. uploader.html was writing straight to Firestore before this,
+ * which meant the imageHash it captured from Cloudinary was recorded
+ * but never actually checked against anything — every "possible
+ * duplicate" was invisible until an admin happened to notice it by eye
+ * during review. This function is what makes that check real: it looks
+ * for an existing submission with the same hash BEFORE creating a new
+ * one, which a Firestore rule alone can't do (rules can't compare a new
+ * document against the content of other existing documents).
+ */
+exports.submitPicture = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'Sign in required.');
+  }
+
+  const uploaderId = context.auth.uid; // never trust a client-sent uploaderId — this is the caller's own verified identity
+  const uploaderSnap = await db.collection('uploaders').doc(uploaderId).get();
+  if (!uploaderSnap.exists || uploaderSnap.data().status !== 'active') {
+    throw new functions.https.HttpsError('permission-denied', 'Your uploader account is not active.');
+  }
+
+  const imageUrl = typeof data.imageUrl === 'string' ? data.imageUrl : null;
+  const imageHash = typeof data.imageHash === 'string' ? data.imageHash : null;
+  const category = typeof data.category === 'string' ? data.category : null;
+  const subcategory = typeof data.subcategory === 'string' ? data.subcategory : null;
+
+  if (!imageUrl || !category) {
+    throw new functions.https.HttpsError('invalid-argument', 'imageUrl and category are required.');
+  }
+
+  if (imageHash) {
+    const dupeCheck = await db.collection('submissions').where('imageHash', '==', imageHash).limit(1).get();
+    if (!dupeCheck.empty) {
+      throw new functions.https.HttpsError('already-exists', 'This exact image has already been submitted.');
+    }
+  }
+
+  const subRef = await db.collection('submissions').add({
+    uploaderId: uploaderId,
+    imageUrl: imageUrl,
+    imageHash: imageHash,
+    category: category,
+    subcategory: subcategory,
+    status: 'pending_review',
+    submittedAt: admin.firestore.FieldValue.serverTimestamp()
+  });
+
+  return { submissionId: subRef.id };
 });

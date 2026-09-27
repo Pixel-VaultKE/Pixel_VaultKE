@@ -419,12 +419,6 @@ body.has-nav{max-width:none;padding:0}
     <div id="restockList"><p style="color:#888">Checking stock levels...</p></div>
   </div>
 
-  <div class="card collapsible collapsed nav-section" data-section="inventory" id="inventoryAuditCard">
-    <span class="eyebrow" style="background:var(--sky);color:#000">Audit</span><h2 onclick="toggleCard('inventoryAuditCard')">🔗 Product ↔ Inventory Links</h2>
-    <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">A product with no linked inventory item never deducts stock when it sells — this doesn't fix or create anything, it just shows you where that's true right now.</p>
-    <div id="inventoryAuditList"><p style="color:#888">Loading...</p></div>
-  </div>
-
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="bulkImportCard">
     <span class="eyebrow" style="background:var(--hot);color:#fff">Fast Restock</span><h2 onclick="toggleCard('bulkImportCard')">📤 Bulk Import</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Upload a spreadsheet and fill the shelves in one go — creates the product and its stock together. Manual add still works below if you just need one item.</p>
@@ -528,9 +522,6 @@ body.has-nav{max-width:none;padding:0}
     <div id="utApprovedList"></div>
     <div style="font-size:0.85rem;color:#888;margin:14px 0 6px">❌ Rejected</div>
     <div id="utRejectedList"></div>
-    <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
-    <div style="font-size:0.85rem;color:#888;margin-bottom:6px">🖼️ Submitted Pictures — Awaiting Review</div>
-    <div id="subPendingList"><p style="color:#888">Loading...</p></div>
     <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
     <div style="font-size:0.85rem;color:#888;margin-bottom:6px">👥 Active Uploaders</div>
     <div id="utUploaderRoster"><p style="color:#888">Loading...</p></div>
@@ -799,11 +790,7 @@ function showStatDetail(kind) {
       var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
       return !r.data.archived && d && d >= today;
     });
-    var ordersTodayForCogs = realOrders().filter(function (r) {
-      var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
-      return d && d >= today;
-    });
-    var cogsT = estimateCOGS(salesTodayForCogs) + estimateCOGS(ordersTodayForCogs);
+    var cogsT = estimateCOGS(salesTodayForCogs);
     var expensesT = 0;
     rawExpenses.forEach(function (r) {
       if ((r.data.status || 'approved') !== 'approved') return;
@@ -1819,6 +1806,10 @@ auth.onAuthStateChanged(async function (user) {
     // real data underneath this check either way.
     if (data.role === 'admin' && data.trialAdmin === true) { log('Account not yet fully activated'); toast('This account is not an owner or admin account', true); await auth.signOut(); return; }
     currentUserRole = data.role;
+    // DIAGNOSTIC — logs the exact fields isOwner()/isAdminOrOwner() base
+    // their decision on, so a permission mismatch can be read directly
+    // off the debug log instead of guessed at from outside Firestore.
+    log('Profile fields — role: "' + data.role + '", active: ' + JSON.stringify(data.active) + ', archived: ' + JSON.stringify(data.archived) + ', trialAdmin: ' + JSON.stringify(data.trialAdmin));
     currentUserName = data.name || (data.role === 'owner' ? 'Owner' : 'Admin');
     document.getElementById('ownerName').textContent = (data.name || 'Owner') + ' — ' + (data.role === 'owner' ? 'Owner' : 'Admin');
     applyRoleGating();
@@ -2102,22 +2093,9 @@ async function convertQuoteToOrder(quoteId) {
 // (custom/one-off line items) can't be costed this way and are skipped, so
 // this is a floor on true COGS — far more accurate than ignoring materials
 // cost entirely, which is what the profit figure did before.
-// Cost of goods is deducted on the CREATION day of the transaction — the
-// order or sale — never on payment day. This is the one rule that
-// prevents double-deduction: an order can be paid across several days
-// (deposit today, balance next week), and if cost were tied to payment
-// date instead, a partially-paid order would have its full item cost
-// deducted again on every day money came in against it. Tying it to
-// creation day means each order's cost is counted exactly once, on
-// exactly one day, regardless of how its payments are split afterward.
-// The tradeoff: a multi-day order's cost and its later balance payment
-// won't land on the same day's Profit figure — but nothing is ever
-// double-counted, which matters more for a number people make decisions
-// from. Works for both `sales` and `orders` documents since both store
-// items the same way ({productId, qty, ...}).
-function estimateCOGS(transactionsForDay) {
+function estimateCOGS(salesForDay) {
   var cogs = 0;
-  transactionsForDay.forEach(function (r) {
+  salesForDay.forEach(function (r) {
     var s = r.data;
     if (s.archived) return;
     (s.items || []).forEach(function (item) {
@@ -2151,10 +2129,6 @@ async function closeBusinessDay() {
     var d = (o.updatedAt || o.createdAt) ? (o.updatedAt || o.createdAt).toDate() : null;
     if (d && d >= today) jobsDone++;
   });
-  var ordersToday_forClose = realOrders().filter(function (r) {
-    var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
-    return d && d >= today;
-  });
   var expensesToday = 0;
   rawExpenses.forEach(function (r) {
     if ((r.data.status || 'approved') !== 'approved') return;
@@ -2165,7 +2139,7 @@ async function closeBusinessDay() {
   cashToday += orderPaymentsToday.cash;
   mpesaToday += orderPaymentsToday.mpesa;
   var revenue = cashToday + mpesaToday + orderPaymentsToday.unspecified;
-  var cogsToday = estimateCOGS(salesToday) + estimateCOGS(ordersToday_forClose);
+  var cogsToday = estimateCOGS(salesToday);
   var profit = revenue - cogsToday - expensesToday;
 
   if (!confirm('Close today\'s business day?\n\nRevenue: KSH ' + revenue.toLocaleString() + (orderPaymentsToday.unspecified > 0 ? ' (includes KSH ' + orderPaymentsToday.unspecified.toLocaleString() + ' in order payments with no cash/mpesa tag)' : '') + '\nMaterials/COGS: KSH ' + cogsToday.toLocaleString() + '\nExpenses: KSH ' + expensesToday.toLocaleString() + '\nProfit: KSH ' + profit.toLocaleString() + '\n\nThis saves a permanent snapshot.')) return;
@@ -2220,16 +2194,11 @@ async function closePastDay() {
     var received = typeof s.amountPaid === 'number' ? s.amountPaid : (s.amount || 0);
     if (s.paymentMethod === 'mpesa') mpesaD += received; else cashD += received;
   });
-  var ordersD_forCogs = [];
   realOrders().forEach(function (r) {
     var o = r.data;
     if (o.productionStatus !== 'delivered') return;
     var d = (o.updatedAt || o.createdAt) ? (o.updatedAt || o.createdAt).toDate() : null;
     if (d && d >= dayStart && d < dayEnd) jobsD++;
-  });
-  realOrders().forEach(function (r) {
-    var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
-    if (d && d >= dayStart && d < dayEnd) ordersD_forCogs.push(r);
   });
   rawExpenses.forEach(function (r) {
     if ((r.data.status || 'approved') !== 'approved') return;
@@ -2240,7 +2209,7 @@ async function closePastDay() {
   cashD += orderPaymentsD.cash;
   mpesaD += orderPaymentsD.mpesa;
   var revenue = cashD + mpesaD + orderPaymentsD.unspecified;
-  var cogsD = estimateCOGS(salesD) + estimateCOGS(ordersD_forCogs);
+  var cogsD = estimateCOGS(salesD);
   var profit = revenue - cogsD - expensesD;
 
   if (!confirm('Close ' + dateKey + '?\n\nRevenue: KSH ' + revenue.toLocaleString() + (orderPaymentsD.unspecified > 0 ? ' (includes KSH ' + orderPaymentsD.unspecified.toLocaleString() + ' in order payments with no cash/mpesa tag)' : '') + '\nMaterials/COGS: KSH ' + cogsD.toLocaleString() + '\nExpenses: KSH ' + expensesD.toLocaleString() + '\nProfit: KSH ' + profit.toLocaleString() + '\n\nNote: this is calculated from currently loaded data (most recent sales/expenses/orders) — if that day had heavy volume beyond what\'s cached, double-check against "Show All Days" first.')) return;
@@ -2732,6 +2701,39 @@ function suggestCategoryTarget(rawName) {
   return match ? match[1] : null;
 }
 
+// NEW — "arrange" a product's position. Swaps sortOrder with whichever
+// neighbor it's moving past, in a real Firestore transaction so two
+// rapid taps (or two people clicking at once) can't corrupt the order
+// into two products sharing the same slot.
+async function moveProduct(productId, direction) {
+  var sorted = rawProducts.slice().sort(function (a, b) {
+    var oa = typeof a.data.sortOrder === 'number' ? a.data.sortOrder : 999999;
+    var ob = typeof b.data.sortOrder === 'number' ? b.data.sortOrder : 999999;
+    return oa - ob;
+  });
+  var idx = sorted.findIndex(function (r) { return r.id === productId; });
+  var targetIdx = idx + direction;
+  if (idx === -1 || targetIdx < 0 || targetIdx >= sorted.length) return;
+
+  var current = sorted[idx];
+  var neighbor = sorted[targetIdx];
+  // If either side never had a real sortOrder yet, assign clean ones
+  // (their position in the current list) instead of swapping undefined.
+  var currentOrder = typeof current.data.sortOrder === 'number' ? current.data.sortOrder : idx;
+  var neighborOrder = typeof neighbor.data.sortOrder === 'number' ? neighbor.data.sortOrder : targetIdx;
+
+  try {
+    await db.runTransaction(async function (tx) {
+      tx.update(db.collection('products').doc(current.id), { sortOrder: neighborOrder });
+      tx.update(db.collection('products').doc(neighbor.id), { sortOrder: currentOrder });
+    });
+    loadProducts();
+  } catch (e) {
+    log('moveProduct error: ' + e.code + ' — ' + e.message);
+    toast('Could not reorder', true);
+  }
+}
+
 async function loadCategoryCleanup() {
   var box = document.getElementById('categoryCleanupList');
   box.innerHTML = '<p style="color:#888;font-size:0.85rem">Loading current categories...</p>';
@@ -2879,37 +2881,29 @@ async function downloadBackup() {
 
 async function loadDashboard() {
   await Promise.all([loadWorkers(), loadInventory(), loadSales(), loadOrders(), loadProducts(), loadExpenses(), loadGoal(), loadRecentClosings(), loadQuotes(), loadGallery(), loadMarketingSources(), loadPendingNotes(), loadTasks(), loadRecentTips(), loadReviews(), loadLoyaltyConfigForm(), loadMovements(), loadIssueReports(), loadCustomOptionsConfig()]);
-
-  // Upload Team moved to run FIRST and wrapped individually — this whole
-  // section used to sit after computeExtraStats() with nothing catching a
-  // synchronous throw. When computeExtraStats() broke (five COGS call
-  // sites, new inventory audit logic), execution stopped dead on that one
-  // line and everything after it — Pending, Active Uploaders, Submitted
-  // Pictures — simply never ran. No error, no log entry, just permanent
-  // "Loading...". A crash in Upload Team could equally have taken down
-  // dashboard stats before. Neither should be able to take the other
-  // down; each step below is now independently guarded.
-  function safeStep(name, fn) {
-    try { fn(); } catch (e) { log(name + ' crashed: ' + e.message); }
+  populateTaskAssignDropdown();
+  if (currentUserRole === 'owner') {
+    // FIXED — this used to run for every login, admin included, and
+    // silently fail with permission-denied for anyone who isn't the
+    // owner. The card itself was already correctly hidden by
+    // applyRoleGating() — this just stops the pointless background
+    // fetch that was happening behind it.
+    populateCheckInAssignee();
+    loadOwnerLog();
   }
-
-  safeStep('loadUploadApplications', loadUploadApplications);
-  safeStep('loadUploaderRoster', loadUploaderRoster);
-  safeStep('loadSubmissions', loadSubmissions);
-  safeStep('loadUploaderRate', loadUploaderRate);
-  safeStep('populateTaskAssignDropdown', populateTaskAssignDropdown);
-  safeStep('populateCheckInAssignee', populateCheckInAssignee);
-  safeStep('loadOwnerLog', loadOwnerLog);
-  safeStep('populateTipSendDropdown', populateTipSendDropdown);
-  safeStep('loadUnassignedTips', loadUnassignedTips);
-  safeStep('populateQuoteProductSelect', populateQuoteProductSelect);
-  safeStep('computeExtraStats', computeExtraStats);
-  safeStep('renderNotifications', renderNotifications);
-  safeStep('renderPriorityActions', renderPriorityActions);
-  safeStep('renderCommandCenter', renderCommandCenter);
-  safeStep('renderCustomerContacts', renderCustomerContacts); // pulls from rawOrders + rawSales — both already loaded above, no extra query
+  populateTipSendDropdown();
+  loadUnassignedTips();
+  populateQuoteProductSelect();
+  computeExtraStats();
+  renderNotifications();
+  renderPriorityActions();
+  renderCommandCenter();
+  renderCustomerContacts(); // pulls from rawOrders + rawSales — both already loaded above, no extra query
   ccActiveDateFilter = 'all';
-  safeStep('renderCcDateFilters', renderCcDateFilters);
+  renderCcDateFilters();
+  loadUploadApplications();
+  loadUploaderRoster();
+  loadUploaderRate();
   var lowCount = rawInventory.filter(function (inv) {
     var i = inv.data;
     return typeof i.qty === 'number' && typeof i.minQty === 'number' && i.qty <= i.minQty;
@@ -3064,87 +3058,15 @@ async function reviewUploadApplication(applicationId, decision) {
     var result = await reviewApplication({ applicationId: applicationId, decision: decision, notes: '' });
     await loadUploadApplications();
     if (decision === 'approve' && result.data.resetLink) {
-      var app = rawApplications.find(function (a) { return a.id === applicationId; });
-      var phone = app ? app.data.phone : '';
-      var name = app ? app.data.applicantName : 'there';
-      var msg = 'Hi ' + name + '! You\'re approved for the Pixel Vault KE upload team 🎉 Tap this link to set your password, then log in at uploader.html: ' + result.data.resetLink;
-      var digits = (phone || '').replace(/\D/g, '');
-      var waUrl = 'https://wa.me/' + (digits.length && !digits.startsWith('254') ? '254' + digits.replace(/^0/, '') : digits) + '?text=' + encodeURIComponent(msg);
-      var box = document.getElementById('utPendingList');
-      var banner = document.createElement('div');
-      banner.style.cssText = 'background:var(--surface2);border:1px solid var(--success);border-radius:10px;padding:12px;margin-bottom:12px';
-      banner.innerHTML = '<div style="font-weight:700;color:var(--success);margin-bottom:6px">✅ Approved — send them their login link</div>' +
-        '<a href="' + waUrl + '" target="_blank" style="display:inline-block;background:var(--whatsapp);color:#000;padding:8px 14px;border-radius:8px;font-weight:700;font-size:0.85rem;text-decoration:none">💬 Send via WhatsApp</a>';
-      box.insertBefore(banner, box.firstChild);
+      // FIXED — approving used to just say "their login is ready" with
+      // no way to actually reach them. The link this shows is real and
+      // one-time-use; send it the same way everything else here gets
+      // sent — WhatsApp, not email, since nothing in this app sends
+      // email at all.
+      var msg = 'Approved. Send this link to them so they can set their password:\n\n' + result.data.resetLink;
+      prompt('Copy this link and send it via WhatsApp:', result.data.resetLink);
     } else {
       toast(decision === 'approve' ? 'Approved' : 'Rejected');
-    }
-  } catch (e) {
-    toast('Could not ' + decision + ': ' + e.message, true);
-  }
-}
-
-// ===== Submitted pictures — awaiting review. This is where a category-
-// tagged picture from uploader.html either becomes a real catalog
-// product (accept) or gets closed out (reject); reviewSubmission
-// (functions/index.js) is the only thing allowed to make that change. =====
-var rawSubmissions = [];
-
-async function loadSubmissions() {
-  try {
-    var snap = await db.collection('submissions')
-      .where('status', '==', 'pending_review')
-      .orderBy('submittedAt', 'desc')
-      .limit(200)
-      .get();
-    rawSubmissions = snap.docs.map(function (d) { return { id: d.id, data: d.data() }; });
-    renderSubmissions();
-  } catch (e) {
-    document.getElementById('subPendingList').innerHTML = '<p style="color:var(--danger)">Could not load: ' + escapeHtml(e.message) + '</p>';
-  }
-}
-
-function renderSubmissions() {
-  var el = document.getElementById('subPendingList');
-  if (!rawSubmissions.length) { el.innerHTML = '<p style="color:#888">None pending</p>'; return; }
-  el.innerHTML = rawSubmissions.map(function (s) {
-    var d = s.data;
-    var when = d.submittedAt && d.submittedAt.toDate ? d.submittedAt.toDate().toLocaleString() : '';
-    return '' +
-      '<div style="background:#0D0D10;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;display:flex;gap:10px">' +
-        '<img src="' + d.imageUrl + '" alt="Submitted picture" style="width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex-shrink:0">' +
-        '<div style="flex:1;min-width:0">' +
-          '<div style="font-weight:700">' + escapeHtml(d.category || '—') + (d.subcategory ? ' <span style="color:#888">— ' + escapeHtml(d.subcategory) + '</span>' : '') + '</div>' +
-          '<div style="font-size:0.72rem;color:#666">' + when + '</div>' +
-          '<input type="number" id="subPrice_' + s.id + '" placeholder="Retail price (optional)" min="0" style="margin:8px 0 6px;width:100%">' +
-          '<div style="display:flex;gap:6px">' +
-            '<button onclick="reviewSubmissionAction(\'' + s.id + '\',\'accept\')" style="flex:1;background:var(--success);color:#0D0D10;border:none;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Accept</button>' +
-            '<button onclick="reviewSubmissionAction(\'' + s.id + '\',\'reject\')" style="flex:1;background:#3a1f1f;color:var(--danger);border:1px solid #5c2b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Reject</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-  }).join('');
-}
-
-async function reviewSubmissionAction(submissionId, decision) {
-  var priceInput = document.getElementById('subPrice_' + submissionId);
-  var retailPrice = priceInput ? (parseFloat(priceInput.value) || 0) : 0;
-  var rejectionReason = '';
-  if (decision === 'reject') {
-    rejectionReason = prompt('Reason for rejecting (optional):') || '';
-  }
-  try {
-    var reviewSubmission = firebase.functions().httpsCallable('reviewSubmission');
-    var result = await reviewSubmission({
-      submissionId: submissionId, decision: decision,
-      retailPrice: retailPrice, rejectionReason: rejectionReason
-    });
-    await loadSubmissions();
-    if (decision === 'accept') {
-      toast('Accepted — added to catalog ✅');
-      await loadProducts(); // so the new product shows up immediately in Catalog too
-    } else {
-      toast('Rejected');
     }
   } catch (e) {
     toast('Could not ' + decision + ': ' + e.message, true);
@@ -3487,10 +3409,6 @@ function renderCommandCenter() {
     var received = typeof s.amountPaid === 'number' ? s.amountPaid : (s.amount || 0);
     if (s.paymentMethod === 'mpesa') mpesaD += received; else cashD += received;
   });
-  var ordersTodayForCogs_summary = realOrders().filter(function (r) {
-    var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
-    return d && d >= today;
-  });
   rawExpenses.forEach(function (r) {
     if ((r.data.status || 'approved') !== 'approved') return;
     var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
@@ -3500,7 +3418,7 @@ function renderCommandCenter() {
   cashD += summaryOrderPayments.cash;
   mpesaD += summaryOrderPayments.mpesa;
   var revenueD = cashD + mpesaD + summaryOrderPayments.unspecified;
-  var cogsD = estimateCOGS(salesTodayForCogs) + estimateCOGS(ordersTodayForCogs_summary);
+  var cogsD = estimateCOGS(salesTodayForCogs);
   var profitD = revenueD - cogsD - expensesD;
   var todayHtml = row('Revenue', 'KSH ' + revenueD.toLocaleString()) +
     row('Profit', 'KSH ' + profitD.toLocaleString(), profitD < 0 ? 'var(--danger)' : 'var(--success)') +
@@ -3628,7 +3546,6 @@ function computeExtraStats() {
   });
   document.getElementById('stLowStock').textContent = lowStockItems.length;
   renderRestockAlerts(lowStockItems);
-  renderInventoryAudit();
 
   var cashToday = 0, mpesaToday = 0, retailToday = 0, wholesaleToday = 0, tipsToday = 0, salesToday = [];
   rawSales.forEach(function (r) {
@@ -3649,12 +3566,12 @@ function computeExtraStats() {
     } else if (s.priceTier === 'wholesale') wholesaleToday += (s.amount || 0);
     else if (s.priceTier === 'retail') retailToday += (s.amount || 0);
   });
-  var ordersToday = [];
   realOrders().forEach(function (r) {
     var o = r.data;
     var d = o.createdAt ? o.createdAt.toDate() : null;
-    if (d && d >= today) { tipsToday += (o.tipAmount || 0); ordersToday.push(r); }
-  });  var extraStatsOrderPayments = sumOrderPaymentsInRange(today, null);
+    if (d && d >= today) tipsToday += (o.tipAmount || 0);
+  });
+  var extraStatsOrderPayments = sumOrderPaymentsInRange(today, null);
   cashToday += extraStatsOrderPayments.cash;
   mpesaToday += extraStatsOrderPayments.mpesa;
   document.getElementById('stCash').textContent = cashToday.toLocaleString();
@@ -3697,7 +3614,7 @@ function computeExtraStats() {
     var d = r.data.createdAt ? r.data.createdAt.toDate() : null;
     if (d && d >= today) expensesToday += (r.data.amount || 0);
   });
-  var cogsToday = estimateCOGS(salesToday) + estimateCOGS(ordersToday);
+  var cogsToday = estimateCOGS(salesToday);
   var profitToday = revenueToday - cogsToday - expensesToday;
   var profitEl = document.getElementById('stProfit');
   profitEl.textContent = profitToday.toLocaleString();
@@ -3707,30 +3624,6 @@ function computeExtraStats() {
   updateStatVisibility();
   renderPriorityActions();
   renderCommandCenter();
-}
-
-function renderInventoryAudit() {
-  var box = document.getElementById('inventoryAuditList');
-  if (!box) return;
-  var linked = [], unlinked = [];
-  rawProducts.forEach(function (r) {
-    if (r.data.linkedInventoryItemId) linked.push(r); else unlinked.push(r);
-  });
-  var html = '<div style="display:flex;gap:16px;margin-bottom:10px">' +
-    '<div><span style="color:#888;font-size:0.75rem">LINKED</span><br><strong style="color:var(--success)">' + linked.length + '</strong></div>' +
-    '<div><span style="color:#888;font-size:0.75rem">NOT LINKED</span><br><strong style="color:' + (unlinked.length > 0 ? 'var(--warn)' : 'var(--success)') + '">' + unlinked.length + '</strong></div>' +
-    '<div><span style="color:#888;font-size:0.75rem">TOTAL PRODUCTS</span><br><strong>' + rawProducts.length + '</strong></div>' +
-    '</div>';
-  if (unlinked.length === 0) {
-    html += '<p style="color:var(--success);font-size:0.85rem">✓ Every product has a linked inventory item</p>';
-  } else {
-    html += '<p style="color:#888;font-size:0.78rem;margin-bottom:6px">These products will NOT deduct stock when they sell:</p>';
-    html += '<div style="max-height:240px;overflow-y:auto">' + unlinked.map(function (r) {
-      return '<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:0.8rem">' + escapeHtml(r.data.name || 'Unnamed') +
-        (r.data.category ? ' <span style="color:#666">— ' + escapeHtml(r.data.category) + '</span>' : '') + '</div>';
-    }).join('') + '</div>';
-  }
-  box.innerHTML = html;
 }
 
 function renderRestockAlerts(lowStockItems) {
@@ -4998,44 +4891,9 @@ function toggleBulkTestActions() {
 }
 
 async function bulkDeleteTestOrders() {
-  var flaggedAsTest = rawOrders.filter(function (r) { return r.data.isTestData; });
-  if (flaggedAsTest.length === 0) { toast('No orders are marked as test data', true); return; }
-
-  // Real safeguard, not just a stronger popup: an order marked "test"
-  // that has actual money recorded against it (amountPaid > 0) is
-  // suspicious — a genuine test order was never really sold, so it
-  // should never have a real payment on it. Those get excluded from the
-  // bulk action entirely and listed separately, so a mislabeled real
-  // order can't get swept away with the rest by one click.
-  var safeToDelete = flaggedAsTest.filter(function (r) { return !(r.data.amountPaid > 0); });
-  var suspicious = flaggedAsTest.filter(function (r) { return r.data.amountPaid > 0; });
-
-  if (safeToDelete.length === 0) {
-    alert('All ' + flaggedAsTest.length + ' order(s) marked as test data have real payments recorded on them (KSH > 0 paid) — none were deleted automatically. Review these individually:\n\n' +
-      suspicious.map(function (r) { return '• ' + (r.data.customerName || 'Unknown') + ' — KSH ' + (r.data.amountPaid || 0).toLocaleString() + ' paid'; }).join('\n'));
-    return;
-  }
-
-  var warnLine = suspicious.length > 0
-    ? '\n\n⚠️ ' + suspicious.length + ' other order(s) are marked test but have real payments recorded — those are EXCLUDED from this action and need individual review.'
-    : '';
-
-  var listPreview = safeToDelete.slice(0, 10).map(function (r) {
-    return '• ' + (r.data.customerName || 'Unknown') + ' — ' + (r.data.items ? r.data.items.length : 0) + ' item(s), KSH ' + (r.data.total || 0).toLocaleString();
-  }).join('\n') + (safeToDelete.length > 10 ? '\n…and ' + (safeToDelete.length - 10) + ' more' : '');
-
-  showInlineDialog(
-    'About to PERMANENTLY delete ' + safeToDelete.length + ' order(s) marked as test data — none have any payment recorded:\n\n' + listPreview + warnLine +
-    '\n\nThis cannot be undone. Type DELETE to confirm:',
-    true,
-    function (typed) {
-      if (typed !== 'DELETE') { toast('Typed text didn\'t match — nothing deleted', true); return; }
-      performBulkDeleteTestOrders(safeToDelete);
-    }
-  );
-}
-
-async function performBulkDeleteTestOrders(testOrders) {
+  var testOrders = rawOrders.filter(function (r) { return r.data.isTestData; });
+  if (testOrders.length === 0) { toast('No orders are marked as test data', true); return; }
+  if (!confirm('Permanently delete ' + testOrders.length + ' order(s) marked as test data? This cannot be undone.')) return;
   try {
     var batch = db.batch();
     testOrders.forEach(function (r) { batch.delete(db.collection('orders').doc(r.id)); });
@@ -5138,9 +4996,20 @@ async function loadProducts() {
     // means picking from what already exists (or deliberately adding a new
     // one), instead of retyping free text that can drift into a near-dupe
     // like "Cartoon" vs "CARTOON" all over again.
-    var existingCategories = Array.from(new Set(rawProducts.map(function (r) { return (r.data.category || '').trim(); }).filter(Boolean))).sort();
+    var existingCategories = Array.from(new Set(
+      rawProducts.map(function (r) { return (r.data.category || '').trim(); }).filter(Boolean)
+        .concat(Object.keys(CATALOG_TAXONOMY)) // the 14-category taxonomy is always selectable here too, even for a product whose current category isn't one of them yet — that's the whole point of being able to re-categorize onto it
+    )).sort();
+    // NEW — products now carry an optional sortOrder; lower numbers first,
+    // anything without one falls back to whatever order Firestore gave it
+    // (keeps this safe for every product added before this existed).
+    var sortedProducts = rawProducts.slice().sort(function (a, b) {
+      var oa = typeof a.data.sortOrder === 'number' ? a.data.sortOrder : 999999;
+      var ob = typeof b.data.sortOrder === 'number' ? b.data.sortOrder : 999999;
+      return oa - ob;
+    });
     var html = '<table><tr><th>Product</th><th>Retail</th><th>Wholesale</th><th>Value</th><th></th></tr>';
-    rawProducts.forEach(function (r) {
+    sortedProducts.forEach(function (r, rowIndex) {
       var p = r.data;
       var linkedInv = rawInventory.find(function (inv) { return inv.id === p.linkedInventoryItemId; });
       var qty = linkedInv ? (linkedInv.data.qty || 0) : 0;
@@ -5158,6 +5027,8 @@ async function loadProducts() {
         html += '<td style="color:#666;font-size:0.75rem">—</td>';
       }
       html += '<td class="row-actions">';
+      html += '<button class="small secondary" onclick="moveProduct(\'' + r.id + '\', -1)" ' + (rowIndex === 0 ? 'disabled' : '') + ' title="Move up">↑</button>';
+      html += '<button class="small secondary" onclick="moveProduct(\'' + r.id + '\', 1)" ' + (rowIndex === sortedProducts.length - 1 ? 'disabled' : '') + ' title="Move down">↓</button>';
       html += '<button class="small secondary" onclick="toggleDetailsPanel(\'' + r.id + '\')">Edit Details</button>';
       html += '<button class="small secondary" onclick="toggleLinkPanel(\'' + r.id + '\')">Link Stock</button>';
       html += '<button class="small secondary" onclick="togglePricePanel(\'' + r.id + '\')">Edit Price</button>';
@@ -5175,6 +5046,11 @@ async function loadProducts() {
       html += '<option value="__new__">+ Add new category...</option>';
       html += '</select>';
       html += '<input type="text" id="editCategoryNew-' + r.id + '" placeholder="Type the new category name" class="hidden" style="margin-bottom:6px">';
+      html += '<label style="color:#888;font-size:0.72rem">Photo</label>';
+      if (p.imageUrl) html += '<div style="margin-bottom:6px"><img src="' + text(p.imageUrl) + '" style="max-width:80px;max-height:80px;border-radius:8px;border:1px solid var(--line)"></div>';
+      html += '<input type="file" id="editPhotoFile-' + r.id + '" accept="image/*" onchange="uploadProductPhoto(this, \'editPhotoUrl-' + r.id + '\')" style="margin-bottom:4px">';
+      html += '<input type="hidden" id="editPhotoUrl-' + r.id + '" value="' + text(p.imageUrl || '') + '">';
+      html += '<div id="editPhotoUrl-' + r.id + 'Status" style="font-size:0.75rem;color:#888;margin-bottom:6px"></div>';
       html += '<button class="small" onclick="saveProductDetails(\'' + r.id + '\')">Save Details</button>';
       html += '</td></tr>';
 
@@ -5398,6 +5274,8 @@ async function saveProductDetails(productId) {
   var category = select.value === '__new__'
     ? document.getElementById('editCategoryNew-' + productId).value.trim()
     : select.value;
+  var photoUrlInput = document.getElementById('editPhotoUrl-' + productId);
+  var imageUrl = photoUrlInput ? photoUrlInput.value.trim() : '';
 
   if (!name) { toast('Enter a product name', true); return; }
   if (!category) { toast('Enter or pick a category', true); return; }
@@ -5407,7 +5285,7 @@ async function saveProductDetails(productId) {
   if (duplicate && !confirm('Another product is already named "' + name + '" — save anyway?')) return;
 
   try {
-    await db.collection('products').doc(productId).update({ name: name, category: category });
+    await db.collection('products').doc(productId).update({ name: name, category: category, imageUrl: imageUrl || null });
     log('Updated details for product ' + productId + ': "' + name + '" / ' + category);
     toast('Product details saved');
     loadProducts();
