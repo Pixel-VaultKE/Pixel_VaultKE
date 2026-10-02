@@ -6,23 +6,23 @@
 <title>Elite Customs - Admin</title>
 <style>
 *{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap');
 :root{
-  --ink:#0D0D10;
-  --surface:#18181D;
-  --surface2:#212127;
-  --surface3:#2A2A32;
-  --hot:#FF2E63;
-  --volt:#C6FF3D;
-  --sky:#29D3F5;
+  --ink:#0B0B0E;
+  --surface:#151518;
+  --surface2:#1D1D22;
+  --surface3:#26262C;
+  --hot:#7C5CFC;
+  --volt:#22D3AA;
+  --sky:#5B8DEF;
   --gold:#D4AF37;
   --line:rgba(255,255,255,0.09);
   --line-soft:rgba(255,255,255,0.05);
   --text:#F2F2F4;
   --muted:#8A8A93;
-  --danger:#f87171;
+  --danger:#FF5C72;
   --danger-alt:#ff4444;
-  --success:#4ade80;
+  --success:#22D3AA;
   --warn:#facc15;
   --whatsapp:#25D366;
   --radius:16px;
@@ -31,15 +31,40 @@
   --shadow-pop:0 16px 40px -18px rgba(0,0,0,0.8), 0 4px 10px -4px rgba(0,0,0,0.5);
   --ease:cubic-bezier(.2,.7,.3,1);
 }
-body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(circle at 3px 3px, rgba(255,255,255,0.04) 1px, transparent 0) 0 0/22px 22px,radial-gradient(ellipse 900px 500px at 50% -10%, rgba(255,46,99,0.06), transparent),var(--ink);color:var(--text);padding:16px;max-width:900px;margin:0 auto}
+body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(circle at 3px 3px, rgba(255,255,255,0.04) 1px, transparent 0) 0 0/22px 22px,radial-gradient(ellipse 900px 500px at 50% -10%, rgba(124,92,252,0.06), transparent),var(--ink);color:var(--text);padding:16px;max-width:900px;margin:0 auto}
 .card{background:linear-gradient(180deg,var(--surface),var(--surface) 60%,#16161B);border-radius:var(--radius);padding:20px;margin-bottom:14px;border:1px solid var(--line);box-shadow:var(--shadow-card);transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
 .card.collapsed > *:not(.eyebrow):not(h2){display:none}
 .card.collapsible h2{cursor:pointer;user-select:none}
 .card.collapsible h2::after{content:' ▾';color:#666;font-size:0.8rem}
 .card.collapsible.collapsed h2::after{content:' ▸'}
 .card.collapsible.collapsed{padding-bottom:12px}
-h1{font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;font-size:2.2rem;line-height:0.95;margin:0 0 6px;background:linear-gradient(100deg,var(--hot),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(255,46,99,0.15))}
-h2{font-family:'Bebas Neue',sans-serif;letter-spacing:0.6px;color:var(--text);font-size:1.25rem;margin:0 0 14px;display:inline-block;position:relative;padding-bottom:6px}
+
+/* Collapsed cards were still paying full-card rent (20px padding, a
+   shadow, a two-line eyebrow+title header) just to show a title —
+   that's the actual source of "too much scrolling" with 6-8 of them
+   stacked in one section. Collapsed = a compact single-line row;
+   expanded cards keep the original spacious look untouched. */
+.card.collapsible.collapsed{
+  padding:11px 16px 11px;
+  margin-bottom:4px;
+  box-shadow:none;
+  border-radius:10px;
+}
+.card.collapsible.collapsed .eyebrow{
+  display:inline-block;
+  vertical-align:middle;
+  margin:0 8px 0 0;
+  transform:none;
+}
+.card.collapsible.collapsed h2{
+  display:inline-block;
+  vertical-align:middle;
+  font-size:0.92rem;
+  margin:0;
+  padding-bottom:0;
+}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1.5px;font-size:2.2rem;line-height:0.95;margin:0 0 6px;background:linear-gradient(100deg,var(--hot),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(124,92,252,0.15))}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:0.6px;color:var(--text);font-size:1.25rem;margin:0 0 14px;display:inline-block;position:relative;padding-bottom:6px}
 h2::after{content:'';position:absolute;left:0;bottom:0;width:32px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
 .card.collapsible h2::after{content:' ▾';position:static;background:none;width:auto;height:auto;color:#666;font-size:0.8rem;display:inline}
 .card.collapsible.collapsed h2::after{content:' ▸'}
@@ -54,9 +79,9 @@ button:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 6px 18px -4px r
 .spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 button.secondary{background:transparent;color:var(--sky);border:1.5px solid var(--sky);box-shadow:none}
-button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:none;box-shadow:none}
+button.secondary:hover:not(:disabled){background:rgba(91,141,239,0.08);filter:none;box-shadow:none}
 button.danger{background:linear-gradient(135deg,#9b2c2c,#7f1d1d);color:#fff;box-shadow:0 4px 14px -4px rgba(127,29,29,0.5)}
-button.small{padding:7px 12px;font-size:0.78rem}
+button.small{padding:9px 14px;font-size:0.78rem;min-height:36px}
 .error{color:var(--danger-alt);font-size:0.85rem;margin-top:4px}
 .ok{color:var(--volt);font-size:0.85rem;margin-top:4px}
 .hidden{display:none !important}
@@ -64,7 +89,7 @@ button.small{padding:7px 12px;font-size:0.78rem}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
 .stat-box{background:linear-gradient(180deg,var(--surface2),var(--surface3));border-radius:var(--radius-sm);padding:14px;text-align:center;border:1px solid var(--line);transition:transform .15s var(--ease),border-color .15s var(--ease);position:relative;overflow:hidden}
 .stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--hot),var(--gold))}
-.stat-box .num{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.3px}
+.stat-box .num{color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:0.3px}
 .stat-box .lbl{color:var(--muted);font-size:0.72rem;text-transform:uppercase;margin-top:4px;font-weight:700;letter-spacing:0.5px}
 table{width:100%;border-collapse:collapse;font-size:0.85rem}
 th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
@@ -72,20 +97,35 @@ th{color:var(--gold);font-weight:700;font-size:0.78rem;text-transform:uppercase;
 td{color:#ccc}
 tr:hover td{background:rgba(255,255,255,0.025)}
 .badge{font-size:0.68rem;padding:4px 9px;border-radius:20px;background:#222;color:#aaa;font-weight:700;letter-spacing:0.2px}
-.badge.paid{background:rgba(198,255,61,0.14);color:var(--volt);box-shadow:inset 0 0 0 1px rgba(198,255,61,0.2)}
+.badge.paid{background:rgba(34,211,170,0.14);color:var(--volt);box-shadow:inset 0 0 0 1px rgba(34,211,170,0.2)}
 .badge.pending{background:rgba(255,68,68,0.14);color:#ff6b6b;box-shadow:inset 0 0 0 1px rgba(255,68,68,0.2)}
 .badge.progress{background:rgba(212,175,55,0.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(212,175,55,0.2)}
-.badge.ready{background:rgba(41,211,245,0.14);color:var(--sky);box-shadow:inset 0 0 0 1px rgba(41,211,245,0.2)}
+.badge.ready{background:rgba(91,141,239,0.14);color:var(--sky);box-shadow:inset 0 0 0 1px rgba(91,141,239,0.2)}
 .badge.dupe{background:rgba(232,121,249,0.14);color:#e879f9;margin-left:6px}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}
 .toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .toolbar input, .toolbar select{margin-bottom:0;flex:1;min-width:120px}
-.status-select{width:auto;padding:5px 9px;font-size:0.75rem;margin:0}
+.status-select{width:auto;padding:9px 12px;font-size:0.8rem;margin:0;min-height:38px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--volt);color:#0D0D10;padding:12px 22px;border-radius:10px;font-weight:800;box-shadow:var(--shadow-pop);z-index:100;max-width:90%;text-align:center}
 .toast.error{background:#ef4444;color:#fff}
 .eyebrow{display:block;width:max-content;color:#fff;font-size:0.65rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:20px;transform:rotate(-2deg);margin-bottom:8px;box-shadow:0 3px 8px -2px rgba(0,0,0,0.4)}
 .peel{position:relative;overflow:hidden;transition:transform .12s var(--ease)}
 .peel::after{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent var(--ink) transparent transparent;filter:drop-shadow(-1px 1px 3px rgba(0,0,0,0.5))}
+/* ===== Elevation tiers (design-system §03) — the nav rebuild grouped
+   cards by category but never gave urgent ones more visual weight than
+   Settings. This closes that specific gap: .card is "raised" (the
+   existing default, untouched), .tier-floating is for the handful of
+   cards that are genuinely time-sensitive/actionable right now. ===== */
+.card.tier-floating{
+  box-shadow:var(--shadow-pop);
+  border-color:rgba(124,92,252,0.28);
+  position:relative;
+}
+.card.tier-floating::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:var(--radius) var(--radius) 0 0;
+  background:linear-gradient(90deg,var(--hot),var(--gold));
+}
 /* ===== Navigation — added for the sidebar/bottom-nav rebuild.
    Purely additive: nothing above this line was changed. ===== */
 body.has-nav{max-width:none;padding:0}
@@ -130,7 +170,7 @@ body.has-nav{max-width:none;padding:0}
     padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;
   }
   .navSidebar .navBrand{
-    font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:1px;
     padding:0 10px 18px;color:var(--text);
   }
   .navSidebar button{
@@ -155,13 +195,12 @@ body.has-nav{max-width:none;padding:0}
   <button data-nav="team" onclick="showAdminSection('team')">👥 Team</button>
   <button data-nav="inventory" onclick="showAdminSection('inventory')">📦 Inventory</button>
   <button data-nav="customers" onclick="showAdminSection('customers')">🎯 Customers</button>
-  <button data-nav="system" onclick="showAdminSection('system')">⚙ System</button>
 </nav>
 <div class="navContent">
 
 <div class="peel" style="margin-bottom:16px">
   <span class="eyebrow" style="background:var(--hot)">RNG Plaza HQ</span>
-  <h1 style="font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-size:2rem;margin:0 0 2px;background:linear-gradient(100deg,#d4af37,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent">ELITE CUSTOMS — ADMIN</h1>
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1px;font-size:2rem;margin:0 0 2px;background:linear-gradient(100deg,#d4af37,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent">ELITE CUSTOMS — ADMIN</h1>
   <p class="sub" style="margin-bottom:0">Owner Dashboard</p>
 </div>
 
@@ -187,7 +226,7 @@ body.has-nav{max-width:none;padding:0}
     <button id="privacyToggleBtn" onclick="togglePrivacyMode()" style="width:auto;background:#151515;color:#d4af37;border:1px solid #d4af37">🔒 Privacy Mode: ON — figures &amp; lists hidden until tapped</button>
   </div>
 
-  <div class="card nav-section active-section" data-section="overview">
+  <div class="card tier-floating nav-section active-section" data-section="overview">
     <span class="eyebrow" style="background:var(--hot);color:#fff">Priority</span><h2>🚨 Top Actions</h2>
     <div id="priorityActionsBox"><p style="color:#888">Loading...</p></div>
   </div>
@@ -197,7 +236,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="commandCenterBox"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div class="card nav-section active-section" data-section="overview">
+  <div class="card tier-floating nav-section active-section" data-section="overview">
     <span class="eyebrow" style="background:var(--hot);color:#fff">Alerts</span><h2>🔔 Notifications</h2>
     <div id="notificationsBox"><p style="color:#888">Checking...</p></div>
   </div>
@@ -229,7 +268,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="ownerLogList"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.5px">💰 MONEY & OPERATIONS</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">💰 MONEY & OPERATIONS</div>
 
   <div class="card collapsible collapsed nav-section" data-section="money" id="receivablesCard">
     <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Money Owed</span><h2 onclick="toggleCard('receivablesCard')">💳 Receivables</h2>
@@ -315,7 +354,9 @@ body.has-nav{max-width:none;padding:0}
     <div id="recentClosings" style="margin-top:12px"></div>
   </div>
 
-  <div class="card collapsible collapsed nav-section" data-section="system" id="issueReportsCard">
+  <div class="nav-section active-section" data-section="overview" style="margin:22px 0 2px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:0.72rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase">Housekeeping</div>
+
+  <div class="card collapsible collapsed nav-section" data-section="overview" id="issueReportsCard">
     <span class="eyebrow" style="background:var(--hot);color:#fff">Flagged</span><h2 onclick="toggleCard('issueReportsCard'); loadIssueReports()">🐛 Flagged Issues</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Anything anyone flagged with the 🐛 button, from anywhere in the app — resolve it here once it's actually fixed, or it stays on this list.</p>
     <div id="issueReportsList"><p style="color:#888;font-size:0.85rem">Loading...</p></div>
@@ -349,7 +390,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="loyaltySummary" style="font-size:0.8rem;color:#888">Loading discount totals...</div>
   </div>
 
-  <div class="card collapsible collapsed nav-section" data-section="system" id="backupCard">
+  <div class="card collapsible collapsed nav-section" data-section="overview" id="backupCard">
     <span class="eyebrow" style="background:#8A8A93;color:#0D0D10">Safety</span><h2 onclick="toggleCard('backupCard')">💾 Backup</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Download everything as a JSON file you can save to your phone or Google Drive.</p>
     <button class="full" onclick="downloadBackup()">Download Full Backup</button>
@@ -384,7 +425,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="quotesList"><p style="color:#888">Loading past quotes...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.5px">👥 TEAM</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">👥 TEAM</div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="workersCard">
     <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Team</span><h2 onclick="toggleCard('workersCard')">Workers</h2>
@@ -412,9 +453,9 @@ body.has-nav{max-width:none;padding:0}
     <div id="customerHistoryBox"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.5px">📦 STOCK & CATALOG</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">📦 STOCK & CATALOG</div>
 
-  <div class="card nav-section" data-section="inventory" id="restockCard">
+  <div class="card tier-floating nav-section" data-section="inventory" id="restockCard">
     <span class="eyebrow" style="background:var(--hot);color:#fff">Low Stock</span><h2>⚠️ Restock Alerts</h2>
     <div id="restockList"><p style="color:#888">Checking stock levels...</p></div>
   </div>
@@ -497,7 +538,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="coMsg"></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.5px">🎯 CUSTOMERS & MARKETING</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">🎯 CUSTOMERS & MARKETING</div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="contactCustomersCard">
     <span class="eyebrow" style="background:var(--whatsapp);color:#0D0D10">Reach Out</span><h2 onclick="toggleCard('contactCustomersCard')">📱 Contact Customers</h2>
@@ -1025,7 +1066,7 @@ function renderReviews() {
   var pending = rawReviews.filter(function (r) { return !r.data.approved; });
   if (approved.length > 0) {
     var avg = approved.reduce(function (sum, r) { return sum + (r.data.rating || 0); }, 0) / approved.length;
-    summaryBox.innerHTML = '<span style="color:#d4af37;font-family:\'Bebas Neue\',sans-serif;font-size:1.4rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:#888;font-size:0.8rem">average from ' + approved.length + ' published review' + (approved.length === 1 ? '' : 's') + (pending.length ? ' · ' + pending.length + ' awaiting approval' : '') + '</span>';
+    summaryBox.innerHTML = '<span style="color:#d4af37;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.4rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:#888;font-size:0.8rem">average from ' + approved.length + ' published review' + (approved.length === 1 ? '' : 's') + (pending.length ? ' · ' + pending.length + ' awaiting approval' : '') + '</span>';
   } else {
     summaryBox.innerHTML = '<span style="color:#888;font-size:0.85rem">No published reviews yet' + (pending.length ? ' — ' + pending.length + ' awaiting your approval below' : '') + '</span>';
   }
@@ -1191,7 +1232,7 @@ async function submitCheckIn(inputId, kind) {
   var input = document.getElementById(inputId);
   var text_ = input.value.trim();
   var msgEl = document.getElementById('ciMsg');
-  if (!text_) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Type something first'; return; }
+  if (!text_) { msgEl.style.color = '#FF5C72'; msgEl.textContent = 'Type something first'; return; }
 
   try {
     if (kind === 'task') {
@@ -1221,7 +1262,7 @@ async function submitCheckIn(inputId, kind) {
     loadOwnerLog();
   } catch (e) {
     log('submitCheckIn error: ' + e.code + ' — ' + e.message);
-    msgEl.style.color = '#f87171';
+    msgEl.style.color = '#FF5C72';
     msgEl.textContent = '⚠️ Could not save right now. Try again.';
   }
 }
@@ -1241,7 +1282,7 @@ async function loadOwnerLog() {
     }).join('');
   } catch (e) {
     log('ownerLog load error: ' + e.code + ' — ' + e.message); // raw error goes to the debug log, not the owner's screen
-    el.innerHTML = '<p style="color:#f87171">⚠️ Your reminders couldn\'t load right now. Try again.</p>';
+    el.innerHTML = '<p style="color:#FF5C72">⚠️ Your reminders couldn\'t load right now. Try again.</p>';
   }
 }
 
@@ -3082,12 +3123,12 @@ async function loadUploaderRoster() {
     rawUploaders = snap.docs.map(function (d) { return { id: d.id, data: d.data() }; });
     renderUploaderRoster();
   } catch (e) {
-    document.getElementById('utUploaderRoster').innerHTML = '<p style="color:#f87171">Could not load: ' + escapeHtml(e.message) + '</p>';
+    document.getElementById('utUploaderRoster').innerHTML = '<p style="color:#FF5C72">Could not load: ' + escapeHtml(e.message) + '</p>';
   }
 }
 
 function utStatusBadge(status) {
-  var colors = { active: '#25D366', suspended: '#d4af37', removed: '#f87171' };
+  var colors = { active: '#25D366', suspended: '#d4af37', removed: '#FF5C72' };
   return '<span style="color:' + (colors[status] || '#888') + ';font-weight:700;text-transform:capitalize">' + escapeHtml(status) + '</span>';
 }
 
@@ -3102,11 +3143,11 @@ function renderUploaderRoster() {
     if (d.status === 'active') {
       buttons =
         '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'suspended\')" style="flex:1;background:#3a2f1f;color:#d4af37;border:1px solid #5c4b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Suspend</button>' +
-        '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'removed\')" style="flex:1;background:#3a1f1f;color:#f87171;border:1px solid #5c2b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Remove</button>';
+        '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'removed\')" style="flex:1;background:#3a1f1f;color:#FF5C72;border:1px solid #5c2b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Remove</button>';
     } else if (d.status === 'suspended') {
       buttons =
         '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'active\')" style="flex:1;background:#25D366;color:#0D0D10;border:none;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Reactivate</button>' +
-        '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'removed\')" style="flex:1;background:#3a1f1f;color:#f87171;border:1px solid #5c2b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Remove</button>';
+        '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'removed\')" style="flex:1;background:#3a1f1f;color:#FF5C72;border:1px solid #5c2b2b;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Remove</button>';
     } else {
       buttons = '<button onclick="changeUploaderStatus(\'' + u.id + '\',\'active\')" style="flex:1;background:#25D366;color:#0D0D10;border:none;border-radius:8px;padding:8px;font-weight:700;font-size:0.78rem">Reinstate</button>';
     }
@@ -3363,6 +3404,8 @@ function renderPriorityActions() {
   if (privacyGate('priorityActions', box, 'Top Actions', 'renderPriorityActions')) return;
 
   var actions = computePriorityActions();
+  var card = box.closest('.card');
+  if (card) card.classList.toggle('tier-floating', actions.length > 0);
   if (actions.length === 0) {
     box.innerHTML = '<p style="color:var(--success);font-size:0.9rem">✓ Nothing urgent — all clear</p>';
     return;
@@ -3491,6 +3534,8 @@ function renderNotifications() {
   if (!box) return;
   if (privacyGate('notifications', box, 'Notifications', 'renderNotifications')) return;
   var alerts = computeAlerts();
+  var card = box.closest('.card');
+  if (card) card.classList.toggle('tier-floating', alerts.length > 0);
 
   if (alerts.length === 0) {
     box.innerHTML = '<p style="color:var(--success);font-size:0.85rem">✓ No alerts — everything looks fine</p>';
@@ -3628,7 +3673,14 @@ function computeExtraStats() {
 
 function renderRestockAlerts(lowStockItems) {
   var box = document.getElementById('restockList');
-  if (!lowStockItems || lowStockItems.length === 0) {
+  var card = document.getElementById('restockCard');
+  // The card's elevated/urgent styling should track whether there's
+  // actually something urgent in it, not just "this is the kind of
+  // card that's sometimes urgent" — otherwise it shouts every time you
+  // open the page, including on days stock is fine.
+  var hasAlerts = !!(lowStockItems && lowStockItems.length);
+  if (card) card.classList.toggle('tier-floating', hasAlerts);
+  if (!hasAlerts) {
     box.innerHTML = '<p style="color:var(--success);font-size:0.85rem">✓ All stock levels healthy</p>';
     return;
   }
@@ -5900,7 +5952,6 @@ async function proceedWithProductionStatus(id, newStatus, depositToRecord) {
       <button data-nav="team" onclick="showAdminSection('team');document.getElementById('navMoreMenu').classList.remove('open')">👥 Team</button>
       <button data-nav="inventory" onclick="showAdminSection('inventory');document.getElementById('navMoreMenu').classList.remove('open')">📦 Inventory</button>
       <button data-nav="customers" onclick="showAdminSection('customers');document.getElementById('navMoreMenu').classList.remove('open')">🎯 Customers</button>
-      <button data-nav="system" onclick="showAdminSection('system');document.getElementById('navMoreMenu').classList.remove('open')">⚙ System</button>
     </div>
   </div>
 </div>

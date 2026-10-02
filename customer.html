@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Elite Customs - Place Order</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap');
 :root{
-  --ink:#0D0D10;         /* matte asphalt base */
-  --surface:#18181D;     /* card surface */
-  --surface2:#212127;
-  --hot:#FF2E63;         /* spray-paint magenta — primary accent */
-  --volt:#C6FF3D;        /* acid lime — secondary accent */
-  --sky:#29D3F5;         /* cyan — tertiary, service icons */
-  --gold:#D4AF37;        /* money only */
+  --ink:#0B0B0E;          /* quiet near-black base */
+  --surface:#151518;      /* card surface */
+  --surface2:#1D1D22;
+  --hot:#7C5CFC;          /* now the primary accent — violet, not magenta */
+  --volt:#22D3AA;         /* now the secondary accent — mint, not lime */
+  --sky:#5B8DEF;          /* informational tone — calm blue, not neon cyan */
+  --gold:#D4AF37;         /* money only — unchanged, still reserved */
   --line:rgba(255,255,255,0.09);
   --text:#F2F2F4;
   --muted:#8A8A93;
-  --danger:#f87171;
+  --danger:#FF5C72;
   --danger-alt:#ff4444;
-  --success:#4ade80;
+  --success:#22D3AA;
   --warn:#facc15;
   --whatsapp:#25D366;
   --radius:16px;
@@ -32,7 +32,7 @@ body{
   font-family:'Inter',system-ui,sans-serif;
   background:
     radial-gradient(circle at 3px 3px, rgba(255,255,255,0.04) 1px, transparent 0) 0 0/22px 22px,
-    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(255,46,99,0.07), transparent),
+    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(124,92,252,0.07), transparent),
     var(--ink);
   color:var(--text);padding:16px;max-width:600px;margin:0 auto;
   padding-bottom:84px; /* clears the sticky mini-cart bar */
@@ -43,24 +43,24 @@ body{
   border:1px solid var(--line);
   box-shadow:var(--shadow-card);
 }
-h1{font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;font-size:2.6rem;line-height:0.92;margin:0 0 6px;
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.5px;font-size:2.5rem;line-height:1.05;margin:0 0 6px;
    background:linear-gradient(100deg,var(--hot),var(--volt));-webkit-background-clip:text;background-clip:text;color:transparent;
-   filter:drop-shadow(0 2px 14px rgba(255,46,99,0.18))}
-h2{font-family:'Bebas Neue',sans-serif;letter-spacing:0.6px;font-size:1.35rem;color:var(--text);margin:0 0 14px;
+   filter:drop-shadow(0 2px 14px rgba(124,92,252,0.18))}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.3px;font-size:1.3rem;color:var(--text);margin:0 0 14px;
    display:inline-block;position:relative;padding-bottom:6px}
 h2::after{content:'';position:absolute;left:0;bottom:0;width:36px;height:3px;background:linear-gradient(90deg,var(--hot),transparent);border-radius:2px}
 .sub{color:var(--muted);font-size:0.85rem;margin-bottom:20px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px}
 input,select,textarea{padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface2);color:var(--text);width:100%;margin-bottom:10px;font-size:0.95rem;font-family:'Inter',sans-serif;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hot);box-shadow:0 0 0 3px rgba(255,46,99,0.14)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hot);box-shadow:0 0 0 3px rgba(124,92,252,0.14)}
 textarea{min-height:80px;resize:vertical}
-button{padding:13px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,#ff5285,var(--hot));color:#fff;font-weight:800;width:100%;cursor:pointer;font-size:0.95rem;letter-spacing:0.3px;transition:transform .12s var(--ease),filter .15s;box-shadow:0 4px 16px -4px rgba(255,46,99,0.45)}
+button{padding:13px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,#9B87FF,var(--hot));color:#fff;font-weight:800;width:100%;cursor:pointer;font-size:0.95rem;letter-spacing:0.3px;transition:transform .12s var(--ease),filter .15s;box-shadow:0 4px 16px -4px rgba(124,92,252,0.45)}
 button:active:not(:disabled){transform:scale(0.97)}
 button:disabled{opacity:0.5;cursor:not-allowed;box-shadow:none}
 button:hover:not(:disabled){filter:brightness(1.08)}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 button.secondary{background:transparent;color:var(--sky);border:1.5px solid var(--sky);box-shadow:none}
-button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:none}
+button.secondary:hover:not(:disabled){background:rgba(91,141,239,0.08);filter:none}
 button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 .error{color:var(--danger-alt);font-size:0.85rem;margin-top:4px}
 .ok{color:var(--volt);font-size:0.85rem;margin-top:4px}
@@ -75,7 +75,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 .cartItem .price{color:var(--gold);font-weight:bold;margin-left:10px}
 .cartItem .remove{background:none;border:none;color:var(--danger);font-size:1.1rem;width:auto;padding:0 0 0 12px;cursor:pointer}
 .totalRow{display:flex;justify-content:space-between;padding-top:10px;margin-top:6px;border-top:1px solid var(--line);font-size:1.05rem}
-.totalRow strong{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.5px}
+.totalRow strong{color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-0.2px}
 .empty{color:var(--muted);font-size:0.85rem;text-align:center;padding:8px 0}
 .floatingWa{position:fixed;bottom:78px;right:16px;background:var(--whatsapp);color:#000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 8px 22px -4px rgba(0,0,0,.5);z-index:200;transition:transform .15s var(--ease)}
 .floatingWa:active{transform:scale(0.94)}
@@ -99,7 +99,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 #miniCartBar.visible{transform:translateY(0)}
 #miniCartBar .info{display:flex;flex-direction:column}
 #miniCartBar .count{color:var(--muted);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;font-weight:700}
-#miniCartBar .amount{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.5px}
+#miniCartBar .amount{color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:-0.2px}
 #miniCartBar button{width:auto;padding:11px 20px;font-size:0.85rem}
 
 /* Catalog section headers — every category's name and real design
@@ -111,7 +111,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   padding:14px 2px 8px;border-top:1px solid var(--line);margin-top:6px;
 }
 .catSectionHeader:first-child{border-top:none;margin-top:0;padding-top:0}
-.catRowName{font-family:'Bebas Neue',sans-serif;letter-spacing:0.5px;font-size:1.15rem;color:var(--text);text-transform:uppercase;line-height:1.15}
+.catRowName{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-0.2px;font-size:1.15rem;color:var(--text);text-transform:uppercase;line-height:1.15}
 .catRowCount{color:var(--gold);font-size:0.78rem;font-weight:800;white-space:nowrap}
 
 /* Jump nav — quick-scroll shortcuts to each category's section further
@@ -142,14 +142,14 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   <div id="featuredServices" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
 </div>
 
-<div class="card" id="galleryCard" style="border-color:rgba(255,46,99,0.4);box-shadow:0 0 30px rgba(255,46,99,0.15),0 0 60px rgba(41,211,245,0.08)">
+<div class="card" id="galleryCard" style="border-color:rgba(124,92,252,0.4);box-shadow:0 0 30px rgba(124,92,252,0.15),0 0 60px rgba(91,141,239,0.08)">
   <span class="eyebrow" style="background:var(--hot)">Real Work, Real Photos</span><h2>📸 Proof We Actually Do This</h2>
   <div id="galleryGrid"><p style="color:#888">Loading...</p></div>
 </div>
 
 <div id="lightbox" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:500;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
-    <span id="lightboxTitle" style="color:var(--hot);font-weight:bold;font-family:'Bebas Neue',sans-serif;letter-spacing:0.5px;font-size:1.2rem"></span>
+    <span id="lightboxTitle" style="color:var(--hot);font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.2px;font-size:1.2rem"></span>
     <button onclick="closeLightbox()" style="width:auto;background:none;color:#fff;font-size:1.5rem;padding:0 8px">✕</button>
   </div>
   <div id="lightboxTrack" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch"></div>
@@ -176,7 +176,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   <div id="catalogList"><p style="color:#888">Loading catalog...</p></div>
 </div>
 
-<div class="card" style="border-color:rgba(255,46,99,0.5);box-shadow:0 0 24px rgba(255,46,99,0.12)">
+<div class="card" style="border-color:rgba(124,92,252,0.5);box-shadow:0 0 24px rgba(124,92,252,0.12)">
   <span class="eyebrow" style="background:var(--hot)">Custom Job</span><h2>💡 Have Your Own Idea?</h2>
   <p style="color:#ccc;font-size:0.9rem;margin-bottom:10px">Don't see it in the shop above? Send us your artwork and we'll quote you — this is most of what we actually do.</p>
   <a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27d%20like%20to%20send%20my%20design" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">📎 Send Artwork on WhatsApp</a>
@@ -246,7 +246,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 
   <h2 id="cartCard" style="margin-top:16px">Your Order</h2>
   <div id="cartList"><p class="empty">No items added yet</p></div>
-  <div id="loyaltyBanner" class="hidden" style="background:rgba(198,255,61,0.12);border:1px solid rgba(198,255,61,0.35);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:0.8rem;color:var(--volt)"></div>
+  <div id="loyaltyBanner" class="hidden" style="background:rgba(34,211,170,0.12);border:1px solid rgba(34,211,170,0.35);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:0.8rem;color:var(--volt)"></div>
   <div class="totalRow" id="loyaltyDiscountRow" style="display:none;color:var(--volt)"><span>Loyalty discount</span><strong id="loyaltyDiscountAmount">-KSH 0</strong></div>
   <div class="totalRow"><span>Total</span><strong id="cartTotal">KSH 0</strong></div>
 
@@ -289,7 +289,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
      tracking (already read on page load and saved on every order) so
      referrals need no new backend logic, and show up automatically in
      Admin → Marketing Sources, labeled as a referral. -->
-<div id="referralCard" class="card hidden" style="border-color:rgba(198,255,61,0.35)">
+<div id="referralCard" class="card hidden" style="border-color:rgba(34,211,170,0.35)">
   <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Spread The Word</span><h2>📣 Refer a Friend</h2>
   <p style="color:#ccc;font-size:0.9rem;line-height:1.6;margin-bottom:10px">Know someone who'd want custom work too? Share your link — when they order through it, we know it came from you.</p>
   <a id="referralWaBtn" href="#" target="_blank" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">💬 Share on WhatsApp</a>
@@ -502,7 +502,7 @@ async function loadPublicReviews() {
 
     var avg = reviews.reduce(function (sum, r) { return sum + (r.rating || 0); }, 0) / reviews.length;
     var summary = document.getElementById('reviewsSummaryPublic');
-    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Bebas Neue\',sans-serif;font-size:1.8rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
+    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.8rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
 
     var listBox = document.getElementById('reviewsWidgetList');
     var html = '';
@@ -774,7 +774,7 @@ function addToCartQuick(idx) {
   if (tile) {
     var flash = document.createElement('div');
     flash.textContent = '✓ Added';
-    flash.style.cssText = 'position:absolute;inset:0;background:rgba(198,255,61,0.92);color:#0D0D10;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;pointer-events:none';
+    flash.style.cssText = 'position:absolute;inset:0;background:rgba(34,211,170,0.92);color:#0D0D10;font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;pointer-events:none';
     tile.appendChild(flash);
     setTimeout(function () { if (flash.parentNode) flash.parentNode.removeChild(flash); }, 500);
   }
