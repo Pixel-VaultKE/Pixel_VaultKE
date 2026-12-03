@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEYKE — Discover what you need</title>
+<meta name="description" content="LEYKE is an early-stage platform being built toward a digital mall of independent businesses.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">LEYKE</a>
+  <nav>
+    <a href="#search">Search</a>
+    <a href="#how">How it works</a>
+    <a href="#list">List your business</a>
+    <a href="#account">Account</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Welcome to LEYKE.</h1>
+    <p class="lead">Discover what you need. Build what you imagine. Let intelligence handle the work.</p>
+    <form id="searchForm" class="searchbar" role="search">
+      <input id="q" type="search" placeholder="Search products, services, businesses…" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+    <div class="filters" role="group" aria-label="Filter results">
+      <button type="button" class="chip on" data-type="all">All</button>
+      <button type="button" class="chip" data-type="product">Products</button>
+      <button type="button" class="chip" data-type="service">Services</button>
+    </div>
+    <div id="searchStatus" class="status" role="status" aria-live="polite"></div>
+    <div id="results" class="results"></div>
+    <span id="search"></span>
+  </section>
+
+  <section id="how" class="block">
+    <h2>How LEYKE works</h2>
+    <ol class="steps">
+      <li><h3>Register free</h3><p>Businesses apply at no cost. Registration does not activate a shop.</p></li>
+      <li><h3>Review</h3><p>Your application is reviewed and a proposal is prepared.</p></li>
+      <li><h3>Approve &amp; pay</h3><p>Subscription terms are disclosed before you agree. Activation follows verified payment.</p></li>
+      <li><h3>Go live</h3><p>Your shop appears in LEYKE search.</p></li>
+    </ol>
+    <p class="note">Only real, published listings appear in search. Nothing here is sample data.</p>
+  </section>
+
+  <section id="account" class="block">
+    <h2>Customer account</h2>
+    <p id="authState" class="status">Not signed in.</p>
+    <form id="authForm" class="stack narrow">
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Password (min 8)<input id="password" type="password" minlength="8" autocomplete="current-password"></label>
+      <div class="row">
+        <button type="submit" id="btnLogin">Log in</button>
+        <button type="button" id="btnSignup" class="ghost">Create customer account</button>
+        <button type="button" id="btnReset" class="ghost">Reset password</button>
+        <button type="button" id="btnLogout" class="ghost" hidden>Log out</button>
+      </div>
+      <p id="authMsg" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="list" class="block">
+    <h2>List your business — free</h2>
+    <p>Sign in above first. Free registration starts a review; it does not activate a shop. No prices are published until approved by LEYKE.</p>
+    <form id="bizForm" class="stack">
+      <fieldset id="bizFields" disabled>
+        <label>Business name<input name="businessName" required maxlength="120"></label>
+        <label>Contact name<input name="contactName" required maxlength="120"></label>
+        <label>Contact email<input name="contactEmail" type="email" required maxlength="200"></label>
+        <label>Phone<input name="phone" type="tel" required maxlength="40"></label>
+        <label>Category<input name="category" required maxlength="120"></label>
+        <label>Products<textarea name="products" rows="2" maxlength="1500"></textarea></label>
+        <label>Description<textarea name="description" rows="3" required maxlength="2000"></textarea></label>
+        <label>Products / services offered<textarea name="offered" rows="3" required maxlength="2000"></textarea></label>
+        <label>Existing online presence<input name="onlinePresence" maxlength="500"></label>
+        <label>Business objectives<textarea name="objectives" rows="2" maxlength="1500"></textarea></label>
+        <label>Problems to solve<textarea name="problems" rows="2" maxlength="1500"></textarea></label>
+        <label>Digital services needed<textarea name="digitalServices" rows="2" maxlength="1500"></textarea></label>
+        <label>Anything else<textarea name="notes" rows="2" maxlength="1500"></textarea></label>
+        <label class="check"><input name="consent" type="checkbox" required> I consent to LEYKE storing and reviewing this information to assess my application.</label>
+        <button type="submit">Submit application</button>
+      </fieldset>
+      <p id="bizMsg" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="about" class="block">
+    <h2>About, assistant &amp; support</h2>
+    <p>LEYKE is an early-stage platform being built toward a digital mall of independent businesses. Not yet operational: AI assistant, subscriptions/payments, shop dashboards. LEYKE Limited is not yet a registered company.</p>
+    <div class="row">
+      <span class="pill off">AI assistant — not connected yet</span>
+      <a class="pill" href="https://wa.me/254722912595" rel="noopener">WhatsApp support</a>
+    </div>
+    <p class="note">Privacy policy and Terms of service: pending legal review — not yet published.</p>
+  </section>
+</main>
+
+<footer class="foot">© LEYKE</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
