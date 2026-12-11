@@ -1109,7 +1109,23 @@ async function submitOrder(){
     // discount and total server-side. The client's only remaining job is
     // to say WHICH products and how many — never what they cost.
     var receiptNumber = await getNextReceiptNumber();
-    var createOrder = firebase.functions().httpsCallable('createOrder');
+    // Same-origin Vercel route (api/createOrder.js). Replaces the Firebase
+    // callable; response shape {orderId, receiptNumber, total} is unchanged.
+    var createOrder = async function (payload) {
+      var resp = await fetch('/api/createOrder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var json = null;
+      try { json = await resp.json(); } catch (parseErr) { /* non-JSON error page */ }
+      if (!resp.ok || !json || json.error) {
+        var err = new Error((json && json.error && json.error.message) || 'internal');
+        err.code = (json && json.error && json.error.code) || 'internal';
+        throw err;
+      }
+      return { data: json };
+    };
     var result = await createOrder({
       customerName: name,
       phone: phone,
