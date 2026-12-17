@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customers — Elite Customs</title>
+<title>Customers — Pixel Hub</title>
 <!-- Vercel Speed Insights -->
 <script type="module" src="speed-insights.js"></script>
 <style>
@@ -147,7 +147,7 @@ function renderList() {
   listEl.innerHTML = filtered.map(function (c) {
     var dateStr = c.lastOrderDate ? c.lastOrderDate.toLocaleDateString() : '';
     var waNumber = toWhatsAppDigits(c.phone);
-    var waText = encodeURIComponent('Hi ' + c.name + ', this is Elite Customs — ');
+    var waText = encodeURIComponent('Hi ' + c.name + ', this is Pixel Hub — ');
     return '<div class="row">' +
       '<div class="info">' +
         '<div class="name">' + escapeHtml(c.name) + '</div>' +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Place Order</title>
+<title>Pixel Hub - Place Order</title>
 <!-- Vercel Speed Insights -->
 <script type="module" src="speed-insights.js"></script>
 <style>
@@ -132,20 +132,21 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 .catJumpPill:active{background:#26262d;border-color:var(--hot)}
 .catJumpPill .jumpCount{color:var(--gold);font-weight:800}
 </style>
+<link href="css/icons.css" rel="stylesheet">
 </head>
 <body>
 
-<h1>👑 ELITE CUSTOMS</h1>
+<h1>PIXEL HUB</h1>
 <p class="sub">From Cars to Consoles — We Customize It All</p>
 
 <div class="card">
-  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">What We Customize</span><h2>🔥 We Customize It All</h2>
+  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">What We Customize</span><h2>We Customize It All</h2>
   <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Tap a service to message us directly — we'll quote you.</p>
   <div id="featuredServices" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
 </div>
 
 <div class="card" id="galleryCard" style="border-color:rgba(124,92,252,0.4);box-shadow:0 0 30px rgba(124,92,252,0.15),0 0 60px rgba(91,141,239,0.08)">
-  <span class="eyebrow" style="background:var(--hot)">Real Work, Real Photos</span><h2>📸 Proof We Actually Do This</h2>
+  <span class="eyebrow" style="background:var(--hot)">Real Work, Real Photos</span><h2>Proof We Actually Do This</h2>
   <div id="galleryGrid"><p style="color:#888">Loading...</p></div>
 </div>
 
@@ -166,37 +167,37 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 </div>
 
 <div class="card hidden" id="reviewsWidgetCard">
-  <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Real Feedback</span><h2>⭐ What Customers Say</h2>
+  <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Real Feedback</span><h2>What Customers Say</h2>
   <div id="reviewsSummaryPublic" style="margin-bottom:10px"></div>
   <div id="reviewsWidgetList"></div>
 </div>
 
-<div class="card">
+<div class="card" id="shop">
   <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Shop</span><h2>Sticker & Print Catalog</h2>
-  <input type="text" id="catalogSearch" placeholder="🔍 Search by name (e.g. 'Naruto')" oninput="filterCatalog(this.value)" style="margin-bottom:12px">
+  <input type="text" id="catalogSearch" placeholder="Search by name (e.g. 'Naruto')" oninput="filterCatalog(this.value)" style="margin-bottom:12px">
   <div id="catJumpNav" class="catJumpNav"></div>
   <div id="catalogList"><p style="color:#888">Loading catalog...</p></div>
 </div>
 
 <div class="card" style="border-color:rgba(124,92,252,0.5);box-shadow:0 0 24px rgba(124,92,252,0.12)">
-  <span class="eyebrow" style="background:var(--hot)">Custom Job</span><h2>💡 Have Your Own Idea?</h2>
+  <span class="eyebrow" style="background:var(--hot)">Custom Job</span><h2>Have Your Own Idea?</h2>
   <p style="color:#ccc;font-size:0.9rem;margin-bottom:10px">Don't see it in the shop above? Send us your artwork and we'll quote you — this is most of what we actually do.</p>
-  <a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27d%20like%20to%20send%20my%20design" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">📎 Send Artwork on WhatsApp</a>
+  <a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27d%20like%20to%20send%20my%20design" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">Send Artwork on WhatsApp</a>
 </div>
 
 <div class="card">
   <span class="eyebrow" style="background:var(--sky);color:#0D0D10">The Process</span><h2>How It Works</h2>
   <div style="display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">1️⃣</span><span style="color:#ddd;font-size:0.88rem">Choose a product below, or message us for a custom job</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">2️⃣</span><span style="color:#ddd;font-size:0.88rem">Place your order and fill in your details</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">3️⃣</span><span style="color:#ddd;font-size:0.88rem">Pay a 60% deposit via M-PESA Till 4090756 to start production</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">4️⃣</span><span style="color:#ddd;font-size:0.88rem">We work on your order and send updates on WhatsApp</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">5️⃣</span><span style="color:#ddd;font-size:0.88rem">Collect your finished order, or arrange delivery</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">1</span><span style="color:#ddd;font-size:0.88rem">Choose a product below, or message us for a custom job</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">2</span><span style="color:#ddd;font-size:0.88rem">Place your order and fill in your details</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">3</span><span style="color:#ddd;font-size:0.88rem">Pay a 60% deposit via M-PESA Till 4090756 to start production</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">4</span><span style="color:#ddd;font-size:0.88rem">We work on your order and send updates on WhatsApp</span></div>
+    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">5</span><span style="color:#ddd;font-size:0.88rem">Collect your finished order, or arrange delivery</span></div>
   </div>
 </div>
 
 <div class="card">
-  <span class="eyebrow" style="background:var(--sky);color:#0D0D10">The Story</span><h2>About Elite Customs</h2>
+  <span class="eyebrow" style="background:var(--sky);color:#0D0D10">The Story</span><h2>About Pixel Hub</h2>
   <p style="color:#ddd;font-size:0.9rem;line-height:1.6">Custom work on anything — vehicles, devices, business branding, prints, gaming designs. If you can picture it, we can put it on.</p>
 </div>
 
@@ -209,7 +210,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
     <strong style="color:var(--gold);font-size:1.4rem;letter-spacing:1px">4090756</strong>
   </p>
   <p style="color:#888;font-size:0.8rem">We'll confirm your order once payment is received.</p>
-  <p style="color:#888;font-size:0.8rem">📲 Send your payment screenshot on WhatsApp after ordering — speeds up confirmation.</p>
+  <p style="color:#888;font-size:0.8rem">Send your payment screenshot on WhatsApp after ordering — speeds up confirmation.</p>
   <ul style="color:#ccc;font-size:0.85rem;line-height:1.8;margin:12px 0 0;padding-left:20px">
     <li>✓ Same-day design review</li>
     <li>✓ Order updates via WhatsApp</li>
@@ -239,7 +240,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   <p class="hint" id="tierHint"></p>
   <button type="button" class="small" onclick="addCartItem()" style="width:100%">+ Add Item</button>
 
-  <p class="hint" style="margin-top:10px">Don't see it, or need something custom? Add it here — we'll confirm pricing with you directly.</p>
+  <p class="hint" id="customOrder" style="margin-top:10px">Don't see it, or need something custom? Add it here — we'll confirm pricing with you directly.</p>
   <input type="text" id="cCustomName" placeholder="Custom item description">
   <div class="row">
     <input type="number" class="qty" id="cCustomQty" placeholder="Qty" min="1" value="1">
@@ -253,7 +254,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   <div class="totalRow"><span>Total</span><strong id="cartTotal">KSH 0</strong></div>
 
   <div style="margin-top:14px">
-    <label style="color:var(--muted);font-size:0.8rem;display:block;margin-bottom:6px">🙏 Add a tip for the team? (optional)</label>
+    <label style="color:var(--muted);font-size:0.8rem;display:block;margin-bottom:6px">Add a tip for the team? (optional)</label>
     <div style="display:flex;gap:6px" id="tipPresets">
       <button type="button" class="small secondary" style="flex:1" onclick="setTip(0)">None</button>
       <button type="button" class="small secondary" style="flex:1" onclick="setTip(50)">KSH 50</button>
@@ -292,9 +293,9 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
      referrals need no new backend logic, and show up automatically in
      Admin → Marketing Sources, labeled as a referral. -->
 <div id="referralCard" class="card hidden" style="border-color:rgba(34,211,170,0.35)">
-  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Spread The Word</span><h2>📣 Refer a Friend</h2>
+  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Spread The Word</span><h2>Refer a Friend</h2>
   <p style="color:#ccc;font-size:0.9rem;line-height:1.6;margin-bottom:10px">Know someone who'd want custom work too? Share your link — when they order through it, we know it came from you.</p>
-  <a id="referralWaBtn" href="#" target="_blank" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">💬 Share on WhatsApp</a>
+  <a id="referralWaBtn" href="#" target="_blank" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">Share on WhatsApp</a>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -504,7 +505,7 @@ async function loadPublicReviews() {
 
     var avg = reviews.reduce(function (sum, r) { return sum + (r.rating || 0); }, 0) / reviews.length;
     var summary = document.getElementById('reviewsSummaryPublic');
-    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.8rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
+    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.8rem">' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
 
     var listBox = document.getElementById('reviewsWidgetList');
     var html = '';
@@ -527,17 +528,17 @@ async function loadPublicReviews() {
 function renderFeaturedServices() {
   var accents = ['var(--hot)', 'var(--sky)', 'var(--volt)', 'var(--gold)'];
   var services = [
-    { icon: '🚗', label: 'Vehicles' },
-    { icon: '🏍️', label: 'Bikes' },
-    { icon: '💻', label: 'Devices' },
-    { icon: '🏪', label: 'Business Branding' },
-    { icon: '🎨', label: 'Prints & Wall Art' },
-    { icon: '🎮', label: 'Anime / Gaming' }
+    { icon: '', label: 'Vehicles' },
+    { icon: '', label: 'Bikes' },
+    { icon: '', label: 'Devices' },
+    { icon: '', label: 'Business Branding' },
+    { icon: '', label: 'Prints & Wall Art' },
+    { icon: '', label: 'Anime / Gaming' }
   ];
   var box = document.getElementById('featuredServices');
   box.innerHTML = services.map(function (s, i) {
     var accent = accents[i % accents.length];
-    var msg = encodeURIComponent('Hi Elite Customs, I\'m interested in ' + s.label + '. Can you quote me?');
+    var msg = encodeURIComponent('Hi Pixel Hub, I\'m interested in ' + s.label + '. Can you quote me?');
     return '<a href="https://wa.me/254722912595?text=' + msg + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;background:var(--surface2);border:1px solid var(--line);border-top:3px solid ' + accent + ';border-radius:8px;text-decoration:none;text-align:center">' +
       '<span style="font-size:1.6rem">' + s.icon + '</span>' +
       '<span style="color:var(--text);font-size:0.75rem;font-weight:600">' + s.label + '</span></a>';
@@ -610,7 +611,7 @@ function renderCatalogGrid(searchTerm) {
     box.innerHTML = '<p style="color:#888">Catalog coming soon — contact us directly for pricing.</p>';
     return;
   }
-  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Search above ☝️, or scroll — everything\'s below.</p>';
+  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Search above , or scroll — everything\'s below.</p>';
   catalogCategoryOrder.forEach(function (cat) {
     var items = catalogByCategory[cat] || [];
     html += '<div class="catSectionHeader" id="' + catAnchorId(cat) + '">' +
@@ -689,7 +690,7 @@ function renderCatalogFromProductsAndInventory(inventoryById) {
       // live inside a separate boxed section under the image.
       var imgHtml = p.imageUrl
         ? '<img src="' + p.imageUrl + '" alt="' + (p.name || '') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.src=\'\';this.style.background=\'#232329\'">'
-        : '<div style="position:absolute;inset:0;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.8rem">🏷️</div>';
+        : '<div style="position:absolute;inset:0;background:#232329;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:#8A8A93">No image</div>';
       var disabled = stockQty === 0;
       var tileHtml = '<div class="peel" id="tile-' + thisIdx + '" data-product-idx="' + thisIdx + '" data-disabled="' + (disabled ? '1' : '0') + '" style="position:relative;aspect-ratio:1;overflow:hidden;cursor:' + (disabled ? 'default' : 'pointer') + ';opacity:' + (disabled ? '0.5' : '1') + ';-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation">';
       tileHtml += stockBadge;
@@ -970,12 +971,12 @@ async function checkLoyaltyStatus() {
     if (loyaltyVisitCount >= threshold) {
       loyaltyEligible = true;
       loyaltyDiscountPercent = loyaltyConfig.discountPercent || 0;
-      banner.textContent = '🎉 Welcome back! ' + loyaltyDiscountPercent + '% loyalty discount applied — this is order #' + (loyaltyVisitCount + 1) + '.';
+      banner.textContent = 'Welcome back! ' + loyaltyDiscountPercent + '% loyalty discount applied — this is order #' + (loyaltyVisitCount + 1) + '.';
       banner.classList.remove('hidden');
     } else {
       var remaining = threshold - loyaltyVisitCount;
       banner.textContent = remaining <= 2
-        ? '⭐ ' + remaining + ' more order' + (remaining === 1 ? '' : 's') + ' until you unlock a ' + (loyaltyConfig.discountPercent || 0) + '% loyalty discount!'
+        ? '' + remaining + ' more order' + (remaining === 1 ? '' : 's') + ' until you unlock a ' + (loyaltyConfig.discountPercent || 0) + '% loyalty discount!'
         : '';
       banner.classList.toggle('hidden', remaining > 2);
     }
@@ -1025,9 +1026,17 @@ function renderCart() {
 function updateMiniCartBar(total) {
   var bar = document.getElementById('miniCartBar');
   var itemCount = cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
-  document.getElementById('miniCartCount').textContent = itemCount + (itemCount === 1 ? ' item' : ' items');
-  document.getElementById('miniCartAmount').textContent = 'KSH ' + (total + tipAmount).toLocaleString();
-  bar.classList.toggle('visible', cart.length > 0);
+  var hasItems = cart.length > 0;
+  document.getElementById('miniCartCount').textContent = hasItems ? itemCount + (itemCount === 1 ? ' item' : ' items') : 'Your cart is empty';
+  document.getElementById('miniCartAmount').textContent = hasItems ? 'KSH ' + (total + tipAmount).toLocaleString() : 'Browse & add products';
+  document.getElementById('miniCartBtn').textContent = hasItems ? 'Review Order' : 'Shop & Order';
+  bar.classList.add('visible'); // always shown (hidden only by the success view)
+}
+
+// Bottom bar action: empty cart -> jump to the catalog; otherwise -> the existing cart/checkout section.
+function miniCartAction() {
+  var target = cart.length > 0 ? document.getElementById('cartCard') : document.getElementById('shop');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function setTip(amount, fromCustomInput) {
@@ -1177,7 +1186,7 @@ function showReferralCard(phoneKey) {
   var card = document.getElementById('referralCard');
   if (!phoneKey || phoneKey.length < 5) { card.classList.add('hidden'); return; }
   var link = 'https://pixel-vault-ke.vercel.app/customer.html?source=' + encodeURIComponent('ref-' + phoneKey);
-  var waText = 'Hey! I just ordered custom work from Elite Customs (RNG Plaza, Nairobi) and thought you\'d like them too 🔥 Order here: ' + link;
+  var waText = 'Hey! I just ordered custom work from Pixel Hub (RNG Plaza, Nairobi) and thought you\'d like them too Order here: ' + link;
   document.getElementById('referralWaBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waText);
   card.classList.remove('hidden');
 }
@@ -1209,15 +1218,15 @@ function resetForm(){
   document.getElementById('referralCard').classList.add('hidden');
 }
 </script>
-<div id="miniCartBar">
+<div id="miniCartBar" class="visible">
   <div class="info">
-    <span class="count" id="miniCartCount">0 items</span>
-    <span class="amount" id="miniCartAmount">KSH 0</span>
+    <span class="count" id="miniCartCount">Your cart is empty</span>
+    <span class="amount" id="miniCartAmount">Browse &amp; add products</span>
   </div>
-  <button type="button" onclick="document.getElementById('cartCard').scrollIntoView({behavior:'smooth',block:'start'})">View Order</button>
+  <button type="button" id="miniCartBtn" onclick="miniCartAction()">Shop &amp; Order</button>
 </div>
 
-<a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27m%20having%20trouble%20on%20the%20website" class="floatingWa" title="Message us on WhatsApp">💬</a>
+<a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27m%20having%20trouble%20on%20the%20website" class="floatingWa" title="Message us on WhatsApp"><i class="bx bxl-whatsapp" style="font-size:1.7rem"></i></a>
 
 <!-- Bug fix: toggleLog()/log() already existed in the script but had no
      matching panel on this page, so there was no way to see what went wrong

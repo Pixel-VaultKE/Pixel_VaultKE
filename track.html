@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Track Order</title>
+<title>Pixel Hub - Track Order</title>
 <!-- Vercel Speed Insights -->
 <script type="module" src="speed-insights.js"></script>
 <style>
@@ -48,7 +48,7 @@ button:hover:not(:disabled){background:#E0195A}
 
 <div class="peel" style="margin-bottom:16px">
   <span class="eyebrow" style="background:#FF2E63">Order Status</span>
-  <h1>👑 ELITE CUSTOMS</h1>
+  <h1>PIXEL HUB</h1>
   <p class="sub" style="margin-bottom:0">Track Your Order</p>
 </div>
 
@@ -63,8 +63,8 @@ button:hover:not(:disabled){background:#E0195A}
 <div id="results"></div>
 
 <div class="trust-footer">
-  🔒 We only use your details to find and update your order.<br>
-  <strong>Elite Customs</strong> · RNG Plaza, Nairobi · Pay via Till <strong>4090756</strong>
+  We only use your details to find and update your order.<br>
+  <strong>Pixel Hub</strong> · RNG Plaza, Nairobi · Pay via Till <strong>4090756</strong>
 </div>
 
 <!-- Bug fix: toggleLog()/log() already existed in the script but had no
@@ -108,12 +108,12 @@ log('Track page loaded');
 // (itemType/quantity/status/totalAmount) into one consistent shape.
 
 function statusMeta(productionStatus) {
-  if (productionStatus === 'delivered') return { dot: 'completed', icon: '🟢', label: 'Delivered' };
-  if (productionStatus === 'ready') return { dot: 'ready', icon: '🔵', label: 'Ready for Pickup' };
-  if (productionStatus === 'printing') return { dot: 'progress', icon: '🟡', label: 'Printing' };
-  if (productionStatus === 'designing') return { dot: 'progress', icon: '🟡', label: 'Designing' };
-  if (productionStatus === 'finishing') return { dot: 'progress', icon: '🟡', label: 'Finishing' };
-  return { dot: 'pending', icon: '🔴', label: 'Received — Pending' };
+  if (productionStatus === 'delivered') return { dot: 'completed', icon: '', label: 'Delivered' };
+  if (productionStatus === 'ready') return { dot: 'ready', icon: '', label: 'Ready for Pickup' };
+  if (productionStatus === 'printing') return { dot: 'progress', icon: '', label: 'Printing' };
+  if (productionStatus === 'designing') return { dot: 'progress', icon: '', label: 'Designing' };
+  if (productionStatus === 'finishing') return { dot: 'progress', icon: '', label: 'Finishing' };
+  return { dot: 'pending', icon: '', label: 'Received — Pending' };
 }
 
 async function doSearch() {
@@ -162,7 +162,7 @@ async function doSearch() {
   } catch (e) {
     log('Search error: ' + e.code + ' — ' + e.message);
     if (e.code === 'permission-denied') {
-      msg.className = 'error'; msg.textContent = 'Order tracking is not enabled yet. Ask Elite Customs to finish setup.';
+      msg.className = 'error'; msg.textContent = 'Order tracking is not enabled yet. Ask Pixel Hub to finish setup.';
     } else if (e.code === 'unavailable') {
       msg.className = 'error'; msg.textContent = 'Could not reach the server. Check your connection.';
     } else {
@@ -194,7 +194,7 @@ function renderOrders(list) {
     if (o.artworkUrl) {
       html += '<div class="field"><div class="lbl">Your Design</div><div class="val">';
       html += '<a href="' + o.artworkUrl + '" target="_blank"><img src="' + o.artworkUrl + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #FF2E63"></a>';
-      html += '<br><span style="color:#8A8A93;font-size:0.75rem">📎 ' + text(o.artworkFilename || 'design file') + '</span>';
+      html += '<br><span style="color:#8A8A93;font-size:0.75rem">' + text(o.artworkFilename || 'design file') + '</span>';
       html += '</div></div>';
     }
 
@@ -212,7 +212,7 @@ function renderOrders(list) {
       html += '</div>';
     }
 
-    html += '<div class="field" style="margin-top:10px"><div class="lbl">Pickup</div><div class="val">Elite Customs, RNG Plaza</div></div>';
+    html += '<div class="field" style="margin-top:10px"><div class="lbl">Pickup</div><div class="val">Pixel Hub, RNG Plaza</div></div>';
 
     // Feature: Customer Reviews & Ratings — once an order is delivered,
     // give the customer a one-tap way to leave a star rating right here
@@ -236,7 +236,7 @@ var reviewRatings = {};  // orderId -> selected star count (1-5), before submit
 var reviewOrderData = {}; // orderId -> {receiptNumber, customerName, phone}, populated by renderOrders
 
 function reviewThanksHtml() {
-  return '<div class="reviewBox" style="text-align:center;color:#4ade80;font-size:0.85rem">🙏 Thanks for your rating!</div>';
+  return '<div class="reviewBox" style="text-align:center;color:#4ade80;font-size:0.85rem">Thanks for your rating!</div>';
 }
 
 function reviewStarsHtml(orderId, current) {
@@ -250,7 +250,7 @@ function reviewStarsHtml(orderId, current) {
 
 function reviewFormHtml(orderId) {
   var html = '<div class="reviewBox">';
-  html += '<div style="color:#D4AF37;font-weight:700;font-size:0.85rem;margin-bottom:2px">⭐ How was your experience?</div>';
+  html += '<div style="color:#D4AF37;font-weight:700;font-size:0.85rem;margin-bottom:2px">How was your experience?</div>';
   html += '<div id="reviewStars-' + orderId + '">' + reviewStarsHtml(orderId, 0) + '</div>';
   html += '<textarea id="reviewComment-' + orderId + '" placeholder="Anything you\'d like to add? (optional)"></textarea>';
   html += '<button onclick="submitReview(\'' + orderId + '\')">Submit Rating</button>';
@@ -295,7 +295,7 @@ async function submitReview(orderId) {
   } catch (e) {
     log('Review submit error: ' + e.code + ' — ' + e.message);
     msg.className = 'error';
-    msg.textContent = e.code === 'permission-denied' ? 'Ratings aren\'t enabled yet — ask Elite Customs to finish setup.' : 'Could not submit — try again.';
+    msg.textContent = e.code === 'permission-denied' ? 'Ratings aren\'t enabled yet — ask Pixel Hub to finish setup.' : 'Could not submit — try again.';
   }
 }
 </script>
