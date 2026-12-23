@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Pixel Hub — admin skin (Phase 3). Load AFTER admin.html's own <style> and
+   after css/tokens.css. Visual only: no selector here hides, moves or
+   renames anything admin.html's JavaScript reads. Remove the <link> to
+   revert to the previous look.
+   Layout language from Sneat (260px sidebar, soft active pill, flat cards,
+   quiet tables). Colour and type from the Pixel Hub blueprint:
+     violet = primary action, red = urgent, mint = money, gold = premium.
+   ========================================================================== */
+body{font-family:var(--font-body);background:var(--ink)}
+.navContent{max-width:1080px}
+
+/* ---- Sidebar (Sneat layout) ---- */
+@media (min-width:860px){
+  .navSidebar{width:260px;padding:var(--sp-5) var(--sp-4)}
+  .navSidebar .navBrand{font-family:var(--font-display);font-weight:400;font-size:1.75rem;letter-spacing:1px;padding:0 var(--sp-3) var(--sp-5)}
+  .navSidebar button{gap:var(--sp-3);font-weight:600;font-size:.9375rem;min-height:var(--touch);padding:0 var(--sp-3);border-radius:var(--radius-sm);margin-bottom:var(--sp-1)}
+  .navSidebar button:hover{background:rgba(124,92,252,.08);color:var(--text)}
+  .navSidebar button.active{background:rgba(124,92,252,.16);color:#B7A6FF}
+}
+.navSidebar .bx,.navBtn .bx,.navMoreMenu .bx{font-size:1.25rem;flex:none}
+.navBtn.active,.navMoreMenu button.active{color:#B7A6FF}
+.navBtn{font-weight:600}
+.navBtn .navIcon{display:flex;font-size:1.35rem}
+.navBottomBar{background:var(--surface);box-shadow:0 -1px 0 var(--line)}
+.navMoreMenu button{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--touch)}
+
+/* ---- Headings: one display moment, plain headings elsewhere ---- */
+h1{font-family:var(--font-display)!important;font-weight:400!important;letter-spacing:1px!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;font-size:2.5rem!important;line-height:1!important}
+h2{font-family:var(--font-display);font-weight:400;letter-spacing:.5px;font-size:1.5rem;padding-bottom:0;color:var(--text)}
+h2::after{display:none}
+.card.collapsible h2::after{display:inline;color:var(--muted)}
+.sub{font-size:var(--fs-caption);letter-spacing:.4px}
+
+/* ---- Cards: flat surface, one hairline, no gradient ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5);margin-bottom:var(--sp-4);box-shadow:var(--elev-raised)}
+.card.collapsible.collapsed{padding:var(--sp-3) var(--sp-4)}
+.eyebrow{background:rgba(124,92,252,.16)!important;color:#B7A6FF!important;border-radius:var(--sp-1);padding:var(--sp-1) var(--sp-2);letter-spacing:.8px}
+.peel::after{display:none}
+
+/* ---- Buttons: violet primary, outline secondary, red danger ---- */
+button{background:var(--ph-action);color:#fff;font-weight:600;letter-spacing:0;border-radius:var(--radius-sm);min-height:var(--touch)}
+button:hover:not(:disabled){filter:none;background:#6C4CEA;box-shadow:none}
+button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+button.secondary{background:transparent;color:#B7A6FF;border:1px solid var(--ph-action)}
+button.secondary:hover:not(:disabled){background:rgba(124,92,252,.12)}
+button.danger{background:var(--ph-urgent);color:#0B0B0E;box-shadow:none}
+button.small{min-height:36px}
+.navSidebar button,.navBtn,.navMoreMenu button{min-height:0}
+@media (min-width:860px){.navSidebar button{min-height:var(--touch)}}
+.navBtn{min-height:56px}
+.navMoreMenu button{min-height:var(--touch)}
+
+/* ---- Inputs ---- */
+input,select,textarea{border-radius:var(--radius-sm);min-height:var(--touch)}
+textarea{min-height:0}
+input:focus,select:focus,textarea:focus{border-color:var(--ph-action);box-shadow:0 0 0 3px rgba(124,92,252,.22)}
+
+/* ---- Stat boxes: quiet card, number is the hero ---- */
+.stat-box{background:var(--surface2);text-align:left;padding:var(--sp-4);box-shadow:none}
+.stat-box::before{display:none}
+.stat-box .num{color:var(--text);font-family:var(--font-display);font-weight:400;font-size:2rem;letter-spacing:.5px}
+.stat-box .lbl{font-size:var(--fs-caption);letter-spacing:.3px;text-transform:none;font-weight:600}
+
+/* ---- Tables (Sneat style) ---- */
+th{color:var(--muted);background:var(--surface2);font-size:var(--fs-caption);letter-spacing:.5px;padding:var(--sp-3) var(--sp-2)}
+td{color:var(--text);padding:var(--sp-3) var(--sp-2)}
+th:first-child{border-top-left-radius:var(--radius-sm)}
+th:last-child{border-top-right-radius:var(--radius-sm)}
+
+/* ---- Badges: same meanings as the blueprint ---- */
+.badge{font-size:var(--fs-caption);padding:var(--sp-1) var(--sp-2);border-radius:999px;font-weight:600;letter-spacing:0;box-shadow:none}
+.badge.progress{background:rgba(124,92,252,.16);color:#B7A6FF;box-shadow:none}
+.badge.paid,.badge.pending,.badge.ready,.badge.dupe{box-shadow:none}
+
+.toast{border-radius:var(--radius-sm);font-weight:600}
+
+/* ---- Follow-ups from the first visual check ---- */
+.eyebrow{transform:none!important}
+.card.tier-floating::before{display:none}
+.card.tier-floating{border-color:rgba(124,92,252,.28)}
+@media (max-width:859px){
+  h1{font-size:2rem!important}
+  /* the report button sat on top of the "More" tab; lift it above the bar */
+  #flagIssueBtn{bottom:76px!important}
+}
+
+/* form controls never exceed their card */
+input,textarea,select{max-width:100%;box-sizing:border-box}

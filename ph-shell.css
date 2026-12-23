@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Pixel Hub app shell for the worker workspace (Sneat layout language):
+   260px sidebar on desktop, 3-tab bottom bar on mobile, content card column.
+   Load after tokens.css, icons.css, skin-admin.css.
+   ========================================================================== */
+body.ph-worker{max-width:none!important;margin:0!important;padding:var(--sp-4) var(--sp-4) 96px!important;background:var(--ink)!important}
+body.ph-worker>*:not(script):not(#toastBox):not(.navBottomBar){max-width:1100px;margin-left:auto;margin-right:auto}
+.wk-section{display:none}
+.wk-section.active-section{display:block}
+.hidden.wk-section{display:none!important}
+
+.navSidebar{display:none}
+.navBottomBar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-nav);display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.navBtn{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;color:var(--muted);font:600 .75rem var(--font-body);box-shadow:none;border-radius:0}
+.navBtn:hover:not(:disabled){background:none}
+.navBtn .bx{font-size:1.4rem}
+.navBtn.active{color:#B7A6FF}
+@media (min-width:860px){
+  #workerSection{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:var(--sp-5);align-items:start}
+  #workerSection.hidden{display:none!important}
+  #workerSection>*{grid-column:2}
+  #workerSection>.navSidebar{grid-column:1;grid-row:1 / span 12;display:flex;flex-direction:column;position:sticky;top:var(--sp-4);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4)}
+  .navSidebar .navBrand{font:400 1.75rem/1 var(--font-display);letter-spacing:1px;padding:0 var(--sp-3) var(--sp-4)}
+  .navSidebar button{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;justify-content:flex-start;min-height:var(--touch);padding:0 var(--sp-3);margin-bottom:var(--sp-1);background:none;color:var(--muted);font:600 .9375rem var(--font-body);box-shadow:none;border-radius:var(--radius-sm)}
+  .navSidebar button .bx{font-size:1.25rem}
+  .navSidebar button:hover:not(:disabled){background:rgba(124,92,252,.08);color:var(--text)}
+  .navSidebar button.active{background:rgba(124,92,252,.16);color:#B7A6FF}
+  .navBottomBar{display:none}
+}
+
+/* ── Worker palette alignment (legacy inline colours → Pixel Hub tokens) ── */
+body.ph-worker [style*="border-left:3px solid #C6FF3D"]{border-left-color:var(--ph-action)!important}
+body.ph-worker .eyebrow[style*="#C6FF3D"]{background:rgba(124,92,252,.18)!important;color:#B7A6FF!important}
+body.ph-worker #statSalesToday,body.ph-worker #statTipsToday{color:var(--ph-money)!important}
+body.ph-worker #statItemsToday,body.ph-worker #statCountToday{color:var(--text)!important}
+body.ph-worker textarea{width:100%;min-height:96px}
+body.ph-worker #flagIssueBtn{background:var(--surface2,#212127)!important;color:var(--text)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important}

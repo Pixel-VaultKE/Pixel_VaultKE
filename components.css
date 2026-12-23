@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Pixel Hub — component styles (Phase 1, UI_UX_BLUEPRINT.md §10)
+   Requires css/tokens.css. Every class is prefixed .ph- so it cannot clash
+   with any existing page CSS or any id/class that existing JS reads.
+   Covered here: Badge, StatCard, ActionCard, OrderCard, ProductCard,
+   SectionHeader, EmptyState, LoadingState, Modal, Toast, plus Button/Grid.
+   NavSidebar and NavBottomBar land with the admin/worker phase (shell.css).
+   The JS helpers that generate this markup come in Phase 2 (js/ui.js).
+   ========================================================================== */
+
+/* ---- Button (44px touch target) ---- */
+.ph-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--touch);padding:0 var(--sp-4);border-radius:var(--radius-sm);border:1px solid var(--ph-action);background:var(--ph-action);color:#fff;font:600 var(--fs-body)/1 var(--font-body);cursor:pointer;text-decoration:none}
+.ph-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.ph-btn:disabled{opacity:.5;cursor:not-allowed}
+.ph-btn--ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.ph-btn--danger{background:var(--ph-urgent);border-color:var(--ph-urgent);color:#0B0B0E}
+.ph-btn--block{display:flex;width:100%}
+
+/* ---- Badge: status colours with one consistent shape ---- */
+.ph-badge{display:inline-block;padding:var(--sp-1) var(--sp-2);border-radius:999px;font:600 var(--fs-caption)/1.2 var(--font-body);background:rgba(138,138,147,.16);color:var(--muted);white-space:nowrap}
+.ph-badge--money{background:rgba(34,211,170,.14);color:var(--ph-money)}
+.ph-badge--urgent{background:rgba(255,92,114,.14);color:var(--ph-urgent)}
+.ph-badge--info{background:rgba(91,141,239,.14);color:var(--ph-info)}
+.ph-badge--premium{background:rgba(212,175,55,.14);color:var(--ph-premium)}
+.ph-badge--action{background:rgba(124,92,252,.16);color:#B7A6FF}
+
+/* ---- Cards: raised by default, flat or floating on purpose ---- */
+.ph-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);box-shadow:var(--elev-raised)}
+.ph-card--flat{box-shadow:var(--elev-flat);background:transparent}
+.ph-card--floating{box-shadow:var(--elev-floating);background:var(--surface2)}
+
+/* ---- StatCard ---- */
+.ph-stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);box-shadow:var(--elev-raised);display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ph-stat__label{font:600 var(--fs-caption)/1.3 var(--font-body);color:var(--muted)}
+.ph-stat__value{font:400 2rem/1.1 var(--font-display);letter-spacing:.5px;color:var(--text);overflow-wrap:anywhere}
+.ph-stat--money .ph-stat__value{color:var(--ph-money)}
+.ph-stat--urgent .ph-stat__value{color:var(--ph-urgent)}
+.ph-stat__note{font:400 var(--fs-caption)/1.3 var(--font-body);color:var(--muted)}
+
+/* ---- ActionCard: something needs attention + a clear next step ---- */
+.ph-action{background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--ph-urgent);border-radius:var(--radius);padding:var(--sp-4);box-shadow:var(--elev-floating);display:flex;flex-direction:column;gap:var(--sp-3)}
+.ph-action--info{border-left-color:var(--ph-info)}
+.ph-action--money{border-left-color:var(--ph-money)}
+.ph-action__title{font:600 var(--fs-body)/1.3 var(--font-body);color:var(--text)}
+.ph-action__text{font:400 .9375rem/1.4 var(--font-body);color:var(--muted)}
+
+/* ---- OrderCard ---- */
+.ph-order{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4);box-shadow:var(--elev-raised);display:grid;gap:var(--sp-2)}
+.ph-order__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.ph-order__id{font:400 1.25rem/1 var(--font-display);letter-spacing:.5px}
+.ph-order__meta{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);font:400 .9375rem/1.4 var(--font-body);color:var(--muted)}
+.ph-order__total{font-weight:600;color:var(--ph-money)}
+.ph-order__foot{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-1)}
+
+/* ---- ProductCard ---- */
+.ph-product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--elev-raised);display:flex;flex-direction:column;min-width:0}
+.ph-product__media{aspect-ratio:4/3;background:var(--surface3);display:flex;align-items:center;justify-content:center;color:var(--muted);font:600 var(--fs-caption)/1 var(--font-body)}
+.ph-product__media img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-product__body{padding:var(--sp-3);display:grid;gap:var(--sp-1);flex:1}
+.ph-product__name{font:600 .9375rem/1.3 var(--font-body);color:var(--text);overflow-wrap:anywhere}
+.ph-product__price{font:400 1.25rem/1 var(--font-display);letter-spacing:.5px;color:var(--ph-money)}
+.ph-product__foot{padding:0 var(--sp-3) var(--sp-3)}
+
+/* ---- SectionHeader ---- */
+.ph-section-header{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);margin:var(--sp-6) 0 var(--sp-4)}
+.ph-section-header__title{font:400 var(--fs-heading)/var(--lh-tight) var(--font-display);letter-spacing:.5px;color:var(--text);margin:0}
+.ph-section-header__hint{font:600 var(--fs-caption)/1.3 var(--font-body);color:var(--muted)}
+
+/* ---- EmptyState ---- */
+.ph-empty{text-align:center;padding:var(--sp-7) var(--sp-4);color:var(--muted);display:grid;gap:var(--sp-2);justify-items:center}
+.ph-empty__title{font:600 var(--fs-body)/1.3 var(--font-body);color:var(--text)}
+.ph-empty__text{font:400 .9375rem/1.4 var(--font-body);max-width:32ch}
+
+/* ---- LoadingState (skeleton) ---- */
+.ph-loading{display:grid;gap:var(--sp-2)}
+.ph-loading__bar{height:var(--sp-4);border-radius:var(--sp-1);background:linear-gradient(90deg,var(--surface2) 25%,var(--surface3) 50%,var(--surface2) 75%);background-size:200% 100%;animation:ph-shimmer 1.4s linear infinite}
+.ph-loading__bar--short{width:60%}
+@keyframes ph-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ph-loading__bar{animation:none}}
+
+/* ---- Modal ---- */
+.ph-modal{position:fixed;inset:0;z-index:var(--z-modal);display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:0}
+.ph-modal.is-open{display:flex}
+.ph-modal__dialog{width:100%;max-height:90vh;overflow:auto;background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:var(--sp-5);box-shadow:var(--elev-floating)}
+.ph-modal__title{font:400 var(--fs-heading)/var(--lh-tight) var(--font-display);letter-spacing:.5px;margin:0 0 var(--sp-3)}
+.ph-modal__actions{display:flex;gap:var(--sp-2);justify-content:flex-end;margin-top:var(--sp-5);flex-wrap:wrap}
+@media (min-width:640px){.ph-modal{align-items:center;padding:var(--sp-5)}.ph-modal__dialog{max-width:32rem;border-radius:var(--radius-lg)}}
+
+/* ---- Toast ---- */
+.ph-toast{position:fixed;left:50%;bottom:var(--sp-5);transform:translateX(-50%);z-index:var(--z-toast);max-width:calc(100vw - var(--sp-5)*2);background:var(--surface3);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font:600 .9375rem/1.3 var(--font-body);box-shadow:var(--elev-floating)}
+.ph-toast--money{border-color:var(--ph-money)}
+.ph-toast--urgent{border-color:var(--ph-urgent)}
+
+/* ---- Grids: 1 col mobile, 2 tablet, 3-4 desktop ---- */
+.ph-grid{display:grid;gap:var(--sp-4);grid-template-columns:1fr;min-width:0}
+@media (min-width:640px){.ph-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.ph-grid{grid-template-columns:repeat(3,1fr)}.ph-grid--4{grid-template-columns:repeat(4,1fr)}}

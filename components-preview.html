@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Hub components (preview, not a site page)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/components.css">
+<style>body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font-body);padding:var(--sp-4)}main{max-width:1100px;margin:0 auto}</style>
+</head><body><main>
+<h1 class="ph-display">Pixel Hub</h1><p class="ph-caption">Component preview. Sample values only.</p>
+<div class="ph-section-header"><h2 class="ph-section-header__title">Today</h2><span class="ph-section-header__hint">Sample data</span></div>
+<div class="ph-grid ph-grid--4">
+ <div class="ph-stat ph-stat--money"><span class="ph-stat__label">Revenue</span><span class="ph-stat__value">KSH 12,400</span><span class="ph-stat__note">Sample</span></div>
+ <div class="ph-stat"><span class="ph-stat__label">Orders</span><span class="ph-stat__value">18</span></div>
+ <div class="ph-stat ph-stat--urgent"><span class="ph-stat__label">Unpaid</span><span class="ph-stat__value">KSH 3,200</span></div>
+ <div class="ph-stat"><span class="ph-stat__label">Low stock</span><span class="ph-stat__value">4</span></div>
+</div>
+<div class="ph-section-header"><h2 class="ph-section-header__title">Needs attention</h2></div>
+<div class="ph-grid">
+ <div class="ph-action"><div class="ph-action__title">3 orders waiting for deposit</div><div class="ph-action__text">Production starts after 60% is paid.</div><button class="ph-btn ph-btn--block">Review orders</button></div>
+ <div class="ph-action ph-action--info"><div class="ph-action__title">Stock check due</div><div class="ph-action__text">Last audit was 6 days ago.</div><button class="ph-btn ph-btn--ghost ph-btn--block">Open stock</button></div>
+ <div class="ph-order"><div class="ph-order__head"><span class="ph-order__id">EC-SAMPLE-001</span><span class="ph-badge ph-badge--info">In production</span></div><div class="ph-order__meta"><span>Sample Customer</span><span class="ph-order__total">KSH 1,500</span></div><div class="ph-order__foot"><button class="ph-btn">Record payment</button><button class="ph-btn ph-btn--ghost">Open</button></div></div>
+</div>
+<div class="ph-section-header"><h2 class="ph-section-header__title">Products</h2></div>
+<div class="ph-grid">
+ <div class="ph-product"><div class="ph-product__media">No image</div><div class="ph-product__body"><span class="ph-product__name">Sample sticker pack</span><span class="ph-product__price">KSH 150</span></div><div class="ph-product__foot"><button class="ph-btn ph-btn--block">Add to cart</button></div></div>
+ <div class="ph-empty"><span class="ph-empty__title">No orders yet</span><span class="ph-empty__text">New orders appear here as soon as they are placed.</span></div>
+ <div class="ph-loading"><div class="ph-loading__bar"></div><div class="ph-loading__bar ph-loading__bar--short"></div><div class="ph-loading__bar"></div></div>
+</div>
+<p><span class="ph-badge">Neutral</span> <span class="ph-badge ph-badge--money">Paid</span> <span class="ph-badge ph-badge--urgent">Overdue</span> <span class="ph-badge ph-badge--premium">Settings</span> <span class="ph-badge ph-badge--action">New</span></p>
+<div class="ph-toast ph-toast--money" style="position:static;transform:none;display:inline-block">Payment recorded</div>
+</main></body></html>

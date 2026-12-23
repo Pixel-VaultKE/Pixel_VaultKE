@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Pixel Hub — design tokens (Phase 1, UI_UX_BLUEPRINT.md §03)
+   New file. Nothing existing links to it yet; pages adopt it one at a time.
+
+   Legacy names (--ink, --hot, --volt ...) are kept so existing page CSS
+   keeps working. Values are the NEWER palette already used by admin.html,
+   customer.html and apply.html. worker.html and index.html still carry the
+   older magenta/lime/cyan values; they switch when those pages migrate.
+
+   Semantic tokens (--ph-*) carry the blueprint's meanings:
+     money / success  -> --ph-money    (volt)
+     urgent / attention -> --ph-urgent (danger red)
+     informational    -> --ph-info     (sky)
+     premium / settings -> --ph-premium (gold)
+     primary action   -> --ph-action   (violet)
+
+   Breakpoints (media queries cannot read variables, so they are literal):
+     mobile  < 640px
+     tablet  640px - 959px   (@media (min-width:640px))
+     desktop >= 960px        (@media (min-width:960px))
+   ========================================================================== */
+:root{
+  /* palette */
+  --ink:#0B0B0E;
+  --surface:#151518;
+  --surface2:#1D1D22;
+  --surface3:#26262C;
+  --hot:#7C5CFC;
+  --volt:#22D3AA;
+  --sky:#5B8DEF;
+  --gold:#D4AF37;
+  --danger:#FF5C72;
+  --line:rgba(255,255,255,0.09);
+  --line-soft:rgba(255,255,255,0.05);
+  --text:#F2F2F4;
+  --muted:#8A8A93;
+
+  /* semantic roles */
+  --ph-action:var(--hot);
+  --ph-money:var(--volt);
+  --ph-urgent:var(--danger);
+  --ph-info:var(--sky);
+  --ph-premium:var(--gold);
+
+  /* typography: four roles */
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fs-display:clamp(2.25rem,6vw,3.5rem);
+  --fs-heading:1.5rem;
+  --fs-body:1rem;
+  --fs-caption:.8125rem;
+  --lh-tight:1.1;
+  --lh-body:1.5;
+
+  /* spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:24px;
+  --sp-6:32px;
+  --sp-7:48px;
+
+  /* shape */
+  --radius-sm:8px;
+  --radius:12px;
+  --radius-lg:16px;
+  --touch:44px;               /* minimum thumb target, blueprint §09 */
+
+  /* elevation: flat / raised / floating */
+  --elev-flat:none;
+  --elev-raised:0 1px 0 rgba(255,255,255,.04) inset,0 4px 16px rgba(0,0,0,.35);
+  --elev-floating:0 12px 32px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);
+
+  /* layering */
+  --z-nav:50;
+  --z-modal:100;
+  --z-toast:120;
+}
+
+/* type roles as utility classes (ph- prefix: cannot collide with page CSS) */
+.ph-display{font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:.5px;font-weight:400}
+.ph-heading{font-family:var(--font-display);font-size:var(--fs-heading);line-height:var(--lh-tight);letter-spacing:.5px;font-weight:400}
+.ph-body{font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);font-weight:400}
+.ph-body strong{font-weight:600}
+.ph-caption{font-family:var(--font-body);font-size:var(--fs-caption);font-weight:600;color:var(--muted);line-height:1.3}
