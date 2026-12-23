@@ -1,0 +1,53 @@
+PROPOSED FIX — one block only. Everything else in firestore.rules is
+unchanged. This is NOT applied to your real file anywhere — it's here for
+you to review, and this specific change still needs emulator verification
+like everything else in this audit, same as the rest.
+
+WHAT'S WRONG (found by hand-reading the rule, not by running anything):
+
+    match /businesses/{businessId}/products/{productId} {
+      allow read: if canAccessTenantData(businessId);
+      allow write: if canAccessTenantData(businessId) &&
+        (!('businessId' in request.resource.data) || request.resource.data.businessId == businessId);
+    }
+
+`write` = create + update + delete, combined. On a DELETE request,
+Firestore sets `request.resource` to null — there is no new document, so
+there's nothing to inspect. This rule unconditionally evaluates
+`request.resource.data` as part of the AND, with no branch that skips it
+for deletes. Reading `.data` off null throws, and a thrown error inside a
+security rule condition makes that condition evaluate to false — same
+failure mode the Elite Customs section's own comment already describes
+for a different function ("a thrown error inside a boolean expression
+evaluates that expression to false").
+
+Net effect, if this reading is correct: NOBODY can delete a product right
+now — not the owner, not a worker, nobody — because the delete branch of
+`write` can never satisfy the second half of that AND. This fails closed
+(no cross-tenant hole opens up from it), but it silently breaks a real
+feature. It's exactly the kind of thing that looks fine in every read/set
+test and only shows up the first time someone actually tries to delete
+something in production.
+
+Both of the delete tests added to tenant-boundary.test.js this round
+(same-tenant delete should succeed, worker-role delete should succeed)
+are specifically there to prove whether this reading is right. If they
+fail on the real run, this is confirmed; if they pass, my reading was
+wrong and this proposal is moot — either way, don't take the fix below on
+faith, take the test output.
+
+THE FIX — split `write` into create/update (which legitimately need to
+inspect request.resource.data) and delete (which doesn't need to touch it
+at all — deleting is authorized purely by "are you an active member of
+the business this document lives under," the same thing canAccessTenantData
+already checks):
+
+    match /businesses/{businessId}/products/{productId} {
+      allow read: if canAccessTenantData(businessId);
+      allow create, update: if canAccessTenantData(businessId) &&
+        (!('businessId' in request.resource.data) || request.resource.data.businessId == businessId);
+      allow delete: if canAccessTenantData(businessId);
+    }
+
+This is the only change. Nothing else in firestore.rules is touched by
+this proposal.

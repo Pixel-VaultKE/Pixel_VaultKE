@@ -165,8 +165,17 @@ service cloud.firestore {
     }
 
     match /sales/{saleId} {
+      // createdAt can be a manually-picked time now, not just 'now' —
+      // see worker.html's sale form. Bounded here so the client-side
+      // check isn't the only thing stopping abuse: never in the future,
+      // never more than 24 hours back. This is a same-shift midnight
+      // correction, not a door to quietly rewrite which day a sale
+      // counts toward.
       allow create: if request.auth != null &&
-        (request.resource.data.workerId == request.auth.uid || isAdminOrOwner());
+        (request.resource.data.workerId == request.auth.uid || isAdminOrOwner()) &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.createdAt <= request.time + duration.value(5, 'm') &&
+        request.resource.data.createdAt >= request.time - duration.value(24, 'h');
       allow read, update: if request.auth != null &&
         (resource.data.workerId == request.auth.uid || isAdminOrOwner());
       allow delete: if isOwner();
@@ -237,6 +246,26 @@ service cloud.firestore {
       allow delete: if request.auth != null && isAdminOrOwner();
     }
 
+    // NEW — the Daily Check-In's own reminders/notes. Owner/admin only,
+    // matching who can actually see this card at all in admin.html.
+    // Task-type check-in entries don't land here — they go into the
+    // real `tasks` collection above via the same assignTask() write
+    // path, so this collection only ever holds reminder/note entries.
+    match /ownerLog/{entryId} {
+      // OWNER ONLY — this is deliberately isOwner(), not isAdminOrOwner().
+      // The Daily Check-In is Mike's own personal assistant panel, not a
+      // staff tool — an admin-role account should never see or write here.
+      allow create: if request.auth != null && isOwner()
+        && request.resource.data.type in ['reminder', 'note']
+        && request.resource.data.text is string && request.resource.data.text.size() > 0
+        && request.resource.data.status == 'open';
+      allow read: if request.auth != null && isOwner();
+      allow update: if request.auth != null && isOwner()
+        && request.resource.data.text == resource.data.text
+        && request.resource.data.type == resource.data.type;
+      allow delete: if false;
+    }
+
     match /counters/{counterId} {
       allow read: if true;
       allow write: if request.resource.data.count is int
@@ -261,8 +290,12 @@ service cloud.firestore {
     }
 
     match /expenses/{expenseId} {
+      // Same reasoning and same bound as sales above.
       allow create: if request.auth != null &&
-        (request.resource.data.workerId == request.auth.uid || isAdminOrOwner());
+        (request.resource.data.workerId == request.auth.uid || isAdminOrOwner()) &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.createdAt <= request.time + duration.value(5, 'm') &&
+        request.resource.data.createdAt >= request.time - duration.value(24, 'h');
       allow read: if request.auth != null &&
         (resource.data.workerId == request.auth.uid || isAdminOrOwner());
       allow update, delete: if isAdminOrOwner();
@@ -358,11 +391,11 @@ service cloud.firestore {
       // with a raw client write, bypassing the Cloud Function entirely.
       // That would mark an application approved in the database with no
       // real Firebase Auth account or uploaders/ profile ever created —
-      // a "ghost approval" that looks fine in applications.html but
-      // leaves the applicant unable to actually log in. Not because
-      // today's UI does this (it doesn't — review() only ever calls the
-      // Cloud Function), but because the invariant should hold whether
-      // or not every future write happens to remember to use it.
+      // a "ghost approval" that looks fine in admin.html but leaves the
+      // applicant unable to actually log in. Not because today's UI does
+      // this (it doesn't — review() only ever calls the Cloud Function),
+      // but because the invariant should hold whether or not every
+      // future write happens to remember to use it.
       allow update: if false;
 
       // A submitter can read only their own application (to check
@@ -379,6 +412,17 @@ service cloud.firestore {
     // ever, can write here directly.
     match /uploaders/{uploaderId} {
       allow read: if isAdminOrOwner() || (request.auth != null && request.auth.uid == uploaderId);
+      allow write: if false;
+    }
+
+    // Only submitPicture (create) and reviewSubmission (accept/reject)
+    // — both Cloud Functions, both bypass this rule via the Admin SDK —
+    // can ever write here. That's deliberate: submitPicture is the only
+    // place the imageHash duplicate check actually happens, so a direct
+    // client write would skip it entirely.
+    match /submissions/{submissionId} {
+      allow read: if isAdminOrOwner()
+        || (request.auth != null && resource.data.uploaderId == request.auth.uid);
       allow write: if false;
     }
 
