@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Worker</title>
+<title>Pixel Hub - Worker</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <style>
 *{box-sizing:border-box}
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
@@ -70,8 +72,14 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
 .dot.progress{background:#facc15;color:#facc15}
 .dot.completed{background:#4ade80;color:#4ade80}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
+<link rel="stylesheet" href="css/ph-shell.css">
 </head>
-<body>
+<body class="ph-worker">
 
 <!-- Locked-down customer self-entry — the actual fix for handing a
      worker's phone to a customer. Everything on this screen is opaque and
@@ -82,7 +90,7 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
      rest of the page is just hidden behind this while it's open. -->
 <div id="customerSelfEntryOverlay" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#0D0D10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
   <div style="width:100%;max-width:360px;text-align:center">
-    <p style="font-size:1.1rem;font-weight:700;margin-bottom:6px">👋 Please enter your details</p>
+    <p style="font-size:1.1rem;font-weight:700;margin-bottom:6px"> Please enter your details</p>
     <p style="color:#888;font-size:0.85rem;margin-bottom:20px">Just your name and phone number — hand the phone back when you're done.</p>
     <input type="text" id="selfEntryName" placeholder="Your name" style="font-size:1.1rem;padding:14px;margin-bottom:12px">
     <input type="tel" id="selfEntryPhone" placeholder="Your phone number" style="font-size:1.1rem;padding:14px;margin-bottom:20px">
@@ -91,13 +99,13 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
   </div>
 </div>
 
-<div class="peel" style="margin-bottom:16px">
-  <span class="eyebrow" style="background:#29D3F5;color:#0D0D10">Team Portal</span>
-  <h1 style="background:linear-gradient(100deg,#D4AF37,#29D3F5);-webkit-background-clip:text;background-clip:text;color:transparent">ELITE CUSTOMS — WORKER</h1>
+<div style="margin-bottom:16px">
+  <p class="ph-kicker">Team Portal</p>
+  <h1>PIXEL HUB — WORKER</h1>
   <p class="sub" style="margin-bottom:0">Your Workspace</p>
 </div>
 
-<div id="offlineBanner" class="offline-banner hidden">⚠️ No internet connection. Reconnect to sign in or save sales.</div>
+<div id="offlineBanner" class="offline-banner hidden"> No internet connection. Reconnect to sign in or save sales.</div>
 
 <div id="loginSection" class="card">
   <h2>Worker Login</h2>
@@ -108,6 +116,17 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
 </div>
 
 <div id="workerSection" class="hidden">
+  <nav class="navSidebar" aria-label="Worker">
+    <div class="navBrand">PIXEL HUB</div>
+    <button type="button" class="active" data-wnav="now" onclick="showWorkerSection('now')"><i class="bx bx-bolt-circle"></i> Do Now</button>
+    <button type="button" data-wnav="report" onclick="showWorkerSection('report')"><i class="bx bx-receipt"></i> Report</button>
+    <button type="button" data-wnav="history" onclick="showWorkerSection('history')"><i class="bx bx-history"></i> History</button>
+  </nav>
+  <div class="navBottomBar">
+    <button type="button" class="navBtn active" data-wnav="now" onclick="showWorkerSection('now')"><i class="bx bx-bolt-circle"></i>Do Now</button>
+    <button type="button" class="navBtn" data-wnav="report" onclick="showWorkerSection('report')"><i class="bx bx-receipt"></i>Report</button>
+    <button type="button" class="navBtn" data-wnav="history" onclick="showWorkerSection('history')"><i class="bx bx-history"></i>History</button>
+  </div>
   <div class="card peel" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-left:3px solid #C6FF3D">
     <div>
       <span class="eyebrow" style="background:#C6FF3D;color:#0D0D10">You're In</span>
@@ -117,7 +136,7 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     <button onclick="doLogout()" class="secondary" style="width:auto;padding:8px 16px;font-size:0.85rem">Logout</button>
   </div>
 
-  <div class="card" style="padding:14px 16px">
+  <div class="wk-section card" style="padding:14px 16px" data-wsection="now">
     <div style="color:#888;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px">Today</div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">
       <div><div id="statSalesToday" style="color:#D4AF37;font-family:'Bebas Neue',sans-serif;font-size:1.3rem">KSH 0</div><div style="color:#888;font-size:0.62rem;text-transform:uppercase">Sales</div></div>
@@ -127,12 +146,12 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     </div>
   </div>
 
-  <div class="card" style="border-left:3px solid #C6FF3D">
-    <span class="eyebrow" style="background:#C6FF3D;color:#0D0D10">Sell</span><h2>⚡ Record a Sale</h2>
-    <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Tell Pixel Vault what happened — it matches your real catalog and asks when it's not sure.</p>
+  <div class="wk-section card" style="border-left:3px solid #C6FF3D" data-wsection="now">
+    <span class="eyebrow" style="background:#C6FF3D;color:#0D0D10">Sell</span><h2> Record a Sale</h2>
+    <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Tell Pixel Hub what happened — it matches your real catalog and asks when it's not sure.</p>
     <input type="text" id="sCustomer" placeholder="Customer name (optional)">
     <input type="tel" id="sPhone" placeholder="Customer phone (optional, links their history)" onblur="checkForExistingOrder()">
-    <button type="button" class="secondary" style="margin-bottom:10px" onclick="openCustomerSelfEntry()">🔒 Let the customer type it themselves</button>
+    <button type="button" class="secondary" style="margin-bottom:10px" onclick="openCustomerSelfEntry()"> Let the customer type it themselves</button>
     <div id="existingOrderBanner" style="margin-bottom:10px"></div>
 
     <textarea id="quickSaleInput" placeholder="Sold 2 Naruto stickers and 1 iPhone case for KSh 700" style="min-height:60px"></textarea>
@@ -140,7 +159,7 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     <div id="quickSaleReview" style="margin-bottom:10px"></div>
 
     <div class="card" style="background:#18181c;border-color:#2a2a30;padding:12px;margin-bottom:12px">
-      <h2 style="font-size:0.85rem;margin-bottom:8px">📸 Tap what the client picked</h2>
+      <h2 style="font-size:0.85rem;margin-bottom:8px"> Tap what the client picked</h2>
       <input type="text" id="salePictureSearch" placeholder="Search design name..." oninput="renderSalePicturePicker(this.value)" style="margin-bottom:10px">
       <div id="salePictureGrid"><p style="color:#666;font-size:0.8rem">Loading catalog...</p></div>
     </div>
@@ -195,13 +214,13 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     <div id="saleMsg"></div>
   </div>
 
-  <div class="card">
-    <span class="eyebrow" style="background:#29D3F5;color:#0D0D10">From The Boss</span><h2>📋 My Tasks</h2>
+  <div class="wk-section card" data-wsection="now">
+    <span class="eyebrow" style="background:#29D3F5;color:#0D0D10">From The Boss</span><h2> My Tasks</h2>
     <div id="myTasksList"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div class="card collapsible collapsed" id="expenseCard">
-    <span class="eyebrow" style="background:#FF2E63;color:#fff">Expense</span><h2 onclick="toggleCard('expenseCard')">💸 Log Business Expense</h2>
+  <div class="wk-section card collapsible collapsed" id="expenseCard" data-wsection="report">
+    <span class="eyebrow" style="background:#FF2E63;color:#fff">Expense</span><h2 onclick="toggleCard('expenseCard')"> Log Business Expense</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Transport, airtime, restock, etc. Logged expenses can't be edited or removed by workers — the owner reviews them.</p>
     <select id="wExpCategory">
       <option value="Transport">Transport</option>
@@ -217,8 +236,8 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     <div id="wExpMsg"></div>
   </div>
 
-  <div class="card collapsible collapsed" id="checkOrderCard">
-    <span class="eyebrow" style="background:#29D3F5;color:#0D0D10">Check</span><h2 onclick="toggleCard('checkOrderCard')">🔎 Look Up Customer Order</h2>
+  <div class="wk-section card collapsible collapsed" id="checkOrderCard" data-wsection="now">
+    <span class="eyebrow" style="background:#29D3F5;color:#0D0D10">Check</span><h2 onclick="toggleCard('checkOrderCard')"> Look Up Customer Order</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Customer walked in? Search by phone number or order ID to check status.</p>
     <input type="text" id="lookupInput" placeholder="Phone number or Order ID">
     <button id="lookupBtn" onclick="lookupOrder()">Search</button>
@@ -230,8 +249,8 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
   </div>
 
 
-  <div class="card collapsible collapsed" id="stockCard">
-    <span class="eyebrow" style="background:#FF2E63;color:#fff">Stock</span><h2 onclick="toggleCard('stockCard')">📦 Restock</h2>
+  <div class="wk-section card collapsible collapsed" id="stockCard" data-wsection="report">
+    <span class="eyebrow" style="background:#FF2E63;color:#fff">Stock</span><h2 onclick="toggleCard('stockCard')"> Restock</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">How are you adding stock? New designs go straight up — if you need to change a price on something that already exists, ask the boss.</p>
     <div style="display:flex;gap:8px;margin-bottom:4px">
       <button type="button" class="secondary" style="flex:1" onclick="showStockMode('single')">+ Add one item</button>
@@ -263,20 +282,20 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
     </div>
 
     <div id="stockModeBulk" class="hidden" style="margin-top:12px">
-      <button type="button" class="secondary" onclick="downloadImportTemplate()">⬇️ Download CSV Template</button>
+      <button type="button" class="secondary" onclick="downloadImportTemplate()">⬇ Download CSV Template</button>
       <input type="file" id="bulkImportFile" accept=".csv" onchange="handleImportFile(this)" style="margin-top:10px">
       <div id="bulkImportPreview" style="margin-top:10px"></div>
     </div>
   </div>
 
-  <div class="card">
-    <span class="eyebrow" style="background:#D4AF37;color:#0D0D10">Your Wins</span><h2>🏆 Today</h2>
+  <div class="wk-section card" data-wsection="history">
+    <span class="eyebrow" style="background:#D4AF37;color:#0D0D10">Your Wins</span><h2> Today</h2>
     <div id="mySales"><p style="color:#888">Loading...</p></div>
 
-    <h2 style="font-size:0.85rem;margin-top:12px">📊 Last 7 Days</h2>
+    <h2 style="font-size:0.85rem;margin-top:12px"> Last 7 Days</h2>
     <div id="my7DayChart" style="margin-bottom:4px"><p style="color:#888;font-size:0.8rem">Loading...</p></div>
 
-    <h2 style="font-size:0.85rem;margin-top:12px">🎉 Tips</h2>
+    <h2 style="font-size:0.85rem;margin-top:12px"> Tips</h2>
     <p style="color:#888;font-size:0.78rem;margin:-6px 0 8px">Bonuses from the boss and tips customers left — separate from your sales.</p>
     <div id="myTipsTotal" style="color:#D4AF37;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;margin-bottom:8px">KSH 0</div>
     <div id="myTipsList"><p style="color:#888">Loading...</p></div>
@@ -285,7 +304,7 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
   <!-- Bug fix: toggleLog()/log() already existed in the script but had no
        matching panel on this page, so there was no way to see what went
        wrong if a sale failed to save. Collapsed by default. -->
-  <div class="card">
+  <div class="wk-section card" data-wsection="history">
     <h2 id="logToggle" onclick="toggleLog()" style="cursor:pointer;user-select:none;font-size:0.9rem;color:#888">Debug Log <span id="logArrow">▸</span></h2>
     <div id="log" class="hidden">Ready...\n</div>
   </div>
@@ -297,6 +316,7 @@ button.secondary:hover:not(:disabled){background:rgba(41,211,245,0.08);filter:no
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="shared.js"></script>
+<script src="js/worker-nav.js"></script>
 
 <script>
 window.onerror = function(msg, url, line) {
@@ -378,7 +398,7 @@ async function wAddInventoryItem() {
   var msg = document.getElementById('wInvMsg');
   if (!name) { msg.className = 'error'; msg.textContent = 'Enter an item name'; return; }
   var duplicate = rawInventory.some(function (inv) { return (inv.data.name || '').trim().toLowerCase() === name.toLowerCase(); });
-  if (duplicate) { msg.className = 'error'; msg.textContent = '⚠️ Already exists — use Bulk Import or the qty buttons to restock it instead'; return; }
+  if (duplicate) { msg.className = 'error'; msg.textContent = ' Already exists — use Bulk Import or the qty buttons to restock it instead'; return; }
   try {
     var newDoc = await db.collection('inventory').add({ name: name, qty: qty, minQty: minQty, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     logMovement(newDoc.id, name, qty, qty, 'restock');
@@ -434,7 +454,7 @@ async function wAddProduct() {
   if (!name) { msg.className = 'error'; msg.textContent = 'Enter a product name'; return; }
   if (retailPrice <= 0) { msg.className = 'error'; msg.textContent = 'Enter a retail price above 0'; return; }
   var duplicate = rawProducts.some(function (p) { return (p.data.name || '').trim().toLowerCase() === name.toLowerCase(); });
-  if (duplicate) { msg.className = 'error'; msg.textContent = '⚠️ A product with this name already exists — the boss can update its price, but a new one won\'t be created'; return; }
+  if (duplicate) { msg.className = 'error'; msg.textContent = ' A product with this name already exists — the boss can update its price, but a new one won\'t be created'; return; }
   var bulkError = validateBulkPricing(retailPrice, wholesalePrice, wholesaleMinQty);
   if (bulkError) { msg.className = 'error'; msg.textContent = bulkError; return; }
 
@@ -511,7 +531,7 @@ function renderSalePicturePicker(searchTerm) {
     var outOfStock = stockQty === 0;
     var imgHtml = p.data.imageUrl
       ? '<img src="' + p.data.imageUrl + '" alt="' + text(p.data.name) + '" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px 6px 0 0" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '<div style="width:100%;aspect-ratio:1;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.6rem;border-radius:6px 6px 0 0">🏷️</div>';
+      : '<div style="width:100%;aspect-ratio:1;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.6rem;border-radius:6px 6px 0 0"></div>';
     var html = '<div class="peel" id="saleTile-' + p.id + '" onclick="' + (outOfStock ? '' : 'addToSaleCartByPicture(\'' + p.id.replace(/'/g, "\\'") + '\')') + '" style="position:relative;background:#232329;border-radius:6px;overflow:hidden;cursor:' + (outOfStock ? 'default' : 'pointer') + ';opacity:' + (outOfStock ? '0.5' : '1') + '">';
     html += imgHtml;
     html += '<div style="padding:5px 6px 6px">';
@@ -601,7 +621,7 @@ function onSaleItemInputChange() {
   var total = unitPrice * qty;
   var minQty = product.data.wholesaleMinQty || 0;
   if (tier === 'wholesale' && minQty > 0 && qty < minQty) {
-    calcBox.innerHTML = '<span style="color:#f87171">⚠️ Wholesale needs ' + minQty + '+ units for ' + text(product.data.name) + ' (have ' + qty + ')</span>';
+    calcBox.innerHTML = '<span style="color:#f87171"> Wholesale needs ' + minQty + '+ units for ' + text(product.data.name) + ' (have ' + qty + ')</span>';
   } else {
     calcBox.textContent = 'KSH ' + unitPrice.toLocaleString() + ' x ' + qty + ' = KSH ' + total.toLocaleString();
   }
@@ -724,7 +744,7 @@ function renderQuickSaleReview(statedTotal) {
       html += '<div style="margin-top:4px">✓ ' + line.qtyGuess + ' × ' + text(product.data.name) + ' — KSH ' + ((product.data.retailPrice || 0) * line.qtyGuess).toLocaleString() + '</div>';
       html += '<button type="button" class="small secondary" onclick="quickSaleShowAlternatives(' + i + ')" style="margin-top:4px">Not this one?</button>';
     } else if (line.status === 'ambiguous') {
-      html += '<div style="margin-top:4px;color:#facc15">🤔 Not sure which one — pick it:</div>';
+      html += '<div style="margin-top:4px;color:#facc15"> Not sure which one — pick it:</div>';
       html += '<select id="quickResolve-' + i + '" onchange="quickSaleResolve(' + i + ', this.value)"><option value="">Choose...</option>';
       line.candidates.forEach(function (c) { html += '<option value="' + c.product.id + '">' + text(c.product.data.name) + ' (KSH ' + c.product.data.retailPrice + ')</option>'; });
       html += '</select>';
@@ -734,7 +754,7 @@ function renderQuickSaleReview(statedTotal) {
     html += '</div>';
   });
   if (statedTotal !== null && allResolved && Math.abs(catalogTotal - statedTotal) > 0.5) {
-    html += '<div style="color:#facc15;font-size:0.8rem;margin-bottom:8px">⚠️ You said KSH ' + statedTotal + ', but matched items total KSH ' + catalogTotal + '. Could be a discount — the final price field on the sale form is still yours to adjust.</div>';
+    html += '<div style="color:#facc15;font-size:0.8rem;margin-bottom:8px"> You said KSH ' + statedTotal + ', but matched items total KSH ' + catalogTotal + '. Could be a discount — the final price field on the sale form is still yours to adjust.</div>';
   }
   html += '<button type="button" onclick="commitQuickSale()"' + (allResolved ? '' : ' disabled') + '>' +
     (allResolved ? 'Confirm — Add ' + quickSalePending.length + ' Item(s) to Sale' : 'Resolve the items above first') + '</button>';
@@ -994,21 +1014,21 @@ log('Worker page loaded');
 // escapeHtml / text / normalizePhone now come from shared.js
 
 function productionMeta(status) {
-  if (status === 'delivered') return { dot: 'completed', icon: '🟢', label: 'Delivered' };
-  if (status === 'ready') return { dot: 'progress', icon: '🔵', label: 'Ready for Pickup' };
-  if (status === 'finishing') return { dot: 'progress', icon: '🟣', label: 'Finishing' };
-  if (status === 'printing') return { dot: 'progress', icon: '🟠', label: 'Printing' };
-  if (status === 'designing') return { dot: 'progress', icon: '🟡', label: 'Designing' };
+  if (status === 'delivered') return { dot: 'completed', icon: '', label: 'Delivered' };
+  if (status === 'ready') return { dot: 'progress', icon: '', label: 'Ready for Pickup' };
+  if (status === 'finishing') return { dot: 'progress', icon: '', label: 'Finishing' };
+  if (status === 'printing') return { dot: 'progress', icon: '', label: 'Printing' };
+  if (status === 'designing') return { dot: 'progress', icon: '', label: 'Designing' };
   // legacy values from before the production/payment split
-  if (status === 'completed') return { dot: 'completed', icon: '🟢', label: 'Delivered' };
-  if (status === 'in-progress') return { dot: 'progress', icon: '🟡', label: 'In Progress' };
-  return { dot: 'pending', icon: '🔴', label: 'New' };
+  if (status === 'completed') return { dot: 'completed', icon: '', label: 'Delivered' };
+  if (status === 'in-progress') return { dot: 'progress', icon: '', label: 'In Progress' };
+  return { dot: 'pending', icon: '', label: 'New' };
 }
 
 function paymentMeta(status) {
-  if (status === 'paid') return { icon: '🟢', label: 'Fully Paid' };
-  if (status === 'partial') return { icon: '🟠', label: 'Partially Paid' };
-  return { icon: '⚪', label: 'Unpaid' };
+  if (status === 'paid') return { icon: '', label: 'Fully Paid' };
+  if (status === 'partial') return { icon: '', label: 'Partially Paid' };
+  return { icon: '', label: 'Unpaid' };
 }
 
 // normalizeOrder now comes from shared.js (handles legacy orders too)
@@ -1064,7 +1084,7 @@ async function loadMyTasks() {
       tasks.push({ id: doc.id, data: t, ts: t.createdAt ? t.createdAt.toMillis() : 0 });
     });
     tasks.sort(function (a, b) { return b.ts - a.ts; });
-    if (tasks.length === 0) { box.innerHTML = '<p style="color:#4ade80">🔥 You\'re clear — no tasks from the boss right now.</p>'; return; }
+    if (tasks.length === 0) { box.innerHTML = '<p style="color:#4ade80"> You\'re clear — no tasks from the boss right now.</p>'; return; }
     var html = '';
     tasks.forEach(function (item) {
       var t = item.data;
@@ -1178,7 +1198,7 @@ async function checkForExistingOrder() {
     if (openOrders.length === 0) return;
 
     var html = '<div style="background:#2a2410;border:1px solid #d4af37;border-radius:8px;padding:10px;font-size:0.8rem">';
-    html += '<strong style="color:#facc15">⚠️ This number already has an open order — check it\'s not the same purchase before recording a new sale:</strong>';
+    html += '<strong style="color:#facc15"> This number already has an open order — check it\'s not the same purchase before recording a new sale:</strong>';
     openOrders.forEach(function (r) {
       var o = r.data;
       var itemsLabel = (o.items || []).map(function (it) { return it.qty + '× ' + it.name; }).join(', ') || '—';
@@ -1287,7 +1307,7 @@ function renderEditItemPicker(term) {
   matches.slice(0, 30).forEach(function (p) {
     var imgHtml = p.data.imageUrl
       ? '<img src="' + p.data.imageUrl + '" alt="' + text(p.data.name) + '" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px 6px 0 0" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '<div style="width:100%;aspect-ratio:1;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border-radius:6px 6px 0 0">🏷️</div>';
+      : '<div style="width:100%;aspect-ratio:1;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border-radius:6px 6px 0 0"></div>';
     html += '<div onclick="editCartAddProduct(\'' + p.id.replace(/'/g, "\\'") + '\')" style="background:#232329;border-radius:6px;overflow:hidden;cursor:pointer">' + imgHtml +
       '<div style="padding:4px 5px"><div style="font-size:0.65rem;line-height:1.2">' + text(p.data.name) + '</div><div style="color:#d4af37;font-weight:700;font-size:0.72rem">KSH ' + (p.data.retailPrice || 0).toLocaleString() + '</div></div></div>';
   });
@@ -1320,7 +1340,7 @@ function renderOrderEditPanel() {
   html += '<span>New total</span><span style="color:#d4af37">KSH ' + newTotal.toLocaleString() + '</span></div>';
   html += '<div style="font-size:0.75rem;color:#888;margin-bottom:10px">Already paid: KSH ' + amountPaid.toLocaleString() + ' · New balance: KSH ' + Math.max(0, newTotal - amountPaid).toLocaleString() + '</div>';
   if (newTotal < amountPaid) {
-    html += '<p style="color:#f87171;font-size:0.78rem;margin-bottom:10px">⚠️ This total is less than what\'s already been paid (KSH ' + amountPaid.toLocaleString() + '). That\'s a refund situation, not a normal edit — get an admin/owner to process the difference as a refund, then edit this after.</p>';
+    html += '<p style="color:#f87171;font-size:0.78rem;margin-bottom:10px"> This total is less than what\'s already been paid (KSH ' + amountPaid.toLocaleString() + '). That\'s a refund situation, not a normal edit — get an admin/owner to process the difference as a refund, then edit this after.</p>';
   }
   html += '<button type="button" onclick="saveOrderEdit()"' + (newTotal < amountPaid || editCart.length === 0 ? ' disabled' : '') + '>Save changes</button>';
   html += '<button type="button" class="secondary" style="margin-top:8px" onclick="closeOrderEdit()">Cancel</button>';
@@ -1458,8 +1478,8 @@ async function lookupOrder() {
       if (o.description) html += '<div class="field"><div class="lbl">Notes</div><div class="val">' + text(o.description) + '</div></div>';
       if (o.artworkUrl) {
         html += '<div class="field"><div class="lbl">Artwork</div><div class="val">';
-        html += '<a href="' + o.artworkUrl + '" target="_blank"><img src="' + o.artworkUrl + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #FF2E63"></a>';
-        html += '<br><span style="color:#8A8A93;font-size:0.75rem">📎 ' + text(o.artworkFilename || 'design file') + '</span>';
+        html += '<a href="' + safeUrl(o.artworkUrl) + '" target="_blank"><img src="' + safeUrl(o.artworkUrl) + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #FF2E63"></a>';
+        html += '<br><span style="color:#8A8A93;font-size:0.75rem"> ' + text(o.artworkFilename || 'design file') + '</span>';
         html += '</div></div>';
       }
       var templateKey = checklistTemplateFor(o.items);
@@ -1476,7 +1496,7 @@ async function lookupOrder() {
         html += '</div></div>';
       }
       if (o.overallStatus !== 'cancelled' && o.productionStatus !== 'delivered') {
-        html += '<button type="button" class="secondary" style="margin-top:8px" onclick="openOrderEdit(\'' + item.id.replace(/'/g, "\\'") + '\')">✏️ Edit Items</button>';
+        html += '<button type="button" class="secondary" style="margin-top:8px" onclick="openOrderEdit(\'' + item.id.replace(/'/g, "\\'") + '\')"> Edit Items</button>';
       }
       html += '</div>';
     });
@@ -1582,7 +1602,7 @@ async function loadWorkerProfile(uid) {
     var greeting = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     var myPersona = personaFor(currentWorker.name);
     var showRoleLabel = data.role !== 'worker' && !(data.role === 'admin' && data.trialAdmin === true);
-    document.getElementById('workerName').textContent = myPersona.emoji + ' ' + greeting + ', ' + currentWorker.name + (showRoleLabel ? ' (' + (data.role === 'owner' ? 'Owner' : 'Admin') + ')' : '');
+    document.getElementById('workerName').textContent = greeting + ', ' + currentWorker.name + (showRoleLabel ? ' (' + (data.role === 'owner' ? 'Owner' : 'Admin') + ')' : '');
     document.getElementById('workerName').style.color = myPersona.color;
     var dateEl = document.getElementById('workerDate');
     if (dateEl) dateEl.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -1612,7 +1632,7 @@ function downloadImportTemplate() {
   var blob = new Blob([csv], { type: 'text/csv' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'elite-customs-import-template.csv';
+  a.download = 'pixel-hub-import-template.csv';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1755,7 +1775,7 @@ async function runBulkImport() {
   pendingImportRows = [];
   document.getElementById('bulkImportFile').value = '';
   box.innerHTML = '<p class="ok">Done — ' + results.created + ' new item(s) added, ' + results.restocked + ' restocked' + (results.skipped ? ', ' + results.skipped + ' product(s) already existed so only their stock was topped up' : '') + '.</p>';
-  toast('Import complete 📦');
+  toast('Import complete ');
   await Promise.all([loadInventoryCache(), loadProductCatalog()]);
 }
 
@@ -1932,8 +1952,8 @@ async function recordSale() {
     var todayTotalNow = document.getElementById('statSalesToday').textContent;
     var todayCountNow = document.getElementById('statCountToday').textContent;
     msg.className = 'ok';
-    msg.textContent = '✅ Saved — KSH ' + amount.toLocaleString() + ' from ' + customer + ' (' + itemsSummaryStr + ')' + (balance > 0 ? ' — KSH ' + balance.toLocaleString() + ' still owed' : ' — paid in full') + '. Today: ' + todayTotalNow + ' across ' + todayCountNow + ' sale' + (todayCountNow === '1' ? '' : 's') + '.';
-    toast('Sale recorded 🔥 Today: ' + todayTotalNow);
+    msg.textContent = ' Saved — KSH ' + amount.toLocaleString() + ' from ' + customer + ' (' + itemsSummaryStr + ')' + (balance > 0 ? ' — KSH ' + balance.toLocaleString() + ' still owed' : ' — paid in full') + '. Today: ' + todayTotalNow + ' across ' + todayCountNow + ' sale' + (todayCountNow === '1' ? '' : 's') + '.';
+    toast('Sale recorded  Today: ' + todayTotalNow);
   } catch (e) {
     log('Sale error: ' + e.code + ' — ' + e.message);
     msg.className = 'error';
@@ -1973,10 +1993,10 @@ async function loadMyTips(uid) {
     var html = '';
     visible.forEach(function (t) {
       var d = t.createdAt ? t.createdAt.toDate().toLocaleString() : 'Just now';
-      var badge = t.source === 'customer' ? '💳 from a customer' : '🎉 from the boss';
+      var badge = t.source === 'customer' ? ' from a customer' : ' from the boss';
       html += '<div style="background:#232329;border-radius:8px;padding:10px;margin-bottom:8px">';
       html += '<div style="display:flex;justify-content:space-between"><span style="color:#ccc;font-size:0.85rem">' + badge + '</span><strong style="color:#D4AF37">KSH ' + t.amount + '</strong></div>';
-      if (t.note) html += '<div style="color:#29D3F5;font-size:0.8rem;margin-top:4px">💬 "' + t.note.replace(/</g, '&lt;') + '"</div>';
+      if (t.note) html += '<div style="color:#29D3F5;font-size:0.8rem;margin-top:4px"> "' + t.note.replace(/</g, '&lt;') + '"</div>';
       html += '<div style="color:#666;font-size:0.72rem;margin-top:2px">' + d + '</div>';
       html += '</div>';
     });
@@ -2099,6 +2119,6 @@ async function loadMySales(uid) {
   }
 }
 </script>
-<button id="flagIssueBtn" onclick="flagIssue()" title="Flag something that's wrong or off — takes 5 seconds" style="position:fixed;bottom:18px;right:18px;z-index:999;width:52px;height:52px;border-radius:50%;background:#FF2E63;color:#fff;border:none;font-size:1.3rem;box-shadow:0 4px 16px rgba(0,0,0,0.4);cursor:pointer">🐛</button>
+<button id="flagIssueBtn" onclick="flagIssue()" title="Flag something that's wrong or off — takes 5 seconds" style="position:fixed;bottom:18px;right:18px;z-index:999;width:auto;height:44px;padding:0 16px;border-radius:22px;background:#FF2E63;color:#fff;border:none;font-size:0.85rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.4);cursor:pointer">Report issue</button>
 </body>
 </html>

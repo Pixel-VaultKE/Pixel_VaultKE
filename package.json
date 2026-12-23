@@ -3,7 +3,7 @@
   "description": "Attacks the tenant boundary from both sides against the real deployed Firestore rules, using the Firestore emulator",
   "scripts": {
     "test": "firebase emulators:exec --only firestore \"jest --runInBand\"",
-    "test:api": "node --test tests/api-createOrder.test.js"
+    "test:api": "node --test tests/comms.test.js tests/comms-api-attack.test.js tests/track-api.test.js tests/create-order.test.js tests/upload-sign.test.js"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^3.0.4",
@@ -11,6 +11,7 @@
   },
   "private": true,
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "firebase-admin": "^12.7.0"
   },
   "engines": {

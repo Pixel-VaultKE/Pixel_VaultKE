@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="speed-insights.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/icons.css"><link rel="stylesheet" href="css/skin-admin.css"><title>Product — Pixel Hub</title></head><body style="max-width:720px;margin:0 auto;padding:16px">
+<a href="customer.html?v=2#shop" style="color:#B7A6FF">&larr; Back to shop</a><div id="p" class="card" style="margin-top:12px">Loading…</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script><script src="shared.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get('id')||'';
+(async function(){var el=document.getElementById('p');if(!id){el.textContent='Product not specified.';return}
+try{var s=await db.collection('products').doc(id).get();if(!s.exists){el.textContent='Product not found.';return}var d=s.data();
+var img=/^https:\/\//.test(d.imageUrl||'')?'<img src="'+escapeHtml(d.imageUrl)+'" alt="" style="width:100%;border-radius:12px;max-height:420px;object-fit:cover">':'';
+var wa='https://wa.me/254722912595?text='+encodeURIComponent('Hi Pixel Hub, I want a custom version of: '+(d.name||''));
+document.title=(d.name||'Product')+' — Pixel Hub';
+el.innerHTML=img+'<h1>'+escapeHtml(d.name||'')+'</h1><div class="sub">'+escapeHtml(d.category||'')+'</div><div style="font-size:1.6rem;color:var(--ph-money)">KSH '+Number(d.retailPrice||0).toLocaleString()+'</div>'+
+(d.wholesalePrice?'<div class="sub">Wholesale KSH '+Number(d.wholesalePrice).toLocaleString()+' from '+Number(d.wholesaleMinQty||0)+' pieces</div>':'')+
+'<a href="customer.html?v=2&source=website#shop" style="display:block;background:#7C5CFC;color:#fff;text-align:center;padding:14px;border-radius:10px;margin-top:12px;text-decoration:none;font-weight:700">Add to cart in shop</a><a href="'+wa+'" style="display:block;text-align:center;padding:14px;border:1px solid #7C5CFC;border-radius:10px;margin-top:8px;color:#B7A6FF;text-decoration:none">Request a custom version</a>'}
+catch(e){el.textContent='Could not load product.'}})();
+</script></body></html>

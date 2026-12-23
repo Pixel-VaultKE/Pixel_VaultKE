@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Track Order</title>
+<title>Pixel Hub - Track Order</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}
@@ -41,17 +43,42 @@ button:hover:not(:disabled){background:#E0195A}
 .reviewBox textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:#232329;color:#e0e0e0;width:100%;margin:8px 0;font-size:0.85rem;font-family:'Inter',sans-serif;min-height:50px;resize:vertical}
 .reviewBox button{padding:9px;font-size:0.85rem}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
+<link rel="stylesheet" href="css/ph-app.css">
 </head>
-<body>
-
-<div class="peel" style="margin-bottom:16px">
-  <span class="eyebrow" style="background:#FF2E63">Order Status</span>
-  <h1>👑 ELITE CUSTOMS</h1>
-  <p class="sub" style="margin-bottom:0">Track Your Order</p>
+<body class="ph-app ph-site">
+<div class="ph-util"><div class="ph-container ph-util__row">
+  <span class="ph-util__note">Custom stickers, branding and vehicle wraps · RNG Plaza, Nairobi</span>
+  <div class="ph-util__links"><a href="track.html">Track Order</a><a href="https://wa.me/254722912595">WhatsApp Support</a></div>
+</div></div>
+<header class="ph-header"><div class="ph-container ph-header__row">
+  <a href="index.html" class="ph-logo" aria-label="Pixel Hub home"><span class="ph-logo__mark">P</span>PIXEL HUB</a>
+  <nav class="ph-nav" aria-label="Main">
+    <a href="index.html">Home</a><a href="customer.html?v=2&amp;source=website#shop">Shop &amp; Order</a><a href="customer.html?v=2&amp;source=website#customOrder">Custom Order</a><a href="track.html" class="is-active">Track Order</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="ph-header__tools"><a href="customer.html?v=2&amp;source=website#shop" class="ph-btn ph-header__cta">Shop &amp; Order</a><button class="ph-burger" id="phBurger" type="button" aria-label="Open menu" aria-expanded="false"><i class="bx bx-menu"></i></button></div>
+</div></header>
+<div class="ph-drawer" id="phDrawer">
+  <div class="ph-drawer__top"><span class="ph-logo"><span class="ph-logo__mark">P</span>PIXEL HUB</span></div>
+  <a href="index.html"><i class="bx bx-home-alt"></i>Home</a>
+  <a href="customer.html?v=2&amp;source=website#shop"><i class="bx bx-cart"></i>Shop &amp; Order</a>
+  <a href="customer.html?v=2&amp;source=website#customOrder"><i class="bx bx-palette"></i>Custom Order</a>
+  <a href="track.html"><i class="bx bx-package"></i>Track Order</a>
+  <a href="https://wa.me/254722912595"><i class="bx bxl-whatsapp"></i>WhatsApp Support</a>
 </div>
 
+<main class="ph-main">
+<section class="ph-hero" style="padding-top:var(--sp-4)">
+  <p class="ph-kicker">Order Status</p>
+  <h1>TRACK YOUR <span style="color:#B7A6FF">ORDER</span></h1>
+  <p class="ph-lead">Use the phone number you ordered with, your receipt number, or your order ID. Any of them works.</p>
+</section>
 <div class="card">
-  <h2>Search</h2>
+  <p class="ph-kicker">Track</p><h2>Find Your Order</h2>
   <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Enter your phone number, receipt number, or order ID — any of them work.</p>
   <input type="text" id="searchInput" placeholder="e.g. 0712345678 or EC-2026-00001">
   <button id="searchBtn" onclick="doSearch()">Search</button>
@@ -60,11 +87,10 @@ button:hover:not(:disabled){background:#E0195A}
 
 <div id="results"></div>
 
-<div class="trust-footer">
-  🔒 We only use your details to find and update your order.<br>
-  <strong>Elite Customs</strong> · RNG Plaza, Nairobi · Pay via Till <strong>4090756</strong>
+<div class="card" style="margin-top:var(--sp-4)">
+  <p style="margin:0;color:var(--muted);font-size:.875rem">We only use your details to find and update your order.</p>
+  <p style="margin:var(--sp-2) 0 0;font-size:.875rem"><strong>Pixel Hub</strong> · RNG Plaza, Nairobi · Pay via Till <strong style="color:var(--ph-money)">4090756</strong></p>
 </div>
-
 <!-- Bug fix: toggleLog()/log() already existed in the script but had no
      matching panel on this page, so there was no way to see what went wrong
      if a search failed. Collapsed by default, same pattern as Admin. -->
@@ -73,10 +99,15 @@ button:hover:not(:disabled){background:#E0195A}
   <div id="log" class="hidden">Ready...\n</div>
 </div>
 
+</main>
+<footer class="ph-footer" style="padding-bottom:var(--sp-6)"><div class="ph-container">
+  <div class="ph-footer__legal" style="margin-top:0;border-top:0;padding-top:0"><span>Pixel Hub — made to order in Nairobi</span><a href="index.html" style="display:inline">Home</a><a href="customer.html?v=2&amp;source=website#shop" style="display:inline">Shop &amp; Order</a></div>
+</div></footer>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
 <script src="shared.js"></script>
+<script src="js/ph-ui.js"></script>
 
 <script>
 window.onerror = function (msg, url, line) { log('[ERROR] ' + msg + ' (line ' + line + ')'); };
@@ -106,12 +137,12 @@ log('Track page loaded');
 // (itemType/quantity/status/totalAmount) into one consistent shape.
 
 function statusMeta(productionStatus) {
-  if (productionStatus === 'delivered') return { dot: 'completed', icon: '🟢', label: 'Delivered' };
-  if (productionStatus === 'ready') return { dot: 'ready', icon: '🔵', label: 'Ready for Pickup' };
-  if (productionStatus === 'printing') return { dot: 'progress', icon: '🟡', label: 'Printing' };
-  if (productionStatus === 'designing') return { dot: 'progress', icon: '🟡', label: 'Designing' };
-  if (productionStatus === 'finishing') return { dot: 'progress', icon: '🟡', label: 'Finishing' };
-  return { dot: 'pending', icon: '🔴', label: 'Received — Pending' };
+  if (productionStatus === 'delivered') return { dot: 'completed', icon: '', label: 'Delivered' };
+  if (productionStatus === 'ready') return { dot: 'ready', icon: '', label: 'Ready for Pickup' };
+  if (productionStatus === 'printing') return { dot: 'progress', icon: '', label: 'Printing' };
+  if (productionStatus === 'designing') return { dot: 'progress', icon: '', label: 'Designing' };
+  if (productionStatus === 'finishing') return { dot: 'progress', icon: '', label: 'Finishing' };
+  return { dot: 'pending', icon: '', label: 'Received — Pending' };
 }
 
 async function doSearch() {
@@ -130,26 +161,13 @@ async function doSearch() {
 
   try {
     var list = [];
-    var isPhoneLike = /^[0-9+\s-]{6,}$/.test(raw);
-
-    if (isPhoneLike) {
-      var key = normalizePhone(raw);
-      var snap = await db.collection('orders').where('phoneKey', '==', key).orderBy('createdAt', 'desc').limit(10).get();
-      snap.forEach(function (d) { list.push({ id: d.id, data: d.data() }); });
-      if (list.length === 0) {
-        log('No phoneKey match, trying legacy exact match');
-        var legacySnap = await db.collection('orders').where('phone', '==', raw).orderBy('createdAt', 'desc').limit(10).get();
-        legacySnap.forEach(function (d) { list.push({ id: d.id, data: d.data() }); });
-      }
-    } else {
-      var receiptSnap = await db.collection('orders').where('receiptNumber', '==', raw.toUpperCase()).limit(5).get();
-      receiptSnap.forEach(function (d) { list.push({ id: d.id, data: d.data() }); });
-
-      if (list.length === 0) {
-        var doc = await db.collection('orders').doc(raw).get();
-        if (doc.exists) list.push({ id: doc.id, data: doc.data() });
-      }
-    }
+    var resp = await fetch('/api/trackOrder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: raw }) });
+    if (resp.status === 429) { msg.className = 'error'; msg.textContent = 'Too many searches. Wait a minute and try again.'; return; }
+    if (!resp.ok) throw new Error('track_' + resp.status);
+    (await resp.json()).orders.forEach(function (o) {
+      ['createdAt', 'updatedAt'].forEach(function (k) { var v = o[k]; o[k] = v ? { toDate: function () { return new Date(v); }, toMillis: function () { return v; } } : null; });
+      list.push({ id: o.id, data: o });
+    });
 
     if (list.length === 0) {
       log('No orders found for: ' + raw);
@@ -160,7 +178,7 @@ async function doSearch() {
   } catch (e) {
     log('Search error: ' + e.code + ' — ' + e.message);
     if (e.code === 'permission-denied') {
-      msg.className = 'error'; msg.textContent = 'Order tracking is not enabled yet. Ask Elite Customs to finish setup.';
+      msg.className = 'error'; msg.textContent = 'Order tracking is not enabled yet. Ask Pixel Hub to finish setup.';
     } else if (e.code === 'unavailable') {
       msg.className = 'error'; msg.textContent = 'Could not reach the server. Check your connection.';
     } else {
@@ -191,8 +209,8 @@ function renderOrders(list) {
 
     if (o.artworkUrl) {
       html += '<div class="field"><div class="lbl">Your Design</div><div class="val">';
-      html += '<a href="' + o.artworkUrl + '" target="_blank"><img src="' + o.artworkUrl + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #FF2E63"></a>';
-      html += '<br><span style="color:#8A8A93;font-size:0.75rem">📎 ' + text(o.artworkFilename || 'design file') + '</span>';
+      html += '<a href="' + safeUrl(o.artworkUrl) + '" target="_blank"><img src="' + safeUrl(o.artworkUrl) + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #FF2E63"></a>';
+      html += '<br><span style="color:#8A8A93;font-size:0.75rem"> ' + text(o.artworkFilename || 'design file') + '</span>';
       html += '</div></div>';
     }
 
@@ -200,7 +218,7 @@ function renderOrders(list) {
       var paid = o.amountPaid || 0;
       var balance = o.balance;
       html += '<div class="balance-box"><div class="lbl" style="color:#8A8A93;font-size:0.72rem;text-transform:uppercase">Payment</div>';
-      html += '<div style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.9rem"><span>Total</span><span style="color:#D4AF37">KSH ' + o.total.toLocaleString() + '</span></div>';
+      html += '<div style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.9rem"><span>Total</span><span style="color:var(--ph-money)">KSH ' + o.total.toLocaleString() + '</span></div>';
       html += '<div style="display:flex;justify-content:space-between;font-size:0.9rem;color:#4ade80"><span>Paid</span><span>KSH ' + paid.toLocaleString() + '</span></div>';
       if (balance > 0) {
         html += '<div style="display:flex;justify-content:space-between;font-size:0.9rem;color:#f87171;font-weight:700"><span>Balance</span><span>KSH ' + balance.toLocaleString() + '</span></div>';
@@ -210,7 +228,7 @@ function renderOrders(list) {
       html += '</div>';
     }
 
-    html += '<div class="field" style="margin-top:10px"><div class="lbl">Pickup</div><div class="val">Elite Customs, RNG Plaza</div></div>';
+    html += '<div class="field" style="margin-top:10px"><div class="lbl">Pickup</div><div class="val">Pixel Hub, RNG Plaza</div></div>';
 
     // Feature: Customer Reviews & Ratings — once an order is delivered,
     // give the customer a one-tap way to leave a star rating right here
@@ -234,7 +252,7 @@ var reviewRatings = {};  // orderId -> selected star count (1-5), before submit
 var reviewOrderData = {}; // orderId -> {receiptNumber, customerName, phone}, populated by renderOrders
 
 function reviewThanksHtml() {
-  return '<div class="reviewBox" style="text-align:center;color:#4ade80;font-size:0.85rem">🙏 Thanks for your rating!</div>';
+  return '<div class="reviewBox" style="text-align:center;color:#4ade80;font-size:0.85rem"> Thanks for your rating!</div>';
 }
 
 function reviewStarsHtml(orderId, current) {
@@ -248,7 +266,7 @@ function reviewStarsHtml(orderId, current) {
 
 function reviewFormHtml(orderId) {
   var html = '<div class="reviewBox">';
-  html += '<div style="color:#D4AF37;font-weight:700;font-size:0.85rem;margin-bottom:2px">⭐ How was your experience?</div>';
+  html += '<div style="color:#D4AF37;font-weight:700;font-size:0.85rem;margin-bottom:2px"> How was your experience?</div>';
   html += '<div id="reviewStars-' + orderId + '">' + reviewStarsHtml(orderId, 0) + '</div>';
   html += '<textarea id="reviewComment-' + orderId + '" placeholder="Anything you\'d like to add? (optional)"></textarea>';
   html += '<button onclick="submitReview(\'' + orderId + '\')">Submit Rating</button>';
@@ -293,7 +311,7 @@ async function submitReview(orderId) {
   } catch (e) {
     log('Review submit error: ' + e.code + ' — ' + e.message);
     msg.className = 'error';
-    msg.textContent = e.code === 'permission-denied' ? 'Ratings aren\'t enabled yet — ask Elite Customs to finish setup.' : 'Could not submit — try again.';
+    msg.textContent = e.code === 'permission-denied' ? 'Ratings aren\'t enabled yet — ask Pixel Hub to finish setup.' : 'Could not submit — try again.';
   }
 }
 </script>

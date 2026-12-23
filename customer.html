@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Place Order</title>
+<title>Pixel Hub - Shop &amp; Order</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap');
 :root{
@@ -130,91 +132,86 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
 .catJumpPill:active{background:#26262d;border-color:var(--hot)}
 .catJumpPill .jumpCount{color:var(--gold);font-weight:800}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
+<link rel="stylesheet" href="css/ph-app.css">
 </head>
-<body>
-
-<h1>👑 ELITE CUSTOMS</h1>
-<p class="sub">From Cars to Consoles — We Customize It All</p>
-
-<div class="card">
-  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">What We Customize</span><h2>🔥 We Customize It All</h2>
-  <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Tap a service to message us directly — we'll quote you.</p>
-  <div id="featuredServices" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
+<body class="ph-app ph-site">
+<div class="ph-util"><div class="ph-container ph-util__row">
+  <span class="ph-util__note">Custom stickers, branding and vehicle wraps · RNG Plaza, Nairobi</span>
+  <div class="ph-util__links"><a href="track.html">Track Order</a><a href="https://wa.me/254722912595">WhatsApp Support</a></div>
+</div></div>
+<header class="ph-header"><div class="ph-container ph-header__row">
+  <a href="index.html" class="ph-logo" aria-label="Pixel Hub home"><span class="ph-logo__mark">P</span>PIXEL HUB</a>
+  <nav class="ph-nav" aria-label="Main">
+    <a href="index.html">Home</a><a href="#shop" class="is-active">Shop &amp; Order</a><a href="#customOrder">Custom Order</a><a href="track.html">Track Order</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="ph-header__tools"><button class="ph-burger" id="phBurger" type="button" aria-label="Open menu" aria-expanded="false"><i class="bx bx-menu"></i></button></div>
+</div></header>
+<div class="ph-drawer" id="phDrawer">
+  <div class="ph-drawer__top"><span class="ph-logo"><span class="ph-logo__mark">P</span>PIXEL HUB</span></div>
+  <a href="index.html"><i class="bx bx-home-alt"></i>Home</a>
+  <a href="#shop"><i class="bx bx-cart"></i>Shop &amp; Order</a>
+  <a href="#customOrder"><i class="bx bx-palette"></i>Custom Order</a>
+  <a href="track.html"><i class="bx bx-package"></i>Track Order</a>
+  <a href="https://wa.me/254722912595"><i class="bx bxl-whatsapp"></i>WhatsApp Support</a>
 </div>
 
-<div class="card" id="galleryCard" style="border-color:rgba(124,92,252,0.4);box-shadow:0 0 30px rgba(124,92,252,0.15),0 0 60px rgba(91,141,239,0.08)">
-  <span class="eyebrow" style="background:var(--hot)">Real Work, Real Photos</span><h2>📸 Proof We Actually Do This</h2>
-  <div id="galleryGrid"><p style="color:#888">Loading...</p></div>
-</div>
+<main class="ph-main ph-main--wide">
 
-<div id="lightbox" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:500;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
-    <span id="lightboxTitle" style="color:var(--hot);font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.2px;font-size:1.2rem"></span>
-    <button onclick="closeLightbox()" style="width:auto;background:none;color:#fff;font-size:1.5rem;padding:0 8px">✕</button>
+<section class="ph-hero" style="padding-top:var(--sp-4)">
+  <p class="ph-kicker">Shop &amp; Order</p>
+  <h1>PICK IT. <span style="color:#B7A6FF">ORDER IT.</span> TRACK IT.</h1>
+  <p class="ph-lead" style="margin-bottom:var(--sp-4)">Choose from the catalog, or send us your own design. A 60% deposit by M-PESA Till 4090756 starts production.</p>
+  <div class="ph-hero__cta">
+    <a href="#shop" class="ph-btn">Shop Products</a>
+    <a href="#customOrder" class="ph-btn ph-btn--ghost">Custom Order</a>
   </div>
-  <div id="lightboxTrack" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch"></div>
-  <div id="lightboxAddToCartRow" class="hidden" style="padding:0 16px 10px">
-    <button onclick="addFromLightboxPreview()" style="background:var(--gold);color:#1a1305;font-weight:800">Add to Cart — KSH <span id="lightboxAddToCartPrice"></span></button>
+</section>
+
+<section class="ph-section--tight" id="shop">
+  <div class="card">
+    <p class="ph-kicker">Shop</p><h2>Sticker &amp; Print Catalog</h2>
+    <input type="text" id="catalogSearch" placeholder="Search by name (e.g. 'Naruto')" oninput="filterCatalog(this.value)" style="margin-bottom:12px">
+    <div id="catJumpNav" class="catJumpNav"></div>
+    <div id="catalogList"><p style="color:#888">Loading catalog...</p></div>
   </div>
-  <div style="display:flex;justify-content:space-between;padding:14px 16px 20px">
-    <button onclick="lightboxNav(-1)" class="secondary" style="width:auto;padding:10px 20px">‹ Prev</button>
-    <span id="lightboxCounter" style="color:#888;align-self:center;font-size:0.85rem"></span>
-    <button onclick="lightboxNav(1)" class="secondary" style="width:auto;padding:10px 20px">Next ›</button>
+</section>
+
+<section class="ph-section--tight" id="customOrder">
+  <div class="card">
+    <p class="ph-kicker">Custom Order</p><h2>Have Your Own Idea?</h2>
+    <p style="color:var(--muted);font-size:.9375rem;margin-bottom:var(--sp-4)">Don't see it in the shop? Send us your artwork and we will quote you. This is most of what we do.</p>
+    <a href="https://wa.me/254722912595?text=Hi%20Pixel%20Hub%2C%20I%27d%20like%20to%20send%20my%20design" class="ph-btn ph-btn--block">Send Your Design on WhatsApp</a>
+    <p class="ph-kicker" style="margin-top:var(--sp-5)">Services</p>
+    <p style="color:var(--muted);font-size:.8125rem;margin:0 0 var(--sp-3)">Tap a service to message us directly. We'll quote you.</p>
+    <div id="featuredServices" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
   </div>
-</div>
+</section>
 
-<div class="card hidden" id="reviewsWidgetCard">
-  <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Real Feedback</span><h2>⭐ What Customers Say</h2>
-  <div id="reviewsSummaryPublic" style="margin-bottom:10px"></div>
-  <div id="reviewsWidgetList"></div>
-</div>
-
-<div class="card">
-  <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Shop</span><h2>Sticker & Print Catalog</h2>
-  <input type="text" id="catalogSearch" placeholder="🔍 Search by name (e.g. 'Naruto')" oninput="filterCatalog(this.value)" style="margin-bottom:12px">
-  <div id="catJumpNav" class="catJumpNav"></div>
-  <div id="catalogList"><p style="color:#888">Loading catalog...</p></div>
-</div>
-
-<div class="card" style="border-color:rgba(124,92,252,0.5);box-shadow:0 0 24px rgba(124,92,252,0.12)">
-  <span class="eyebrow" style="background:var(--hot)">Custom Job</span><h2>💡 Have Your Own Idea?</h2>
-  <p style="color:#ccc;font-size:0.9rem;margin-bottom:10px">Don't see it in the shop above? Send us your artwork and we'll quote you — this is most of what we actually do.</p>
-  <a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27d%20like%20to%20send%20my%20design" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">📎 Send Artwork on WhatsApp</a>
-</div>
-
-<div class="card">
-  <span class="eyebrow" style="background:var(--sky);color:#0D0D10">The Process</span><h2>How It Works</h2>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">1️⃣</span><span style="color:#ddd;font-size:0.88rem">Choose a product below, or message us for a custom job</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">2️⃣</span><span style="color:#ddd;font-size:0.88rem">Place your order and fill in your details</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">3️⃣</span><span style="color:#ddd;font-size:0.88rem">Pay a 60% deposit via M-PESA Till 4090756 to start production</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">4️⃣</span><span style="color:#ddd;font-size:0.88rem">We work on your order and send updates on WhatsApp</span></div>
-    <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.1rem">5️⃣</span><span style="color:#ddd;font-size:0.88rem">Collect your finished order, or arrange delivery</span></div>
+<section class="ph-section--tight">
+  <div class="ph-steps">
+    <div class="ph-step"><div><strong>Choose</strong><span>Pick a product, or message us for a custom job.</span></div></div>
+    <div class="ph-step"><div><strong>Order</strong><span>Place your order and fill in your details.</span></div></div>
+    <div class="ph-step"><div><strong>Pay deposit</strong><span>60% via M-PESA Till 4090756 starts production.</span></div></div>
+    <div class="ph-step"><div><strong>Collect</strong><span>We send updates on WhatsApp, then you collect or arrange delivery.</span></div></div>
   </div>
-</div>
+</section>
 
 <div class="card">
-  <span class="eyebrow" style="background:var(--sky);color:#0D0D10">The Story</span><h2>About Elite Customs</h2>
-  <p style="color:#ddd;font-size:0.9rem;line-height:1.6">Custom work on anything — vehicles, devices, business branding, prints, gaming designs. If you can picture it, we can put it on.</p>
-</div>
-
-<div class="card">
-
-  <span class="eyebrow" style="background:var(--gold);color:#0D0D10">Payment</span><h2>How to Pay</h2>
-  <p style="color:#ccc;font-size:0.9rem;line-height:1.6">Pay a 60% deposit or the full amount via M-PESA to start your order:</p>
-  <p style="text-align:center;padding:12px;background:var(--surface2);border-radius:8px;border:1px solid var(--gold)">
-    <span style="color:#888;font-size:0.75rem;display:block">TILL NUMBER</span>
-    <strong style="color:var(--gold);font-size:1.4rem;letter-spacing:1px">4090756</strong>
-  </p>
-  <p style="color:#888;font-size:0.8rem">We'll confirm your order once payment is received.</p>
-  <p style="color:#888;font-size:0.8rem">📲 Send your payment screenshot on WhatsApp after ordering — speeds up confirmation.</p>
-  <ul style="color:#ccc;font-size:0.85rem;line-height:1.8;margin:12px 0 0;padding-left:20px">
-    <li>✓ Same-day design review</li>
-    <li>✓ Order updates via WhatsApp</li>
-    <li>✓ Pay 60% deposit to start production</li>
+  <p class="ph-kicker">Payment</p><h2>How to Pay</h2>
+  <p style="color:var(--muted);font-size:.9375rem">Pay a 60% deposit or the full amount via M-PESA to start your order:</p>
+  <div class="ph-till"><span>M-PESA TILL</span><strong>4090756</strong></div>
+  <p style="color:var(--muted);font-size:.8125rem;margin-top:var(--sp-3)">We'll confirm your order once payment is received. Send your payment screenshot on WhatsApp after ordering to speed up confirmation.</p>
+  <ul class="ph-list" style="margin-top:var(--sp-3)">
+    <li><i class="bx bx-check-circle"></i>Same-day design review</li>
+    <li><i class="bx bx-check-circle"></i>Order updates via WhatsApp</li>
+    <li><i class="bx bx-check-circle"></i>Pay 60% deposit to start production</li>
   </ul>
 </div>
-
 <div id="orderForm" class="card">
   <span class="eyebrow" style="background:var(--hot)">Almost There</span><h2>Order Details</h2>
   <input type="text" id="cName" placeholder="Your full name *" required>
@@ -251,7 +248,7 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
   <div class="totalRow"><span>Total</span><strong id="cartTotal">KSH 0</strong></div>
 
   <div style="margin-top:14px">
-    <label style="color:var(--muted);font-size:0.8rem;display:block;margin-bottom:6px">🙏 Add a tip for the team? (optional)</label>
+    <label style="color:var(--muted);font-size:0.8rem;display:block;margin-bottom:6px"> Add a tip for the team? (optional)</label>
     <div style="display:flex;gap:6px" id="tipPresets">
       <button type="button" class="small secondary" style="flex:1" onclick="setTip(0)">None</button>
       <button type="button" class="small secondary" style="flex:1" onclick="setTip(50)">KSH 50</button>
@@ -290,15 +287,50 @@ button.small{width:auto;padding:8px 14px;font-size:0.85rem}
      referrals need no new backend logic, and show up automatically in
      Admin → Marketing Sources, labeled as a referral. -->
 <div id="referralCard" class="card hidden" style="border-color:rgba(34,211,170,0.35)">
-  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Spread The Word</span><h2>📣 Refer a Friend</h2>
+  <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Spread The Word</span><h2> Refer a Friend</h2>
   <p style="color:#ccc;font-size:0.9rem;line-height:1.6;margin-bottom:10px">Know someone who'd want custom work too? Share your link — when they order through it, we know it came from you.</p>
-  <a id="referralWaBtn" href="#" target="_blank" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none">💬 Share on WhatsApp</a>
+  <a id="referralWaBtn" href="#" target="_blank" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--whatsapp);color:#000;font-weight:bold;text-decoration:none"> Share on WhatsApp</a>
 </div>
 
+
+<section class="ph-section--tight">
+<div class="card" id="galleryCard">
+  <p class="ph-kicker">Real work</p><h2>Finished Jobs</h2>
+  <div id="galleryGrid"><p style="color:#888">Loading...</p></div>
+</div>
+<div id="lightbox" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:500;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px">
+    <span id="lightboxTitle" style="color:var(--hot);font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.2px;font-size:1.2rem"></span>
+    <button onclick="closeLightbox()" style="width:auto;background:none;color:#fff;font-size:1.5rem;padding:0 8px">✕</button>
+  </div>
+  <div id="lightboxTrack" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch"></div>
+  <div id="lightboxAddToCartRow" class="hidden" style="padding:0 16px 10px">
+    <button onclick="addFromLightboxPreview()" style="background:var(--gold);color:#1a1305;font-weight:800">Add to Cart — KSH <span id="lightboxAddToCartPrice"></span></button>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:14px 16px 20px">
+    <button onclick="lightboxNav(-1)" class="secondary" style="width:auto;padding:10px 20px">‹ Prev</button>
+    <span id="lightboxCounter" style="color:#888;align-self:center;font-size:0.85rem"></span>
+    <button onclick="lightboxNav(1)" class="secondary" style="width:auto;padding:10px 20px">Next ›</button>
+  </div>
+</div>
+
+
+<div class="card hidden" id="reviewsWidgetCard">
+  <p class="ph-kicker">Feedback</p><h2>What Customers Say</h2>
+  <div id="reviewsSummaryPublic" style="margin-bottom:10px"></div>
+  <div id="reviewsWidgetList"></div>
+</div>
+<div class="card">
+  <p class="ph-kicker">About</p><h2>About Pixel Hub</h2>
+  <p style="color:var(--muted);font-size:.9375rem;line-height:1.6">Custom work on anything: vehicles, devices, business branding, prints, gaming designs. If you can picture it, we can put it on.</p>
+</div>
+</section>
+</main>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
 <script src="shared.js"></script>
+<script src="js/ph-ui.js"></script>
 
 <script>
 // Bug fix: this used to poke a #log element directly, but no such element
@@ -502,7 +534,7 @@ async function loadPublicReviews() {
 
     var avg = reviews.reduce(function (sum, r) { return sum + (r.rating || 0); }, 0) / reviews.length;
     var summary = document.getElementById('reviewsSummaryPublic');
-    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.8rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
+    summary.innerHTML = '<span style="color:var(--gold);font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.8rem">★ ' + avg.toFixed(1) + '</span> <span style="color:var(--muted);font-size:0.85rem">from ' + reviews.length + ' happy customer' + (reviews.length === 1 ? '' : 's') + '</span>';
 
     var listBox = document.getElementById('reviewsWidgetList');
     var html = '';
@@ -525,17 +557,17 @@ async function loadPublicReviews() {
 function renderFeaturedServices() {
   var accents = ['var(--hot)', 'var(--sky)', 'var(--volt)', 'var(--gold)'];
   var services = [
-    { icon: '🚗', label: 'Vehicles' },
-    { icon: '🏍️', label: 'Bikes' },
-    { icon: '💻', label: 'Devices' },
-    { icon: '🏪', label: 'Business Branding' },
-    { icon: '🎨', label: 'Prints & Wall Art' },
-    { icon: '🎮', label: 'Anime / Gaming' }
+    { icon: '<i class="bx bx-car"></i>', label: 'Vehicles' },
+    { icon: '<i class="bx bx-cycling"></i>', label: 'Bikes' },
+    { icon: '<i class="bx bx-laptop"></i>', label: 'Devices' },
+    { icon: '<i class="bx bx-store"></i>', label: 'Business Branding' },
+    { icon: '<i class="bx bx-palette"></i>', label: 'Prints & Wall Art' },
+    { icon: '<i class="bx bx-joystick"></i>', label: 'Anime / Gaming' }
   ];
   var box = document.getElementById('featuredServices');
   box.innerHTML = services.map(function (s, i) {
     var accent = accents[i % accents.length];
-    var msg = encodeURIComponent('Hi Elite Customs, I\'m interested in ' + s.label + '. Can you quote me?');
+    var msg = encodeURIComponent('Hi Pixel Hub, I\'m interested in ' + s.label + '. Can you quote me?');
     return '<a href="https://wa.me/254722912595?text=' + msg + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;background:var(--surface2);border:1px solid var(--line);border-top:3px solid ' + accent + ';border-radius:8px;text-decoration:none;text-align:center">' +
       '<span style="font-size:1.6rem">' + s.icon + '</span>' +
       '<span style="color:var(--text);font-size:0.75rem;font-weight:600">' + s.label + '</span></a>';
@@ -608,7 +640,7 @@ function renderCatalogGrid(searchTerm) {
     box.innerHTML = '<p style="color:#888">Catalog coming soon — contact us directly for pricing.</p>';
     return;
   }
-  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Search above ☝️, or scroll — everything\'s below.</p>';
+  var html = '<p style="color:var(--muted);font-size:0.78rem;margin:-6px 0 12px">Search above , or scroll — everything\'s below.</p>';
   catalogCategoryOrder.forEach(function (cat) {
     var items = catalogByCategory[cat] || [];
     html += '<div class="catSectionHeader" id="' + catAnchorId(cat) + '">' +
@@ -687,7 +719,7 @@ function renderCatalogFromProductsAndInventory(inventoryById) {
       // live inside a separate boxed section under the image.
       var imgHtml = p.imageUrl
         ? '<img src="' + p.imageUrl + '" alt="' + (p.name || '') + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.src=\'\';this.style.background=\'#232329\'">'
-        : '<div style="position:absolute;inset:0;background:#232329;display:flex;align-items:center;justify-content:center;font-size:1.8rem">🏷️</div>';
+        : '<div style="position:absolute;inset:0;background:#232329;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--muted);font-weight:600">No image</div>';
       var disabled = stockQty === 0;
       var tileHtml = '<div class="peel" id="tile-' + thisIdx + '" data-product-idx="' + thisIdx + '" data-disabled="' + (disabled ? '1' : '0') + '" style="position:relative;aspect-ratio:1;overflow:hidden;cursor:' + (disabled ? 'default' : 'pointer') + ';opacity:' + (disabled ? '0.5' : '1') + ';-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation">';
       tileHtml += stockBadge;
@@ -963,17 +995,18 @@ async function checkLoyaltyStatus() {
   var phoneKey = normalizePhone(phone);
   var threshold = loyaltyConfig.visitThreshold || 5;
   try {
-    var snap = await db.collection('orders').where('phoneKey', '==', phoneKey).limit(20).get();
-    loyaltyVisitCount = snap.size;
+    var lr = await fetch('/api/trackOrder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ loyalty: true, q: phone }) });
+    if (!lr.ok) throw new Error('loyalty_' + lr.status);
+    loyaltyVisitCount = Math.min(20, Number((await lr.json()).count) || 0);
     if (loyaltyVisitCount >= threshold) {
       loyaltyEligible = true;
       loyaltyDiscountPercent = loyaltyConfig.discountPercent || 0;
-      banner.textContent = '🎉 Welcome back! ' + loyaltyDiscountPercent + '% loyalty discount applied — this is order #' + (loyaltyVisitCount + 1) + '.';
+      banner.textContent = ' Welcome back! ' + loyaltyDiscountPercent + '% loyalty discount applied — this is order #' + (loyaltyVisitCount + 1) + '.';
       banner.classList.remove('hidden');
     } else {
       var remaining = threshold - loyaltyVisitCount;
       banner.textContent = remaining <= 2
-        ? '⭐ ' + remaining + ' more order' + (remaining === 1 ? '' : 's') + ' until you unlock a ' + (loyaltyConfig.discountPercent || 0) + '% loyalty discount!'
+        ? ' ' + remaining + ' more order' + (remaining === 1 ? '' : 's') + ' until you unlock a ' + (loyaltyConfig.discountPercent || 0) + '% loyalty discount!'
         : '';
       banner.classList.toggle('hidden', remaining > 2);
     }
@@ -1025,7 +1058,16 @@ function updateMiniCartBar(total) {
   var itemCount = cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
   document.getElementById('miniCartCount').textContent = itemCount + (itemCount === 1 ? ' item' : ' items');
   document.getElementById('miniCartAmount').textContent = 'KSH ' + (total + tipAmount).toLocaleString();
-  bar.classList.toggle('visible', cart.length > 0);
+  bar.classList.add('visible');
+  var empty = cart.length === 0;
+  bar.classList.toggle('is-empty', empty);
+  document.getElementById('miniCartCount').textContent = empty ? 'Your cart is empty' : itemCount + (itemCount === 1 ? ' item' : ' items');
+  document.getElementById('miniCartAmount').textContent = empty ? 'Browse and add products' : 'KSH ' + (total + tipAmount).toLocaleString();
+  document.getElementById('miniCartAction').textContent = empty ? 'Shop & Order' : 'Review Order';
+}
+function miniCartAction() {
+  var target = document.getElementById(cart.length === 0 ? 'shop' : 'cartCard');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function setTip(amount, fromCustomInput) {
@@ -1038,33 +1080,6 @@ function setTip(amount, fromCustomInput) {
 // escapeHtml / text / normalizePhone now come from shared.js
 // (normalizePhone strips formatting so 0722 912 595 / +254722912595 /
 // 254722912595 all resolve to the same key)
-
-async function getNextReceiptNumber() {
-  var year = new Date().getFullYear();
-  var counterRef = db.collection('counters').doc('orderCounter_' + year);
-  var legacyRef = db.collection('counters').doc('orderCounter'); // pre-fix counter that never reset — read once for migration continuity, then ignored
-  return db.runTransaction(async function (transaction) {
-    var doc = await transaction.get(counterRef);
-    if (doc.exists) {
-      var next = (doc.data().count || 0) + 1;
-      transaction.set(counterRef, { count: next }, { merge: true });
-      return 'EC-' + year + '-' + String(next).padStart(5, '0');
-    }
-    // First order of this year under the per-year scheme. Check the old
-    // combined counter once so we don't collide with numbers already
-    // issued this year before this fix shipped. Mark it migrated so it's
-    // never consulted again (otherwise every future January would wrongly
-    // re-seed from it instead of starting at 1).
-    var legacyDoc = await transaction.get(legacyRef);
-    var next = 1;
-    if (legacyDoc.exists && !legacyDoc.data().migrated) {
-      next = (legacyDoc.data().count || 0) + 1;
-      transaction.set(legacyRef, { migrated: true }, { merge: true });
-    }
-    transaction.set(counterRef, { count: next }, { merge: true });
-    return 'EC-' + year + '-' + String(next).padStart(5, '0');
-  });
-}
 
 async function submitOrder(){
   var btn = document.getElementById('placeOrderBtn');
@@ -1108,7 +1123,8 @@ async function submitOrder(){
     // instead of trusting the browser, and recomputes the loyalty
     // discount and total server-side. The client's only remaining job is
     // to say WHICH products and how many — never what they cost.
-    var receiptNumber = await getNextReceiptNumber();
+    // Receipt number is assigned by the server (api/createOrder). One key per checkout attempt so retries cannot duplicate.
+    window._orderKey = window._orderKey || ((window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '') : (String(Date.now()) + Math.random().toString(36).slice(2) + 'xxxxxxxx'));
     // Same-origin Vercel route (api/createOrder.js). Replaces the Firebase
     // callable; response shape {orderId, receiptNumber, total} is unchanged.
     var createOrder = async function (payload) {
@@ -1129,16 +1145,16 @@ async function submitOrder(){
     var result = await createOrder({
       customerName: name,
       phone: phone,
-      phoneKey: normalizePhone(phone),
       email: email || null,
       description: desc,
-      receiptNumber: receiptNumber,
+      idempotencyKey: window._orderKey,
       source: orderSource,
       items: cart,
       tipAmount: tipAmount,
       artwork: attachedArtwork || null
     });
     var orderResult = result.data;
+    window._orderKey = null;
     log('SUCCESS: Order ID ' + orderResult.orderId + ' — Receipt ' + orderResult.receiptNumber);
     document.getElementById('lastOrderId').textContent = 'Receipt: ' + orderResult.receiptNumber;
     document.getElementById('orderForm').classList.add('hidden');
@@ -1148,7 +1164,7 @@ async function submitOrder(){
   } catch(e){
     log('FAIL: ' + e.code + ' — ' + e.message);
     msg.className = 'error';
-    var waLink = '<a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20my%20order%20wouldn%27t%20submit%20on%20the%20website" style="color:var(--whatsapp);font-weight:bold">message us on WhatsApp</a>';
+    var waLink = '<a href="https://wa.me/254722912595?text=Hi%20Pixel%20Hub%2C%20my%20order%20wouldn%27t%20submit%20on%20the%20website" style="color:var(--whatsapp);font-weight:bold">message us on WhatsApp</a>';
     // Cloud Functions errors thrown as HttpsError (functions/index.js)
     // carry a message written specifically to be shown to the customer —
     // "one of your cart items is no longer available", "enter a valid
@@ -1175,7 +1191,7 @@ function showReferralCard(phoneKey) {
   var card = document.getElementById('referralCard');
   if (!phoneKey || phoneKey.length < 5) { card.classList.add('hidden'); return; }
   var link = 'https://pixel-vault-ke.vercel.app/customer.html?source=' + encodeURIComponent('ref-' + phoneKey);
-  var waText = 'Hey! I just ordered custom work from Elite Customs (RNG Plaza, Nairobi) and thought you\'d like them too 🔥 Order here: ' + link;
+  var waText = 'Hey! I just ordered custom work from Pixel Hub (RNG Plaza, Nairobi) and thought you\'d like them too  Order here: ' + link;
   document.getElementById('referralWaBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waText);
   card.classList.remove('hidden');
 }
@@ -1207,15 +1223,15 @@ function resetForm(){
   document.getElementById('referralCard').classList.add('hidden');
 }
 </script>
-<div id="miniCartBar">
+<div id="miniCartBar" class="visible is-empty">
   <div class="info">
-    <span class="count" id="miniCartCount">0 items</span>
-    <span class="amount" id="miniCartAmount">KSH 0</span>
+    <span class="count" id="miniCartCount">Your cart is empty</span>
+    <span class="amount" id="miniCartAmount">Browse and add products</span>
   </div>
-  <button type="button" onclick="document.getElementById('cartCard').scrollIntoView({behavior:'smooth',block:'start'})">View Order</button>
+  <button type="button" id="miniCartAction" onclick="miniCartAction()">Shop & Order</button>
 </div>
 
-<a href="https://wa.me/254722912595?text=Hi%20Elite%20Customs%2C%20I%27m%20having%20trouble%20on%20the%20website" class="floatingWa" title="Message us on WhatsApp">💬</a>
+<a href="https://wa.me/254722912595?text=Hi%20Pixel%20Hub%2C%20I%27m%20having%20trouble%20on%20the%20website" class="floatingWa" title="Message us on WhatsApp"><i class="bx bxl-whatsapp"></i></a>
 
 <!-- Bug fix: toggleLog()/log() already existed in the script but had no
      matching panel on this page, so there was no way to see what went wrong

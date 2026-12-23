@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixel Vault KE — Upload Team</title>
+<title>Pixel Hub — Upload Team</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#111114; --surface:#1C1C21; --surface2:#232329;
-  --hot:#FF2E63; --volt:#C6FF3D; --sky:#29D3F5; --gold:#d4af37;
+  --hot:#FF5470; --volt:#7C5CFC; --sky:#29D3F5; --gold:#d4af37;
   --line:rgba(255,255,255,0.08); --text:#EDEDEF; --muted:#8A8A93;
   --danger:#f87171; --success:#4ade80;
   --radius:14px; --radius-sm:9px;
@@ -35,12 +37,17 @@ button.secondary{background:transparent;color:var(--sky);border:1.5px solid var(
 .recent .accepted{border-color:var(--success)}
 .recent .rejected{border-color:var(--danger);opacity:0.6}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
 </head>
 <body>
 
 <div id="loginCard" class="card">
   <h1>Upload Team</h1>
-  <p class="sub">Pixel Vault KE — sign in to submit pictures</p>
+  <p class="sub">Pixel Hub — sign in to submit pictures</p>
   <input type="email" id="loginEmail" placeholder="Email" autocomplete="username">
   <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
   <button onclick="doLogin()">Sign In</button>
@@ -296,7 +303,7 @@ async function submitPicture() {
     setTimeout(function () { statusEl.textContent = ''; loadRecent(); }, 1500);
   } catch (e) {
     statusEl.textContent = e.code === 'already-exists'
-      ? '⚠️ This exact picture has already been submitted — pick a different one.'
+      ? ' This exact picture has already been submitted — pick a different one.'
       : 'Could not submit: ' + e.message;
     statusEl.style.color = 'var(--danger)';
     btn.disabled = false;

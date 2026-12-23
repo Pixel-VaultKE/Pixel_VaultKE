@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs - Admin</title>
+<title>Pixel Hub - Admin</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <style>
 *{box-sizing:border-box}
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700;800&display=swap');
@@ -184,23 +186,29 @@ body.has-nav{max-width:none;padding:0}
   .navContent{padding:28px 32px;padding-bottom:28px;max-width:960px}
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
 </head>
 <body class="has-nav">
 <div class="navLayout">
 <nav class="navSidebar">
-  <div class="navBrand">ELITE CUSTOMS</div>
-  <button class="active" data-nav="overview" onclick="showAdminSection('overview')">⌂ Overview</button>
-  <button data-nav="orders" onclick="showAdminSection('orders')">📦 Orders</button>
-  <button data-nav="money" onclick="showAdminSection('money')">💰 Money</button>
-  <button data-nav="team" onclick="showAdminSection('team')">👥 Team</button>
-  <button data-nav="inventory" onclick="showAdminSection('inventory')">📦 Inventory</button>
-  <button data-nav="customers" onclick="showAdminSection('customers')">🎯 Customers</button>
+  <div class="navBrand">PIXEL HUB</div>
+  <button class="active" data-nav="overview" onclick="showAdminSection('overview')"><i class="bx bx-home-alt"></i> Overview</button>
+  <button data-nav="orders" onclick="showAdminSection('orders')"><i class="bx bx-package"></i> Orders</button>
+  <button data-nav="money" onclick="showAdminSection('money')"><i class="bx bx-wallet"></i> Money</button>
+  <button data-nav="team" onclick="showAdminSection('team')"><i class="bx bx-group"></i> Team</button>
+  <button data-nav="inventory" onclick="showAdminSection('inventory')"><i class="bx bx-box"></i> Inventory</button>
+  <button data-nav="customers" onclick="showAdminSection('customers')"><i class="bx bx-user"></i> Customers</button>
+  <button onclick="location.href='control.html?v=2'"><i class="bx bx-receipt"></i> Control Centre</button>
+  <button onclick="location.href='communications.html?v=2'"><i class="bx bx-phone"></i> Communications</button>
 </nav>
 <div class="navContent">
 
 <div class="peel" style="margin-bottom:16px">
   <span class="eyebrow" style="background:var(--hot)">RNG Plaza HQ</span>
-  <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1px;font-size:2rem;margin:0 0 2px;background:linear-gradient(100deg,#d4af37,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent">ELITE CUSTOMS — ADMIN</h1>
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:1px;font-size:2rem;margin:0 0 2px;background:linear-gradient(100deg,#d4af37,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent">PIXEL HUB — ADMIN</h1>
   <p class="sub" style="margin-bottom:0">Owner Dashboard</p>
 </div>
 
@@ -223,26 +231,26 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card" style="text-align:center">
-    <button id="privacyToggleBtn" onclick="togglePrivacyMode()" style="width:auto;background:#151515;color:#d4af37;border:1px solid #d4af37">🔒 Privacy Mode: ON — figures &amp; lists hidden until tapped</button>
+    <button id="privacyToggleBtn" onclick="togglePrivacyMode()" style="width:auto;background:#151515;color:#d4af37;border:1px solid #d4af37"> Privacy Mode: ON — figures &amp; lists hidden until tapped</button>
   </div>
 
   <div class="card tier-floating nav-section active-section" data-section="overview">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Priority</span><h2>🚨 Top Actions</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Priority</span><h2> Top Actions</h2>
     <div id="priorityActionsBox"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card nav-section active-section" data-section="overview">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Overview</span><h2>🎛 Command Center</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Overview</span><h2> Command Center</h2>
     <div id="commandCenterBox"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card tier-floating nav-section active-section" data-section="overview">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Alerts</span><h2>🔔 Notifications</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Alerts</span><h2> Notifications</h2>
     <div id="notificationsBox"><p style="color:#888">Checking...</p></div>
   </div>
 
   <div class="card nav-section active-section owner-only" data-section="overview" id="checkInCard">
-    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Your Assistant</span><h2>🧭 Daily Check-In</h2>
+    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Your Assistant</span><h2> Daily Check-In</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 12px">Answer these, or just tell it anything below — it becomes a real task, reminder, or note, not just words on a screen.</p>
 
     <label style="display:block;color:#888;font-size:0.78rem;margin-bottom:4px">Anything urgent today?</label>
@@ -257,9 +265,9 @@ body.has-nav{max-width:none;padding:0}
     <label style="display:block;color:#888;font-size:0.78rem;margin-bottom:4px">Tell it anything else</label>
     <input type="text" id="ciFree" placeholder="Type anything...">
     <div style="display:flex;gap:6px;margin-bottom:6px">
-      <button onclick="submitCheckIn('ciFree', 'task')" style="flex:1;padding:8px;font-size:0.78rem">📋 Task</button>
-      <button onclick="submitCheckIn('ciFree', 'reminder')" style="flex:1;padding:8px;font-size:0.78rem">🔔 Reminder</button>
-      <button onclick="submitCheckIn('ciFree', 'note')" style="flex:1;padding:8px;font-size:0.78rem">📝 Note</button>
+      <button onclick="submitCheckIn('ciFree', 'task')" style="flex:1;padding:8px;font-size:0.78rem"> Task</button>
+      <button onclick="submitCheckIn('ciFree', 'reminder')" style="flex:1;padding:8px;font-size:0.78rem"> Reminder</button>
+      <button onclick="submitCheckIn('ciFree', 'note')" style="flex:1;padding:8px;font-size:0.78rem"> Note</button>
     </div>
     <div id="ciMsg" style="font-size:0.82rem;margin-bottom:10px"></div>
 
@@ -268,16 +276,16 @@ body.has-nav{max-width:none;padding:0}
     <div id="ownerLogList"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">💰 MONEY & OPERATIONS</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px"> MONEY & OPERATIONS</div>
 
   <div class="card collapsible collapsed nav-section" data-section="money" id="receivablesCard">
-    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Money Owed</span><h2 onclick="toggleCard('receivablesCard')">💳 Receivables</h2>
+    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Money Owed</span><h2 onclick="toggleCard('receivablesCard')"> Receivables</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Set a price on any order (Payment column) to start tracking what's owed.</p>
     <div id="receivablesBox"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card nav-section" data-section="money">
-    <span class="eyebrow" style="background:var(--hot)">Quick Note</span><h2>📝 Pending / Owed</h2>
+    <span class="eyebrow" style="background:var(--hot)">Quick Note</span><h2> Pending / Owed</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Not a full order yet — just "so-and-so wants X" or "so-and-so owes me Y." Log it, remind them on WhatsApp when needed.</p>
     <input type="text" id="pnName" placeholder="Customer name">
     <input type="text" id="pnPhone" placeholder="Phone (e.g. 0712345678)">
@@ -288,7 +296,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="taskAssignCard">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Delegate</span><h2 onclick="toggleCard('taskAssignCard')">📋 Assign Task</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Delegate</span><h2 onclick="toggleCard('taskAssignCard')"> Assign Task</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">"Print new stickers," "fetch delivery," "call Kamau" — type it, pick who, it shows up on their dashboard.</p>
     <select id="taskAssignTo"><option value="">Assign to...</option></select>
     <input type="text" id="taskDescription" placeholder="What needs doing">
@@ -298,7 +306,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="tipSendCard">
-    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Reward</span><h2 onclick="toggleCard('tipSendCard')">🎉 Send a Tip</h2>
+    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Reward</span><h2 onclick="toggleCard('tipSendCard')"> Send a Tip</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">A bonus straight to a worker's dashboard for good work — separate from the profit split, doesn't affect anyone else's cut.</p>
     <select id="tipSendTo"><option value="">Send to...</option></select>
     <input type="number" id="tipAmount" placeholder="Amount (KSH)" min="1">
@@ -343,7 +351,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="money" id="closingCard">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">End of Day</span><h2 onclick="toggleCard('closingCard')">📋 Daily Closing</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">End of Day</span><h2 onclick="toggleCard('closingCard')"> Daily Closing</h2>
     <button class="full" onclick="closeBusinessDay()">Close Business Day</button>
     <div id="closingMsg"></div>
     <hr style="border:none;border-top:1px solid #333;margin:14px 0">
@@ -357,25 +365,25 @@ body.has-nav{max-width:none;padding:0}
   <div class="nav-section active-section" data-section="overview" style="margin:22px 0 2px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:0.72rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase">Housekeeping</div>
 
   <div class="card collapsible collapsed nav-section" data-section="overview" id="issueReportsCard">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Flagged</span><h2 onclick="toggleCard('issueReportsCard'); loadIssueReports()">🐛 Flagged Issues</h2>
-    <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Anything anyone flagged with the 🐛 button, from anywhere in the app — resolve it here once it's actually fixed, or it stays on this list.</p>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Flagged</span><h2 onclick="toggleCard('issueReportsCard'); loadIssueReports()"> Flagged Issues</h2>
+    <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Anything anyone flagged with the  button, from anywhere in the app — resolve it here once it's actually fixed, or it stays on this list.</p>
     <div id="issueReportsList"><p style="color:#888;font-size:0.85rem">Loading...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="categoryCleanupCard">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Catalog</span><h2 onclick="toggleCard('categoryCleanupCard'); loadCategoryCleanup()">🧹 Category Cleanup</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Catalog</span><h2 onclick="toggleCard('categoryCleanupCard'); loadCategoryCleanup()"> Category Cleanup</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Categories are typed freely when a product is added, so duplicates like "Cartoon" and "CARTOON" can pile up as separate categories over time. Pick the ones that are really the same thing and merge them into one.</p>
     <div id="categoryCleanupList"><p style="color:#888;font-size:0.85rem">Tap this card to load current categories...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="productCleanupCard">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Catalog</span><h2 onclick="toggleCard('productCleanupCard'); loadProductCleanup()">🧹 Product Name Cleanup</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Catalog</span><h2 onclick="toggleCard('productCleanupCard'); loadProductCleanup()"> Product Name Cleanup</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Same design, typed slightly differently each time it was added — "Snoop Dog", "Snoopdog", "SnoopyDoggie" — ends up as three separate listings splitting the same stock and sales history. Flags anything that looks like the same product under different names so you can merge them into one.</p>
     <div id="productCleanupList"><p style="color:#888;font-size:0.85rem">Tap this card to scan for duplicates...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="loyaltyCard">
-    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Customers</span><h2 onclick="toggleCard('loyaltyCard')">🎁 Loyalty Discount</h2>
+    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Customers</span><h2 onclick="toggleCard('loyaltyCard')"> Loyalty Discount</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Reward repeat customers automatically at checkout on the ordering page. Only counts online orders — in-store sales aren't visible to the ordering page for privacy/security reasons, so a walk-in regular won't trigger this unless they've also ordered online.</p>
     <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#ccc;font-size:0.85rem">
       <input type="checkbox" id="loyaltyEnabled" style="width:auto"> Enable loyalty discount on the ordering page
@@ -391,12 +399,12 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="overview" id="backupCard">
-    <span class="eyebrow" style="background:#8A8A93;color:#0D0D10">Safety</span><h2 onclick="toggleCard('backupCard')">💾 Backup</h2>
+    <span class="eyebrow" style="background:#8A8A93;color:#0D0D10">Safety</span><h2 onclick="toggleCard('backupCard')"> Backup</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Download everything as a JSON file you can save to your phone or Google Drive.</p>
     <button class="full" onclick="downloadBackup()">Download Full Backup</button>
     <div id="backupMsg"></div>
     <hr style="border:none;border-top:1px solid #333;margin:14px 0">
-    <p style="color:#888;font-size:0.8rem;margin-bottom:8px">⚠️ Restore overwrites current data with the backup file's contents. Only use this to recover from data loss.</p>
+    <p style="color:#888;font-size:0.8rem;margin-bottom:8px"> Restore overwrites current data with the backup file's contents. Only use this to recover from data loss.</p>
     <input type="file" id="restoreFile" accept="application/json">
     <button class="full secondary" onclick="previewRestore()">Choose Backup & Preview</button>
     <div id="restoreMsg"></div>
@@ -404,7 +412,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="money" id="quotesCard">
-    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Quotes</span><h2 onclick="toggleCard('quotesCard')">📄 Quotations</h2>
+    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Quotes</span><h2 onclick="toggleCard('quotesCard')"> Quotations</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Build a quote, send it on WhatsApp, convert to a real order once accepted.</p>
     <input type="text" id="qCustomer" placeholder="Customer name">
     <input type="tel" id="qPhone" placeholder="Customer phone">
@@ -425,7 +433,7 @@ body.has-nav{max-width:none;padding:0}
     <div id="quotesList"><p style="color:#888">Loading past quotes...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">👥 TEAM</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px"> TEAM</div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="workersCard">
     <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Team</span><h2 onclick="toggleCard('workersCard')">Workers</h2>
@@ -435,35 +443,35 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="leaderboardCard">
-    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Top Performers</span><h2 onclick="toggleCard('leaderboardCard')">🏆 Worker Leaderboard</h2>
+    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Top Performers</span><h2 onclick="toggleCard('leaderboardCard')"> Worker Leaderboard</h2>
     <div id="leaderboardBox"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="revenueByProductCard">
-    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">What Sells</span><h2 onclick="toggleCard('revenueByProductCard')">📦 Revenue by Product</h2>
+    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">What Sells</span><h2 onclick="toggleCard('revenueByProductCard')"> Revenue by Product</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Based on what customers actually paid, not catalog price. Custom/one-off sales without a linked product aren't included here.</p>
     <div id="productRevenueBox"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="team" id="customerHistoryCard">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Relationships</span><h2 onclick="toggleCard('customerHistoryCard')">👥 Customer History</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Relationships</span><h2 onclick="toggleCard('customerHistoryCard')"> Customer History</h2>
     <div class="toolbar">
       <input type="text" id="customerSearch" placeholder="Search customer..." oninput="renderCustomerHistory()">
     </div>
     <div id="customerHistoryBox"><p style="color:#888">Loading...</p></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">📦 STOCK & CATALOG</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px"> STOCK & CATALOG</div>
 
   <div class="card tier-floating nav-section" data-section="inventory" id="restockCard">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Low Stock</span><h2>⚠️ Restock Alerts</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Low Stock</span><h2> Restock Alerts</h2>
     <div id="restockList"><p style="color:#888">Checking stock levels...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="bulkImportCard">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Fast Restock</span><h2 onclick="toggleCard('bulkImportCard')">📤 Bulk Import</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Fast Restock</span><h2 onclick="toggleCard('bulkImportCard')"> Bulk Import</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Upload a spreadsheet and fill the shelves in one go — creates the product and its stock together. Manual add still works below if you just need one item.</p>
-    <button type="button" class="secondary" onclick="downloadImportTemplate()">⬇️ Download CSV Template</button>
+    <button type="button" class="secondary" onclick="downloadImportTemplate()">⬇ Download CSV Template</button>
     <input type="file" id="bulkImportFile" accept=".csv" onchange="handleImportFile(this)" style="margin-top:10px">
     <div id="bulkImportPreview" style="margin-top:10px"></div>
   </div>
@@ -481,7 +489,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="movementsCard">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Audit</span><h2 onclick="toggleCard('movementsCard')">📦 Recent Stock Movements</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Audit</span><h2 onclick="toggleCard('movementsCard')"> Recent Stock Movements</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Every stock change — who, what, and why. Restocks, sales, orders, cancellations.</p>
     <div id="movementsList"><p style="color:#888">Loading...</p></div>
   </div>
@@ -528,7 +536,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="inventory" id="customOptionsCard">
-    <span class="eyebrow" style="background:#38bdf8;color:#0D0D10">Catalog</span><h2 onclick="toggleCard('customOptionsCard')">🎨 Custom Order Options</h2>
+    <span class="eyebrow" style="background:#38bdf8;color:#0D0D10">Catalog</span><h2 onclick="toggleCard('customOptionsCard')"> Custom Order Options</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Give customers real choices instead of a blank text box — e.g. Stickers: Finish (Glossy/Matte/Holographic). Set these per category; they show up automatically on the customer site for any product in that category.</p>
     <div id="customOptionsList"><p style="color:#888">Loading...</p></div>
     <input type="text" id="coCategory" placeholder="Category this applies to (must match a product category exactly)">
@@ -538,10 +546,10 @@ body.has-nav{max-width:none;padding:0}
     <div id="coMsg"></div>
   </div>
 
-  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px">🎯 CUSTOMERS & MARKETING</div>
+  <div style="margin:20px 0 -6px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.5px"> CUSTOMERS & MARKETING</div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="contactCustomersCard">
-    <span class="eyebrow" style="background:var(--whatsapp);color:#0D0D10">Reach Out</span><h2 onclick="toggleCard('contactCustomersCard')">📱 Contact Customers</h2>
+    <span class="eyebrow" style="background:var(--whatsapp);color:#0D0D10">Reach Out</span><h2 onclick="toggleCard('contactCustomersCard')"> Contact Customers</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Everyone who's ordered or bought in-person, pulled straight from Orders and Sales — not a separate list. Search or filter by day, tap Message to open WhatsApp.</p>
     <input type="text" id="ccSearch" placeholder="Search by name or phone..." oninput="renderCustomerContacts()" style="margin-bottom:8px">
     <div id="ccDateFilters" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap"></div>
@@ -549,7 +557,7 @@ body.has-nav{max-width:none;padding:0}
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="uploadTeamCard">
-    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Recruitment</span><h2 onclick="toggleCard('uploadTeamCard')">🖼️ Upload Team</h2>
+    <span class="eyebrow" style="background:var(--volt);color:#0D0D10">Recruitment</span><h2 onclick="toggleCard('uploadTeamCard')"> Upload Team</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Applications from <code style="color:var(--sky)">apply.html</code> land here. Approve creates their real login — nothing else does.</p>
     <div style="background:#0D0D10;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px">
       <div style="font-size:0.85rem;color:#888;margin-bottom:8px">Current rate per accepted picture: <b id="utCurrentRate" style="color:#fff">—</b></div>
@@ -557,33 +565,33 @@ body.has-nav{max-width:none;padding:0}
       <button onclick="saveUploaderRate()">Set Rate</button>
       <div id="utRateMsg" style="color:var(--danger);font-size:0.8rem;margin-top:6px"></div>
     </div>
-    <div style="font-size:0.85rem;color:#888;margin-bottom:6px">🕓 Pending</div>
+    <div style="font-size:0.85rem;color:#888;margin-bottom:6px"> Pending</div>
     <div id="utPendingList"><p style="color:#888">Loading...</p></div>
-    <div style="font-size:0.85rem;color:#888;margin:14px 0 6px">✅ Approved</div>
+    <div style="font-size:0.85rem;color:#888;margin:14px 0 6px"> Approved</div>
     <div id="utApprovedList"></div>
-    <div style="font-size:0.85rem;color:#888;margin:14px 0 6px">❌ Rejected</div>
+    <div style="font-size:0.85rem;color:#888;margin:14px 0 6px"> Rejected</div>
     <div id="utRejectedList"></div>
     <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
-    <div style="font-size:0.85rem;color:#888;margin-bottom:6px">👥 Active Uploaders</div>
+    <div style="font-size:0.85rem;color:#888;margin-bottom:6px"> Active Uploaders</div>
     <div id="utUploaderRoster"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="marketingSourcesCard">
-    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Where Orders Come From</span><h2 onclick="toggleCard('marketingSourcesCard')">📍 Marketing Sources</h2>
+    <span class="eyebrow" style="background:var(--sky);color:#0D0D10">Where Orders Come From</span><h2 onclick="toggleCard('marketingSourcesCard')"> Marketing Sources</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Which QR code, flyer, or location is actually driving orders. Tag each printed QR with a different link (see below), then check back here.</p>
     <div id="sourcesList"><p style="color:#888">Loading...</p></div>
     <p style="color:#666;font-size:0.72rem;margin-top:10px">To tag a QR code: point it at <code style="color:var(--sky)">pixel-vault-ke.vercel.app/customer.html?source=NAME</code> — replace NAME with something like <code style="color:var(--sky)">matatu1</code>, <code style="color:var(--sky)">friendshop</code>, or <code style="color:var(--sky)">rngplaza</code>. Untagged scans show as "direct".</p>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="reviewsCard">
-    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Word Of Mouth</span><h2 onclick="toggleCard('reviewsCard')">⭐ Customer Reviews</h2>
+    <span class="eyebrow" style="background:#d4af37;color:#0D0D10">Word Of Mouth</span><h2 onclick="toggleCard('reviewsCard')"> Customer Reviews</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Customers rate their order from the tracking page once it's Delivered. New ratings start hidden — approve the ones you want shown on the website.</p>
     <div id="reviewsSummary" style="margin-bottom:10px"></div>
     <div id="reviewsList"><p style="color:#888">Loading...</p></div>
   </div>
 
   <div class="card collapsible collapsed nav-section" data-section="customers" id="galleryCard2">
-    <span class="eyebrow" style="background:var(--hot);color:#fff">Real Work</span><h2 onclick="toggleCard('galleryCard2')">📸 Gallery</h2>
+    <span class="eyebrow" style="background:var(--hot);color:#fff">Real Work</span><h2 onclick="toggleCard('galleryCard2')"> Gallery</h2>
     <p style="color:#888;font-size:0.8rem;margin:-6px 0 10px">Photos shown to customers in "Our Work". Group by category — reuse an existing name to add more photos to it.</p>
     <input type="text" id="galCategory" list="galCategoryList" placeholder="Category (e.g. 4D Stickers, Portraits, Anime)">
     <datalist id="galCategoryList"></datalist>
@@ -1027,7 +1035,7 @@ async function loadMarketingSources() {
       var s = bySource[src];
       // Referral links (feature: customer referrals) are tagged ref-<phoneKey>
       // at capture — label them distinctly here instead of showing the raw code.
-      var label = /^ref-\d+$/.test(src) ? '👥 Referral (customer ' + src.slice(4) + ')' : src;
+      var label = /^ref-\d+$/.test(src) ? ' Referral (customer ' + src.slice(4) + ')' : src;
       html += '<tr style="border-bottom:1px solid #262626"><td style="padding:6px 4px">' + text(label) + '</td><td style="padding:6px 4px;text-align:right">' + s.count + '</td><td style="padding:6px 4px;text-align:right;color:#d4af37">KSH ' + s.revenue.toLocaleString() + '</td></tr>';
     });
     html += '</table>';
@@ -1066,7 +1074,7 @@ function renderReviews() {
   var pending = rawReviews.filter(function (r) { return !r.data.approved; });
   if (approved.length > 0) {
     var avg = approved.reduce(function (sum, r) { return sum + (r.data.rating || 0); }, 0) / approved.length;
-    summaryBox.innerHTML = '<span style="color:#d4af37;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.4rem">⭐ ' + avg.toFixed(1) + '</span> <span style="color:#888;font-size:0.8rem">average from ' + approved.length + ' published review' + (approved.length === 1 ? '' : 's') + (pending.length ? ' · ' + pending.length + ' awaiting approval' : '') + '</span>';
+    summaryBox.innerHTML = '<span style="color:#d4af37;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:1.4rem">★ ' + avg.toFixed(1) + '</span> <span style="color:#888;font-size:0.8rem">average from ' + approved.length + ' published review' + (approved.length === 1 ? '' : 's') + (pending.length ? ' · ' + pending.length + ' awaiting approval' : '') + '</span>';
   } else {
     summaryBox.innerHTML = '<span style="color:#888;font-size:0.85rem">No published reviews yet' + (pending.length ? ' — ' + pending.length + ' awaiting your approval below' : '') + '</span>';
   }
@@ -1104,7 +1112,7 @@ async function approveReview(id) {
     var found = rawReviews.find(function (r) { return r.id === id; });
     if (found) found.data.approved = true;
     renderReviews();
-    toast('Review published ⭐');
+    toast('Review published');
   } catch (e) {
     log('Approve review error: ' + e.code + ' — ' + e.message);
     toast('Could not approve review', true);
@@ -1172,8 +1180,8 @@ async function loadPendingNotes() {
       html += '<div style="display:flex;justify-content:space-between"><strong>' + text(n.customerName) + '</strong>' + (n.amount ? '<span style="color:#d4af37">KSH ' + n.amount.toLocaleString() + '</span>' : '') + '</div>';
       html += '<div style="color:#ccc;font-size:0.85rem;margin:4px 0">' + text(n.note) + '</div>';
       if (n.phone) {
-        var msg = encodeURIComponent('Hi ' + n.customerName + ', following up on: ' + n.note + (n.amount ? ' (KSH ' + n.amount.toLocaleString() + ')' : '') + '. Let us know if you\'d like to go ahead! — Elite Customs');
-        html += '<a href="https://wa.me/' + n.phone.replace(/\D/g, '') + '?text=' + msg + '" target="_blank"><button class="small" style="background:var(--whatsapp);color:#000">💬 Remind on WhatsApp</button></a> ';
+        var msg = encodeURIComponent('Hi ' + n.customerName + ', following up on: ' + n.note + (n.amount ? ' (KSH ' + n.amount.toLocaleString() + ')' : '') + '. Let us know if you\'d like to go ahead! — Pixel Hub');
+        html += '<a href="https://wa.me/' + n.phone.replace(/\D/g, '') + '?text=' + msg + '" target="_blank"><button class="small" style="background:var(--whatsapp);color:#000"> Remind on WhatsApp</button></a> ';
       }
       html += '<button class="small danger" onclick="deletePendingNote(\'' + doc.id + '\')">Done / Delete</button>';
       html += '</div>';
@@ -1263,7 +1271,7 @@ async function submitCheckIn(inputId, kind) {
   } catch (e) {
     log('submitCheckIn error: ' + e.code + ' — ' + e.message);
     msgEl.style.color = '#FF5C72';
-    msgEl.textContent = '⚠️ Could not save right now. Try again.';
+    msgEl.textContent = ' Could not save right now. Try again.';
   }
 }
 
@@ -1274,7 +1282,7 @@ async function loadOwnerLog() {
     if (snap.empty) { el.innerHTML = '<p style="color:#888">Nothing open</p>'; return; }
     el.innerHTML = snap.docs.map(function (d) {
       var v = d.data();
-      var icon = v.type === 'reminder' ? '🔔' : '📝';
+      var icon = v.type === 'reminder' ? 'Reminder:' : 'Note:';
       return '<div style="display:flex;justify-content:space-between;align-items:center;background:#0D0D10;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px">' +
         '<span style="font-size:0.85rem">' + icon + ' ' + escapeHtml(v.text) + '</span>' +
         '<button onclick="resolveOwnerLogEntry(\'' + d.id + '\')" style="width:auto;padding:5px 10px;font-size:0.75rem">Done</button>' +
@@ -1282,7 +1290,7 @@ async function loadOwnerLog() {
     }).join('');
   } catch (e) {
     log('ownerLog load error: ' + e.code + ' — ' + e.message); // raw error goes to the debug log, not the owner's screen
-    el.innerHTML = '<p style="color:#FF5C72">⚠️ Your reminders couldn\'t load right now. Try again.</p>';
+    el.innerHTML = '<p style="color:#FF5C72"> Your reminders couldn\'t load right now. Try again.</p>';
   }
 }
 
@@ -1337,7 +1345,7 @@ async function loadTasks() {
       html += '<div style="background:#232329;border-radius:8px;padding:10px;margin-bottom:8px;opacity:' + ((isDone || isDismissed) ? '0.55' : '1') + '">';
       html += '<div style="display:flex;justify-content:space-between"><strong>' + text(t.assignedToName) + '</strong><span style="color:' + statusColor + ';font-size:0.75rem;font-weight:700">' + statusLabel + '</span></div>';
       html += '<div style="color:#ccc;font-size:0.85rem;margin:4px 0">' + text(t.description) + (t.when ? ' <span style="color:#666">(' + text(t.when) + ')</span>' : '') + '</div>';
-      if (t.workerNote) html += '<div style="color:var(--sky);font-size:0.8rem;margin-top:4px">💬 "' + text(t.workerNote) + '"</div>';
+      if (t.workerNote) html += '<div style="color:var(--sky);font-size:0.8rem;margin-top:4px"> "' + text(t.workerNote) + '"</div>';
       html += (!isDone && !isDismissed)
         ? '<button class="small danger" onclick="deleteTask(\'' + doc.id + '\')">Cancel Task</button>'
         : '<button class="small secondary" onclick="deleteTask(\'' + doc.id + '\')">Clear from list</button>';
@@ -1392,7 +1400,7 @@ async function sendBonusTip() {
     document.getElementById('tipAmount').value = '';
     document.getElementById('tipNote').value = '';
     log('Tip of KSH ' + amount + ' sent to ' + workerName);
-    toast('Tip sent 🎉');
+    toast('Tip sent');
     loadRecentTips();
   } catch (e) {
     log('Send tip error: ' + e.code + ' — ' + e.message);
@@ -1408,7 +1416,7 @@ async function loadUnassignedTips() {
     var tipped = [];
     snap.forEach(function (doc) { if ((doc.data().tipAmount || 0) > 0) tipped.push(doc); });
     if (tipped.length === 0) { box.innerHTML = ''; return; }
-    var html = '<div style="color:#d4af37;font-weight:700;font-size:0.85rem;margin-bottom:6px">💳 Unassigned customer tips</div>';
+    var html = '<div style="color:#d4af37;font-weight:700;font-size:0.85rem;margin-bottom:6px"> Unassigned customer tips</div>';
     tipped.forEach(function (doc) {
       var o = doc.data();
       html += '<div style="background:#232329;border-radius:8px;padding:10px;margin-bottom:8px">';
@@ -1466,7 +1474,7 @@ async function loadRecentTips() {
     var html = '';
     snap.forEach(function (doc) {
       var t = doc.data();
-      var badge = t.source === 'customer' ? '💳 customer' : '🎉 boss';
+      var badge = t.source === 'customer' ? 'customer' : 'boss';
       var persona = personaFor(t.recipientName);
       html += '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:0.82rem;border-bottom:1px solid #2a2a30">';
       html += '<span>' + persona.emoji + ' ' + text(t.recipientName) + ' <span style="color:#666">(' + badge + (t.note ? ' — "' + text(t.note) + '"' : '') + ')</span></span>';
@@ -1480,9 +1488,9 @@ async function loadRecentTips() {
 }
 
 var MOVEMENT_LABELS = {
-  restock: '📥 Restock', manual_adjust: '✋ Manual adjust', bulk_import: '📤 Bulk import',
-  order_deduction: '🧾 Order deduction', sale_deduction: '💵 Sale deduction',
-  order_cancelled_restore: '↩️ Order cancelled — restored', stock_override: '⚠️ Owner override'
+  restock: ' Restock', manual_adjust: ' Manual adjust', bulk_import: ' Bulk import',
+  order_deduction: ' Order deduction', sale_deduction: ' Sale deduction',
+  order_cancelled_restore: '↩ Order cancelled — restored', stock_override: ' Owner override'
 };
 
 async function loadMovements() {
@@ -1601,7 +1609,7 @@ function togglePrivacyMode() {
   privacyMode = !privacyMode;
   if (!privacyMode) revealedSections = {}; // turning privacy back on should re-hide everything
   var btn = document.getElementById('privacyToggleBtn');
-  btn.textContent = privacyMode ? '🔒 Privacy Mode: ON — figures & lists hidden until tapped' : '🔓 Privacy Mode: OFF — everything visible';
+  btn.textContent = privacyMode ? ' Privacy Mode: ON — figures & lists hidden until tapped' : ' Privacy Mode: OFF — everything visible';
   updateStatVisibility();
   renderOrders();
   renderSales();
@@ -1626,11 +1634,11 @@ function hideSection(key, renderFn) {
 // Returns a collapsed "tap to view" placeholder, or null if the section should render normally
 function privacyGate(key, box, label, renderFnName) {
   if (privacyMode && !revealedSections[key]) {
-    box.innerHTML = '<button class="small secondary" style="width:100%" onclick="revealSection(\'' + key + '\', ' + renderFnName + ')">👁 Tap to view ' + label + '</button>';
+    box.innerHTML = '<button class="small secondary" style="width:100%" onclick="revealSection(\'' + key + '\', ' + renderFnName + ')"> Tap to view ' + label + '</button>';
     return true;
   }
   if (!privacyMode) return false;
-  box.insertAdjacentHTML('beforeend', '<button class="small secondary" style="width:100%;margin-top:8px" onclick="hideSection(\'' + key + '\', ' + renderFnName + ')">🙈 Hide ' + label + '</button>');
+  box.insertAdjacentHTML('beforeend', '<button class="small secondary" style="width:100%;margin-top:8px" onclick="hideSection(\'' + key + '\', ' + renderFnName + ')"> Hide ' + label + '</button>');
   return false;
 }
 
@@ -2007,7 +2015,7 @@ async function sendQuote() {
     var messageLines = quoteLines.map(function (l) {
       return '- ' + l.productName + ' x' + l.qty + ' @ KSH ' + l.unitPrice.toLocaleString() + ' = KSH ' + l.lineTotal.toLocaleString();
     }).join('\n');
-    var messageText = 'Elite Customs Quotation ' + quoteNumber + '\n\n' + messageLines +
+    var messageText = 'Pixel Hub Quotation ' + quoteNumber + '\n\n' + messageLines +
       '\n\nTotal: KSH ' + total.toLocaleString() +
       (validUntil ? '\nValid until: ' + validUntil : '') +
       (notes ? '\n\nNotes: ' + notes : '') +
@@ -2426,7 +2434,7 @@ async function loadRecentClosings() {
       var safeDate = r.date;
       html += '<tr><td>' + r.date + '</td><td>KSH ' + (r.revenue || 0).toLocaleString() + '</td><td>KSH ' + (r.expenses || 0).toLocaleString() + '</td>';
       html += '<td style="color:' + ((r.profit || 0) < 0 ? 'var(--danger)' : 'var(--success)') + '">KSH ' + (r.profit || 0).toLocaleString() + '</td>';
-      html += '<td><button class="small secondary" onclick="toggleSplitPanel(\'' + safeDate + '\', ' + (r.profit || 0) + ')">💰 Split</button></td></tr>';
+      html += '<td><button class="small secondary" onclick="toggleSplitPanel(\'' + safeDate + '\', ' + (r.profit || 0) + ')"> Split</button></td></tr>';
       html += '<tr id="splitRow-' + safeDate + '" class="hidden"><td colspan="5"><div id="splitPanel-' + safeDate + '" style="padding:8px 0"></div></td></tr>';
     });
     html += '</table>';
@@ -2451,7 +2459,7 @@ async function previewRestore() {
   try {
     var text = await file.text();
     var backup = JSON.parse(text);
-    if (!backup.data) throw new Error('This file does not look like a valid Elite Customs backup');
+    if (!backup.data) throw new Error('This file does not look like a valid Pixel Hub backup');
 
     pendingRestoreBackup = backup;
     var collections = Object.keys(backup.data);
@@ -2464,7 +2472,7 @@ async function previewRestore() {
       html += '<span style="color:#ccc">' + name + '</span><span style="color:#d4af37">' + backup.data[name].length + ' record(s)</span>';
       html += '</div>';
     });
-    html += '<p style="color:var(--danger);font-size:0.8rem;margin-top:10px">⚠️ Confirming will overwrite any existing records with matching IDs.</p>';
+    html += '<p style="color:var(--danger);font-size:0.8rem;margin-top:10px"> Confirming will overwrite any existing records with matching IDs.</p>';
     html += '<button class="full danger" style="margin-top:8px" onclick="commitRestore()">Confirm Restore</button>';
     html += '<button class="full secondary" style="margin-top:6px" onclick="cancelRestore()">Cancel</button>';
     html += '</div>';
@@ -2520,7 +2528,7 @@ async function commitRestore() {
   }
 
   var summary = '<div style="border:1px solid var(--success);border-radius:8px;padding:12px;margin-top:10px">';
-  summary += '<p style="color:var(--success);font-weight:700;margin-bottom:8px">✅ Restore Complete</p>';
+  summary += '<p style="color:var(--success);font-weight:700;margin-bottom:8px"> Restore Complete</p>';
   collections.forEach(function (name) {
     summary += '<div>' + name + ' restored: ' + restoredCounts[name] + ' / ' + backup.data[name].length + '</div>';
   });
@@ -2703,7 +2711,7 @@ async function mergeProductCleanup(gi) {
     }
     logEvent('ProductsMerged', { kept: keep.name, removed: remove.map(function (p) { return p.name; }), transferredQty: transferredQty });
     msg.className = 'ok';
-    msg.textContent = 'Merged. ' + (transferredQty > 0 ? transferredQty + ' unit(s) of stock moved into "' + keep.name + '". ' : '') + (untransferred.length ? '⚠️ Could not auto-transfer: ' + untransferred.join(', ') + ' — check inventory manually.' : '');
+    msg.textContent = 'Merged. ' + (transferredQty > 0 ? transferredQty + ' unit(s) of stock moved into "' + keep.name + '". ' : '') + (untransferred.length ? ' Could not auto-transfer: ' + untransferred.join(', ') + ' — check inventory manually.' : '');
     toast('Products merged');
     await Promise.all([loadProducts(), loadInventory()]);
   } catch (e) {
@@ -2904,7 +2912,7 @@ async function downloadBackup() {
     var a = document.createElement('a');
     var dateStr = localDateKey();
     a.href = url;
-    a.download = 'elite-customs-backup-' + dateStr + '.json';
+    a.download = 'pixel-hub-backup-' + dateStr + '.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2949,7 +2957,7 @@ async function loadDashboard() {
     var i = inv.data;
     return typeof i.qty === 'number' && typeof i.minQty === 'number' && i.qty <= i.minQty;
   }).length;
-  if (lowCount > 0) toast('⚠️ ' + lowCount + ' item(s) low on stock — check Inventory', true);
+  if (lowCount > 0) toast(' ' + lowCount + ' item(s) low on stock — check Inventory', true);
 }
 
 // ===== Contact Customers — reuses rawOrders and rawSales, the same
@@ -3042,7 +3050,7 @@ function renderCustomerContacts() {
   listEl.innerHTML = filtered.map(function (c) {
     var dateStr = c.date ? c.date.toLocaleDateString() : '';
     var waNumber = ccToWhatsAppDigits(c.phone);
-    var waText = encodeURIComponent('Hi ' + c.name + ', this is Elite Customs — ');
+    var waText = encodeURIComponent('Hi ' + c.name + ', this is Pixel Hub — ');
     return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;' +
       'background:#0D0D10;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px">' +
       '<div style="min-width:0"><div style="font-weight:700;font-size:0.9rem">' + escapeHtml(c.name) + '</div>' +
@@ -3217,10 +3225,10 @@ function computeAlerts() {
     var i = inv.data;
     return typeof i.qty === 'number' && typeof i.minQty === 'number' && i.qty <= i.minQty;
   }).length;
-  if (lowStockCount > 0) alerts.push('📦 ' + lowStockCount + ' item(s) low on stock');
+  if (lowStockCount > 0) alerts.push(' ' + lowStockCount + ' item(s) low on stock');
 
   var pendingExpenses = rawExpenses.filter(function (r) { return r.data.status === 'pending'; }).length;
-  if (pendingExpenses > 0) alerts.push('💸 ' + pendingExpenses + ' expense(s) awaiting your approval');
+  if (pendingExpenses > 0) alerts.push(' ' + pendingExpenses + ' expense(s) awaiting your approval');
 
   var overdueOrders = realOrders().filter(function (r) {
     var o = r.data;
@@ -3233,7 +3241,7 @@ function computeAlerts() {
   if (overdueOrders > 0) alerts.push('⏰ ' + overdueOrders + ' order(s) untouched for 2+ days');
 
   if (window._dailyClosedDates && window._dailyClosedDates.indexOf(localDateKey(today)) === -1 && now.getHours() >= 20) {
-    alerts.push('📋 Daily closing not done yet — consider closing today\'s business day');
+    alerts.push(' Daily closing not done yet — consider closing today\'s business day');
   }
   return alerts;
 }
@@ -3286,7 +3294,7 @@ function computePriorityActions() {
   var recv = computeReceivablesData();
   recv.owing.forEach(function (a) {
     red.push({
-      text: '🔴 Collect KSH ' + a.balance.toLocaleString() + ' from ' + text(a.name),
+      text: ' Collect KSH ' + a.balance.toLocaleString() + ' from ' + text(a.name),
       phone: a.phone, name: a.name,
       orderIdForSearch: a.phone ? normalizePhone(a.phone) : null
     });
@@ -3299,13 +3307,13 @@ function computePriorityActions() {
     var d = o.createdAt ? o.createdAt.toDate() : null;
     return d && (now - d) / (1000 * 60 * 60) > 48;
   }).length;
-  if (untouched > 0) red.push({ text: '🔴 Follow up ' + untouched + ' untouched order(s)', orderIdForSearch: null });
+  if (untouched > 0) red.push({ text: ' Follow up ' + untouched + ' untouched order(s)', orderIdForSearch: null });
 
   // RED: any stock below minimum
   rawInventory.forEach(function (inv) {
     var i = inv.data;
     if (typeof i.qty === 'number' && typeof i.minQty === 'number' && i.qty <= i.minQty) {
-      red.push({ text: '🔴 Restock ' + text(i.name) + ' (' + i.qty + ' left, min ' + i.minQty + ')' });
+      red.push({ text: ' Restock ' + text(i.name) + ' (' + i.qty + ' left, min ' + i.minQty + ')' });
     }
   });
 
@@ -3315,7 +3323,7 @@ function computePriorityActions() {
     if (o.overallStatus === 'completed_settled') return;
     if ((o.amountPaid || 0) === 0 && o.total > 1000) {
       red.push({
-        text: '🔴 No deposit yet on ' + (o.receiptNumber || 'order') + ' — ' + text(o.customerName) + ' (KSH ' + o.total.toLocaleString() + ')',
+        text: ' No deposit yet on ' + (o.receiptNumber || 'order') + ' — ' + text(o.customerName) + ' (KSH ' + o.total.toLocaleString() + ')',
         phone: o.phone, name: o.customerName, orderIdForSearch: o.receiptNumber || r.id
       });
     }
@@ -3325,7 +3333,7 @@ function computePriorityActions() {
   realOrders().forEach(function (r) {
     var o = normalizeOrder(r.data);
     if (o.productionStatus === 'new') {
-      yellow.push({ text: '🟡 Move ' + (o.receiptNumber || 'order') + ' out of New', orderIdForSearch: o.receiptNumber || r.id });
+      yellow.push({ text: ' Move ' + (o.receiptNumber || 'order') + ' out of New', orderIdForSearch: o.receiptNumber || r.id });
     }
   });
 
@@ -3342,27 +3350,27 @@ function computePriorityActions() {
   var goalOrderPayments = sumOrderPaymentsInRange(today, null);
   var revenueD = cashD + mpesaD + goalOrderPayments.cash + goalOrderPayments.mpesa + goalOrderPayments.unspecified;
   if (revenueD < dailyGoal) {
-    yellow.push({ text: '🟡 Today\'s goal not yet reached (KSH ' + revenueD.toLocaleString() + ' / ' + dailyGoal.toLocaleString() + ')' });
+    yellow.push({ text: ' Today\'s goal not yet reached (KSH ' + revenueD.toLocaleString() + ' / ' + dailyGoal.toLocaleString() + ')' });
   }
 
   // YELLOW: customers not contacted after quote (quote sent but not yet converted)
   rawQuotes.forEach(function (r) {
     var q = r.data;
     if (q.status === 'sent') {
-      yellow.push({ text: '🟡 Follow up on quote for ' + text(q.customerName), phone: q.phone, name: q.customerName });
+      yellow.push({ text: ' Follow up on quote for ' + text(q.customerName), phone: q.phone, name: q.customerName });
     }
   });
 
   // GREEN: goal achieved
-  if (revenueD >= dailyGoal) green.push({ text: '🟢 Today\'s goal achieved (KSH ' + revenueD.toLocaleString() + ')' });
+  if (revenueD >= dailyGoal) green.push({ text: ' Today\'s goal achieved (KSH ' + revenueD.toLocaleString() + ')' });
 
   // GREEN: new / repeat customer today
   var custData = computeTodaysCustomers();
   if (custData.newCustomers.length > 0) {
-    green.push({ text: '🟢 ' + custData.newCustomers.length + ' new customer(s) today' });
+    green.push({ text: ' ' + custData.newCustomers.length + ' new customer(s) today' });
   }
   if (custData.returningCustomers.length > 0) {
-    green.push({ text: '🟢 ' + custData.returningCustomers.length + ' repeat customer(s) today' });
+    green.push({ text: ' ' + custData.returningCustomers.length + ' repeat customer(s) today' });
   }
 
   // GREEN: high-profit day (profit positive so far today)
@@ -3373,7 +3381,7 @@ function computePriorityActions() {
     if (d && d >= today) expensesD += (r.data.amount || 0);
   });
   var profitD = revenueD - expensesD;
-  if (profitD > 0) green.push({ text: '🟢 Profitable day so far (KSH ' + profitD.toLocaleString() + ' profit)' });
+  if (profitD > 0) green.push({ text: ' Profitable day so far (KSH ' + profitD.toLocaleString() + ' profit)' });
 
   // GREEN: orders delivered today
   var deliveredToday = realOrders().filter(function (r) {
@@ -3382,7 +3390,7 @@ function computePriorityActions() {
     var d = (r.data.updatedAt || r.data.createdAt) ? (r.data.updatedAt || r.data.createdAt).toDate() : null;
     return d && d >= today;
   }).length;
-  if (deliveredToday > 0) green.push({ text: '🟢 ' + deliveredToday + ' order(s) delivered today' });
+  if (deliveredToday > 0) green.push({ text: ' ' + deliveredToday + ' order(s) delivered today' });
 
   return red.concat(yellow).concat(green).slice(0, 5);
 }
@@ -3415,12 +3423,12 @@ function renderPriorityActions() {
     var buttons = '';
     var digits = a.phone ? normalizePhone(a.phone) : '';
     if (digits.length >= 9) {
-      var waText = 'Hello ' + (a.name || '') + ', this is Elite Customs following up.';
-      buttons += '<a href="https://wa.me/254' + digits + '?text=' + encodeURIComponent(waText) + '" target="_blank" style="display:inline-block;margin-top:6px;margin-right:6px;padding:4px 10px;border-radius:6px;background:var(--whatsapp);color:#000;text-decoration:none;font-size:0.72rem;font-weight:600">💬 WhatsApp</a>';
-      buttons += '<a href="tel:+254' + digits + '" style="display:inline-block;margin-top:6px;margin-right:6px;padding:4px 10px;border-radius:6px;background:#333;color:#fff;text-decoration:none;font-size:0.72rem;font-weight:600">📞 Call</a>';
+      var waText = 'Hello ' + (a.name || '') + ', this is Pixel Hub following up.';
+      buttons += '<a href="https://wa.me/254' + digits + '?text=' + encodeURIComponent(waText) + '" target="_blank" style="display:inline-block;margin-top:6px;margin-right:6px;padding:4px 10px;border-radius:6px;background:var(--whatsapp);color:#000;text-decoration:none;font-size:0.72rem;font-weight:600"> WhatsApp</a>';
+      buttons += '<a href="tel:+254' + digits + '" style="display:inline-block;margin-top:6px;margin-right:6px;padding:4px 10px;border-radius:6px;background:#333;color:#fff;text-decoration:none;font-size:0.72rem;font-weight:600"> Call</a>';
     }
     if (a.orderIdForSearch) {
-      buttons += '<button class="small secondary" style="margin-top:6px;width:auto" onclick="jumpToOrder(\'' + a.orderIdForSearch.replace(/'/g, "\\'") + '\')">📍 Open Order</button>';
+      buttons += '<button class="small secondary" style="margin-top:6px;width:auto" onclick="jumpToOrder(\'' + a.orderIdForSearch.replace(/'/g, "\\'") + '\')"> Open Order</button>';
     }
     if (buttons) html += '<div>' + buttons + '</div>';
     html += '</div>';
@@ -3689,8 +3697,8 @@ function renderRestockAlerts(lowStockItems) {
     var i = inv.data;
     html += '<div style="border:1px solid #7f1d1d;background:#1a0f0f;border-radius:8px;padding:10px;margin-bottom:8px">';
     html += '<div style="display:flex;justify-content:space-between;align-items:center">';
-    html += '<strong style="color:var(--danger)">🔴 ' + text(i.name) + '</strong>';
-    html += '<span style="color:var(--danger);font-size:0.75rem;font-weight:700">⚠ RESTOCK NEEDED</span>';
+    html += '<strong style="color:var(--danger)"> ' + text(i.name) + '</strong>';
+    html += '<span style="color:var(--danger);font-size:0.75rem;font-weight:700"> RESTOCK NEEDED</span>';
     html += '</div>';
     html += '<div style="display:flex;gap:20px;margin-top:6px;font-size:0.8rem;color:#ccc">';
     html += '<div>Current: <strong>' + text(i.qty, 0) + '</strong></div>';
@@ -3768,7 +3776,7 @@ function renderLeaderboard() {
   if (list.length === 0) { box.innerHTML = '<p style="color:#888">No sales or order payments recorded yet</p>'; return; }
 
   var maxRevenue = Math.max.apply(null, list.map(function (w) { return w.revenue; }).concat([1]));
-  var medals = ['🥇', '🥈', '🥉'];
+  var medals = ['1st', '2nd', '3rd'];
   var html = '';
   list.forEach(function (w, idx) {
     var medal = medals[idx] || '　';
@@ -3926,16 +3934,16 @@ function renderCustomerHistory() {
     // real regulars. Purely a read of data already being tracked; nothing
     // new is written anywhere.
     var loyaltyBadge = visitCount >= 5
-      ? ' <span class="badge paid">👑 VIP · ' + visitCount + ' visits</span>'
+      ? ' <span class="badge paid"> VIP · ' + visitCount + ' visits</span>'
       : visitCount > 1
-        ? ' <span class="badge paid">⭐ Repeat · ' + visitCount + ' visits</span>'
+        ? ' <span class="badge paid"> Repeat · ' + visitCount + ' visits</span>'
         : '';
     var mostOrdered = Object.keys(c.itemCounts).sort(function (a, b) { return c.itemCounts[b] - c.itemCounts[a]; })[0];
 
     html2 += '<div style="padding:10px;background:#0f0f0f;border-radius:8px;margin-bottom:8px">';
     html2 += '<div style="display:flex;justify-content:space-between;align-items:center">';
     html2 += '<strong>' + text(c.name) + '</strong>' + loyaltyBadge;
-    if (c.matchedByNameOnly) html2 += ' <span style="color:var(--warn);font-size:0.65rem" title="No phone number on this order — grouped by name only, could be a different person with the same name">⚠️ name-only match</span>';
+    if (c.matchedByNameOnly) html2 += ' <span style="color:var(--warn);font-size:0.65rem" title="No phone number on this order — grouped by name only, could be a different person with the same name"> name-only match</span>';
     html2 += '<span style="color:#888;font-size:0.8rem">' + c.orders.length + ' order' + (c.orders.length === 1 ? '' : 's') + '</span>';
     html2 += '</div>';
     html2 += '<div style="color:#666;font-size:0.75rem;margin-top:2px">' + text(c.phone) + '</div>';
@@ -3953,8 +3961,8 @@ function renderCustomerHistory() {
       html2 += '<div style="color:#8A8A93;font-size:0.72rem;margin-top:6px">Past designs:</div>';
       html2 += '<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap">';
       pastArtwork.forEach(function (o) {
-        html2 += '<a href="' + o.artworkUrl + '" target="_blank" title="' + (o.artworkFilename || '') + '">';
-        html2 += '<img src="' + o.artworkUrl + '" alt="Order artwork" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--hot)">';
+        html2 += '<a href="' + safeUrl(o.artworkUrl) + '" target="_blank" title="' + escapeHtml(o.artworkFilename || '') + '">';
+        html2 += '<img src="' + safeUrl(o.artworkUrl) + '" alt="Order artwork" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--hot)">';
         html2 += '</a>';
       });
       html2 += '</div>';
@@ -4184,7 +4192,7 @@ async function addInventoryItem() {
   var msg = document.getElementById('invMsg');
   if (!name) { msg.className = 'error'; msg.textContent = 'Enter an item name'; return; }
   var duplicate = rawInventory.some(function (inv) { return (inv.data.name || '').trim().toLowerCase() === name.toLowerCase(); });
-  if (duplicate) { msg.className = 'error'; msg.textContent = '⚠️ An inventory item with this name already exists'; return; }
+  if (duplicate) { msg.className = 'error'; msg.textContent = ' An inventory item with this name already exists'; return; }
   try {
     var newDoc = await db.collection('inventory').add({ name: name, qty: qty, minQty: minQty, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     logMovement(newDoc.id, name, qty, qty, 'restock');
@@ -4211,7 +4219,7 @@ function downloadImportTemplate() {
   var blob = new Blob([csv], { type: 'text/csv' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'elite-customs-import-template.csv';
+  a.download = 'pixel-hub-import-template.csv';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -4342,7 +4350,7 @@ async function runBulkImport() {
   pendingImportRows = [];
   document.getElementById('bulkImportFile').value = '';
   box.innerHTML = '<p class="ok">Done — ' + results.created + ' new item(s) added, ' + results.restocked + ' restocked' + (results.skipped ? ', ' + results.skipped + ' product(s) already existed so only their stock was topped up' : '') + '.</p>';
-  toast('Import complete 📦');
+  toast('Import complete ');
   await Promise.all([loadInventory(), loadProducts()]);
   computeExtraStats();
 }
@@ -4651,13 +4659,13 @@ function buildNotifyButton(o) {
     'designing': 'now being designed',
     'printing': 'currently printing',
     'finishing': 'in finishing touches',
-    'ready': 'ready for pickup at Elite Customs, RNG Plaza',
-    'delivered': 'delivered — thank you for choosing Elite Customs'
+    'ready': 'ready for pickup at Pixel Hub, RNG Plaza',
+    'delivered': 'delivered — thank you for choosing Pixel Hub'
   }[o.productionStatus] || 'being processed';
   var receipt = o.receiptNumber || '';
-  var messageText = 'Hello ' + (o.customerName || '') + ' 👋, your Elite Customs order' + (receipt ? ' ' + receipt : '') + ' for ' + itemsSummary(o.items) + ' is ' + statusText + '.';
+  var messageText = 'Hello ' + (o.customerName || '') + ' , your Pixel Hub order' + (receipt ? ' ' + receipt : '') + ' for ' + itemsSummary(o.items) + ' is ' + statusText + '.';
   var url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(messageText);
-  return '<a href="' + url + '" target="_blank" class="small secondary" style="display:inline-block;margin-top:4px;padding:5px 10px;border-radius:8px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;font-size:0.75rem">📲 Notify</a>';
+  return '<a href="' + url + '" target="_blank" class="small secondary" style="display:inline-block;margin-top:4px;padding:5px 10px;border-radius:8px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;font-size:0.75rem"> Notify</a>';
 }
 
 // PRODUCTION_CHECKLISTS / checklistTemplateFor now come from shared.js
@@ -4698,7 +4706,7 @@ async function toggleChecklistStep(orderId, stepIndex, isDone) {
     renderOrders(); // FIXED — this function previously called no render at
     // all after a successful write, so the checklist UI could show stale
     // state until something unrelated happened to trigger a redraw. See
-    // RECON_REPORT.md finding 🔴#2.
+    // RECON_REPORT.md finding #2.
   } catch (e) {
     log('Checklist update error: ' + e.code + ' — ' + e.message);
     toast('Could not save checklist', true);
@@ -4743,9 +4751,9 @@ function renderOrders() {
     var d = o.createdAt ? o.createdAt.toDate().toLocaleString() : '—';
 
     html += '<tr><td>' + (o.receiptNumber ? '<strong style="color:#d4af37">' + o.receiptNumber + '</strong><br>' : '') + text(o.customerName) + '<br><span style="color:#666;font-size:0.75rem">' + text(o.phone) + '</span>';
-    if (o.isTestData) html += '<br><span style="color:#fbbf24;font-size:0.7rem">🧪 Test data</span>';
-    if (o.overallStatus === 'completed_settled') html += '<br><span style="color:var(--success);font-size:0.7rem">✅ Completed & Settled</span>';
-    if (o.overallStatus === 'cancelled') html += '<br><span style="color:var(--danger);font-size:0.7rem">🚫 Cancelled — stock restored</span>';
+    if (o.isTestData) html += '<br><span style="color:#fbbf24;font-size:0.7rem"> Test data</span>';
+    if (o.overallStatus === 'completed_settled') html += '<br><span style="color:var(--success);font-size:0.7rem"> Completed & Settled</span>';
+    if (o.overallStatus === 'cancelled') html += '<br><span style="color:var(--danger);font-size:0.7rem"> Cancelled — stock restored</span>';
     html += '<div style="margin-top:4px"><button class="small secondary" onclick="toggleTestData(\'' + r.id + '\',' + (!o.isTestData) + ')">' + (o.isTestData ? 'Unmark Test' : 'Mark as Test') + '</button> ';
     if (o.overallStatus !== 'cancelled' && o.overallStatus !== 'completed_settled') {
       html += '<button class="small danger" onclick="cancelOrder(\'' + r.id + '\')">Cancel Order</button> ';
@@ -4759,9 +4767,9 @@ function renderOrders() {
       html += '<div>' + it.qty + '× ' + text(it.name) + (it.priceTier === 'wholesale' ? ' <span style="color:#38bdf8;font-size:0.7rem">(bulk)</span>' : '') + (it.custom && !it.unitPrice ? ' <span style="color:#888">(price TBD)</span>' : ' — KSH ' + it.lineTotal.toLocaleString()) + '</div>';
     });
     if (o.artworkUrl) {
-      html += '<a href="' + o.artworkUrl + '" target="_blank" style="display:inline-block;margin-top:6px">';
-      html += '<img src="' + o.artworkUrl + '" alt="' + text(o.artworkFilename || 'Order artwork') + '" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--hot)" title="' + text(o.artworkFilename || 'artwork') + '">';
-      html += '</a><br><span style="color:#666;font-size:0.68rem">📎 ' + text(o.artworkFilename || 'artwork') + '</span>';
+      html += '<a href="' + safeUrl(o.artworkUrl) + '" target="_blank" style="display:inline-block;margin-top:6px">';
+      html += '<img src="' + safeUrl(o.artworkUrl) + '" alt="' + text(o.artworkFilename || 'Order artwork') + '" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--hot)" title="' + text(o.artworkFilename || 'artwork') + '">';
+      html += '</a><br><span style="color:#666;font-size:0.68rem"> ' + text(o.artworkFilename || 'artwork') + '</span>';
     }
     html += '</td>';
 
@@ -4773,7 +4781,7 @@ function renderOrders() {
     html += '</select>';
     html += buildNotifyButton(o);
     if (checklistTemplateFor(o.items)) {
-      html += '<button class="small secondary" style="margin-top:4px" onclick="toggleChecklistPanel(\'' + r.id + '\')">📋 Checklist</button>';
+      html += '<button class="small secondary" style="margin-top:4px" onclick="toggleChecklistPanel(\'' + r.id + '\')"> Checklist</button>';
       html += renderChecklistPanel(r.id, o);
     }
     html += '</td><td>';
@@ -4781,7 +4789,7 @@ function renderOrders() {
     var payBadgeColor = o.paymentStatus === 'paid' ? 'var(--success)' : o.paymentStatus === 'partial' ? '#fbbf24' : 'var(--danger)';
     html += '<div style="font-size:0.75rem">Total: KSH ' + o.total.toLocaleString() + '</div>';
     if (o.loyaltyDiscountApplied && o.loyaltyDiscountAmount > 0) {
-      html += '<div style="font-size:0.7rem;color:var(--volt)">🎁 Loyalty discount: -KSH ' + o.loyaltyDiscountAmount.toLocaleString() + ' (' + o.loyaltyDiscountPercent + '%, was KSH ' + (o.subtotalBeforeDiscount || 0).toLocaleString() + ')</div>';
+      html += '<div style="font-size:0.7rem;color:var(--volt)"> Loyalty discount: -KSH ' + o.loyaltyDiscountAmount.toLocaleString() + ' (' + o.loyaltyDiscountPercent + '%, was KSH ' + (o.subtotalBeforeDiscount || 0).toLocaleString() + ')</div>';
     }
     html += '<div style="font-size:0.75rem;color:var(--success)">Paid: KSH ' + o.amountPaid.toLocaleString() + '</div>';
     html += '<div style="font-size:0.75rem;font-weight:700;color:' + payBadgeColor + '">' + PAYMENT_LABELS[o.paymentStatus] + (o.balance > 0 ? ' (KSH ' + o.balance.toLocaleString() + ' owed)' : '') + '</div>';
@@ -5067,8 +5075,8 @@ async function loadProducts() {
       var qty = linkedInv ? (linkedInv.data.qty || 0) : 0;
       var hasCost = typeof p.costPrice === 'number' && p.costPrice > 0;
 
-      var mediaBadge = (p.imageUrl ? ' 📷' : '') + (p.videoUrl ? ' 🎥' : '');
-      html += '<tr><td>' + text(p.name) + mediaBadge + '<br><span style="color:#888;font-size:0.72rem">' + text(p.category) + (linkedInv ? ' · linked: ' + text(linkedInv.data.name) : ' · ⚠️ no stock link') + (hasCost ? '' : ' · ⚠️ no cost price') + '</span></td>';
+      var mediaBadge = (p.imageUrl ? ' · Photo' : '') + (p.videoUrl ? ' · Video' : '');
+      html += '<tr><td>' + text(p.name) + mediaBadge + '<br><span style="color:#888;font-size:0.72rem">' + text(p.category) + (linkedInv ? ' · linked: ' + text(linkedInv.data.name) : ' ·  no stock link') + (hasCost ? '' : ' ·  no cost price') + '</span></td>';
       html += '<td>KSH ' + text(p.retailPrice, 0) + '</td><td>KSH ' + text(p.wholesalePrice, 0) + '</td>';
       if (linkedInv && hasCost) {
         var invValue = qty * p.costPrice;
@@ -5221,7 +5229,7 @@ function suggestProductCategory() {
     return row[0].some(function (kw) { return name.indexOf(kw) !== -1; });
   });
   if (match) {
-    suggestEl.innerHTML = '💡 Looks like <b style="color:var(--volt)">' + match[1] + '</b> — <a href="#" onclick="event.preventDefault();document.getElementById(\'prodCategory\').value=\'' + match[1] + '\';renderSubcategoryOptions();suggestProductCategory()" style="color:var(--sky)">use this</a>';
+    suggestEl.innerHTML = ' Looks like <b style="color:var(--volt)">' + match[1] + '</b> — <a href="#" onclick="event.preventDefault();document.getElementById(\'prodCategory\').value=\'' + match[1] + '\';renderSubcategoryOptions();suggestProductCategory()" style="color:var(--sky)">use this</a>';
   } else {
     suggestEl.textContent = '';
   }
@@ -5268,7 +5276,7 @@ async function addProduct() {
   if (!category) { msg.className = 'error'; msg.textContent = 'Pick a category'; return; }
   if (retailPrice <= 0) { msg.className = 'error'; msg.textContent = 'Enter a retail price above 0'; return; }
   var duplicate = rawProducts.some(function (p) { return (p.data.name || '').trim().toLowerCase() === name.toLowerCase(); });
-  if (duplicate) { msg.className = 'error'; msg.textContent = '⚠️ A product with this name already exists'; return; }
+  if (duplicate) { msg.className = 'error'; msg.textContent = ' A product with this name already exists'; return; }
   var bulkError = validateBulkPricing(retailPrice, wholesalePrice, wholesaleMinQty);
   if (bulkError) { msg.className = 'error'; msg.textContent = bulkError; return; }
   if (!linkedInventoryItemId && !confirm('No stock linked yet — after adding this product, open "Edit Details" and tap "Give this design its own stock count" to track it individually (recommended for every design). Add without stock tracking for now?')) return;
@@ -5418,7 +5426,7 @@ async function receivePayment(orderId) {
     });
     logEvent('PaymentReceived', { orderId: orderId, amount: val, newAmountPaid: newPaid, newPaymentStatus: newPaymentStatus });
     log('Recorded payment of KSH ' + val + ' for order ' + orderId + ' — status: ' + newPaymentStatus);
-    toast(newOverallStatus === 'completed_settled' ? 'Payment recorded — order Completed & Settled ✅' : 'Payment recorded');
+    toast(newOverallStatus === 'completed_settled' ? 'Payment recorded — order Completed & Settled ' : 'Payment recorded');
     o.amountPaid = newPaid; o.balance = newBalance; o.paymentStatus = newPaymentStatus; o.overallStatus = newOverallStatus;
     o.paymentHistory = (o.paymentHistory || []).concat([historyEntry]);
     document.getElementById('paymentInput-' + orderId).value = '';
@@ -5435,7 +5443,7 @@ async function receivePayment(orderId) {
     computeExtraStats(); // FIXED — this used to only call renderOrders(), so a
     // payment updated the order list but left Revenue/Profit/Cash/M-PESA/Debt
     // at the top of the dashboard stale until the next full page load. See
-    // RECON_REPORT.md finding 🔴#1.
+    // RECON_REPORT.md finding #1.
   } catch (e) {
     log('Receive payment error: ' + e.code + ' — ' + e.message);
     toast('Could not record payment', true);
@@ -5537,9 +5545,9 @@ function renderReceivables() {
     var digits = normalizePhone(a.phone);
     if (digits.length >= 9) {
       var waNumber = '254' + digits;
-      var reminderText = 'Hello ' + a.name + ', a friendly reminder from Elite Customs — you have an outstanding balance of KSH ' + a.balance.toLocaleString() + '. Let us know when you\'re able to settle it. Thank you!';
+      var reminderText = 'Hello ' + a.name + ', a friendly reminder from Pixel Hub — you have an outstanding balance of KSH ' + a.balance.toLocaleString() + '. Let us know when you\'re able to settle it. Thank you!';
       var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(reminderText);
-      html += '<a href="' + waUrl + '" target="_blank" style="display:inline-block;margin-top:4px;padding:4px 10px;border-radius:6px;background:var(--whatsapp);color:#000;text-decoration:none;font-size:0.72rem;font-weight:600">💬 Remind via WhatsApp</a>';
+      html += '<a href="' + waUrl + '" target="_blank" style="display:inline-block;margin-top:4px;padding:4px 10px;border-radius:6px;background:var(--whatsapp);color:#000;text-decoration:none;font-size:0.72rem;font-weight:600"> Remind via WhatsApp</a>';
     }
     html += '</div>';
   });
@@ -5852,7 +5860,7 @@ async function updateProductionStatus(id, newStatus) {
   // advancing the order and logging the money can't drift apart again.
   if (newStatus !== 'new' && (o.amountPaid || 0) <= 0) {
     showInlineDialog(
-      '⚠️ No deposit recorded on this order (KSH 0 of KSH ' + (o.total || 0).toLocaleString() + ' paid).\n\n' +
+      ' No deposit recorded on this order (KSH 0 of KSH ' + (o.total || 0).toLocaleString() + ' paid).\n\n' +
       'Your policy is 60% deposit before production starts.\n\n' +
       'Type the amount collected in Cash (or 0 if genuinely nothing has been collected and you still want to proceed):',
       true,
@@ -5915,7 +5923,7 @@ async function proceedWithProductionStatus(id, newStatus, depositToRecord) {
     o.productionStatus = newStatus;
     o.overallStatus = newOverallStatus;
     log('Order ' + id + ' production status set to ' + newStatus);
-    toast(newOverallStatus === 'completed_settled' ? 'Order Completed & Settled ✅' : 'Production updated to ' + PRODUCTION_LABELS[newStatus]);
+    toast(newOverallStatus === 'completed_settled' ? 'Order Completed & Settled ' : 'Production updated to ' + PRODUCTION_LABELS[newStatus]);
 
     // First time an order enters production (moves past "new"), deduct stock per line item
     if (newStatus !== 'new' && !o.inventoryDeducted) {
@@ -5929,7 +5937,7 @@ async function proceedWithProductionStatus(id, newStatus, depositToRecord) {
   }
 }
 </script>
-<button id="flagIssueBtn" onclick="flagIssue()" title="Flag something that's wrong or off — takes 5 seconds" style="position:fixed;bottom:18px;right:18px;z-index:999;width:52px;height:52px;border-radius:50%;background:var(--hot);color:#fff;border:none;font-size:1.3rem;box-shadow:0 4px 16px rgba(0,0,0,0.4);cursor:pointer">🐛</button>
+<button id="flagIssueBtn" onclick="flagIssue()" title="Flag something that's wrong or off — takes 5 seconds" style="position:fixed;bottom:18px;right:18px;z-index:999;width:auto;height:44px;padding:0 16px;border-radius:22px;background:var(--hot);color:#fff;border:none;font-size:0.85rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.4);cursor:pointer">Report issue</button>
 <div id="inlineDialogOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px">
   <div style="background:#1C1C21;border:1px solid #333;border-radius:12px;padding:18px;max-width:380px;width:100%">
     <div id="inlineDialogMessage" style="font-size:0.9rem;margin-bottom:12px;white-space:pre-line"></div>
@@ -5943,15 +5951,16 @@ async function proceedWithProductionStatus(id, newStatus, depositToRecord) {
 </div>
 
 <div class="navBottomBar">
-  <button class="navBtn active" data-nav="overview" onclick="showAdminSection('overview')"><span class="navIcon">⌂</span>Overview</button>
-  <button class="navBtn" data-nav="orders" onclick="showAdminSection('orders')"><span class="navIcon">📦</span>Orders</button>
-  <button class="navBtn" data-nav="money" onclick="showAdminSection('money')"><span class="navIcon">💰</span>Money</button>
+  <button class="navBtn active" data-nav="overview" onclick="showAdminSection('overview')"><span class="navIcon"><i class="bx bx-home-alt"></i></span>Overview</button>
+  <button class="navBtn" data-nav="orders" onclick="showAdminSection('orders')"><span class="navIcon"><i class="bx bx-package"></i></span>Orders</button>
+  <button class="navBtn" data-nav="money" onclick="showAdminSection('money')"><span class="navIcon"><i class="bx bx-wallet"></i></span>Money</button>
   <div class="navMore">
-    <button class="navBtn" onclick="document.getElementById('navMoreMenu').classList.toggle('open')"><span class="navIcon">⋯</span>More</button>
+    <button class="navBtn" onclick="document.getElementById('navMoreMenu').classList.toggle('open')"><span class="navIcon"><i class="bx bx-dots-horizontal-rounded"></i></span>More</button>
     <div class="navMoreMenu" id="navMoreMenu">
-      <button data-nav="team" onclick="showAdminSection('team');document.getElementById('navMoreMenu').classList.remove('open')">👥 Team</button>
-      <button data-nav="inventory" onclick="showAdminSection('inventory');document.getElementById('navMoreMenu').classList.remove('open')">📦 Inventory</button>
-      <button data-nav="customers" onclick="showAdminSection('customers');document.getElementById('navMoreMenu').classList.remove('open')">🎯 Customers</button>
+      <button data-nav="team" onclick="showAdminSection('team');document.getElementById('navMoreMenu').classList.remove('open')"><i class="bx bx-group"></i> Team</button>
+      <button data-nav="inventory" onclick="showAdminSection('inventory');document.getElementById('navMoreMenu').classList.remove('open')"><i class="bx bx-box"></i> Inventory</button>
+      <button data-nav="customers" onclick="showAdminSection('customers');document.getElementById('navMoreMenu').classList.remove('open')"><i class="bx bx-user"></i> Customers</button>
+      <button onclick="location.href='communications.html?v=2'"><i class="bx bx-phone"></i> Communications</button>
     </div>
   </div>
 </div>

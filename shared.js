@@ -1,5 +1,5 @@
 /* ============================================================
-   Elite Customs — Shared Utilities
+   Pixel Hub — Shared Utilities
    ------------------------------------------------------------
    Single source of truth for logic that used to be copy-pasted
    across index.html, customer.html, track.html, worker.html,
@@ -110,4 +110,11 @@ function checklistTemplateFor(items) {
   if (!items || !items.length) return null;
   var isFrosted = items.some(function (it) { return /frosted/i.test(it.name || ''); });
   return isFrosted ? 'frosted' : null;
+}
+
+/* Safe URL for href/src attributes: https only, no whitespace/quotes/angle brackets, HTML-escaped. */
+function safeUrl(u) {
+  var s = String(u == null ? '' : u);
+  if (s.indexOf('https://') !== 0 || /[\s"'<>`\\]/.test(s) || s.length > 500) return '#';
+  return escapeHtml(s);
 }

@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customers — Elite Customs</title>
+<title>Customers — Pixel Hub</title>
+<!-- Vercel Speed Insights -->
+<script src="speed-insights.js"></script>
 <style>
   body { font-family: -apple-system, Arial, sans-serif; background:#0D0D10; color:#eee; margin:0; padding:16px; }
   h1 { font-size:1.3rem; margin:0 0 4px; }
@@ -20,15 +22,20 @@
   #loginSection { max-width:340px; margin:60px auto; text-align:center; }
   #loginSection input { margin-bottom:10px; }
   #loginSection button { width:100%; padding:12px; border-radius:10px; border:none;
-    background:#C6FF3D; color:#0D0D10; font-weight:800; font-size:1rem; }
+    background:#7C5CFC; color:#fff; font-weight:800; font-size:1rem; }
   .hidden { display:none; }
   .error { color:#f87171; font-size:0.85rem; margin-top:6px; }
   .empty { color:#6b7280; text-align:center; padding:30px 0; font-size:0.9rem; }
   .filterRow { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
   .filterPill { background:#15151d; border:1px solid #2a2a35; color:#d1d5db; font-size:0.8rem;
     padding:7px 12px; border-radius:999px; cursor:pointer; }
-  .filterPill.active { background:#C6FF3D; color:#0D0D10; border-color:#C6FF3D; font-weight:700; }
+  .filterPill.active { background:#7C5CFC; color:#fff; border-color:#7C5CFC; font-weight:700; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
 </head>
 <body>
 
@@ -44,6 +51,7 @@
 <div id="mainSection" class="hidden">
   <h1>Customers</h1>
   <div class="sub" id="countLine">Loading...</div>
+  <a href="communications.html?v=2" style="color:#B7A6FF;font-size:.85rem;text-decoration:none;display:inline-block;margin-bottom:12px">Open Communication Centre &rarr;</a>
   <input type="text" id="search" placeholder="Search by name or phone..." oninput="renderList()">
   <div class="filterRow" id="dateFilters"></div>
   <div id="list"></div>
@@ -145,7 +153,7 @@ function renderList() {
   listEl.innerHTML = filtered.map(function (c) {
     var dateStr = c.lastOrderDate ? c.lastOrderDate.toLocaleDateString() : '';
     var waNumber = toWhatsAppDigits(c.phone);
-    var waText = encodeURIComponent('Hi ' + c.name + ', this is Elite Customs — ');
+    var waText = encodeURIComponent('Hi ' + c.name + ', this is Pixel Hub — ');
     return '<div class="row">' +
       '<div class="info">' +
         '<div class="name">' + escapeHtml(c.name) + '</div>' +
