@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="speed-insights.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/icons.css"><link rel="stylesheet" href="css/skin-admin.css"><title>Receipt — Pixel Hub</title><meta name="robots" content="noindex">
+<style>body{max-width:420px;margin:0 auto;padding:16px;background:#fff;color:#111}h1{font-family:'Bebas Neue',sans-serif;margin:0;font-size:2rem;color:#111}.m{color:#555;font-size:.8rem}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:6px 0;border-bottom:1px solid #ddd;font-size:.88rem;text-align:left}td.r,th.r{text-align:right}.tot td{font-weight:700;border-top:2px solid #111}button,a.b{background:#7C5CFC;color:#fff;border:0;border-radius:10px;padding:12px;width:100%;font-weight:700;text-decoration:none;display:block;text-align:center;margin-top:8px;box-sizing:border-box}@media print{.np{display:none}}</style></head><body>
+<h1>PIXEL HUB</h1><div class="m">RNG Plaza, Nairobi · WhatsApp 0722 912 595 · M-PESA Till 4090756</div><hr>
+<div id="out" class="m">Loading receipt…</div>
+<button class="np" onclick="print()">Print / Save as PDF</button><a class="b np" href="track.html?v=2">Track an order</a>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script><script src="shared.js"></script>
+<script>
+var q=new URLSearchParams(location.search).get('r')||'';
+function K(n){return 'KSH '+Number(n||0).toLocaleString()}
+(async function(){var o=$('out');function $(i){return document.getElementById(i)}
+if(!q){o.textContent='Add ?r=RECEIPT-NUMBER to the link.';return}
+try{var s=await db.collection('orders').where('receiptNumber','==',q).limit(1).get();
+if(s.empty){o.textContent='Receipt not found.';return}var d=s.docs[0].data(),it=d.items||[],paid=Number(d.amountPaid||0),tot=Number(d.total||0);
+o.innerHTML='<b>Receipt '+escapeHtml(d.receiptNumber)+'</b><br>'+escapeHtml(d.customerName||'')+'<br>'+(d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString():'')+
+'<table><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr>'+it.map(function(i){return '<tr><td>'+escapeHtml(i.name||'')+'</td><td class="r">'+Number(i.qty||1)+'</td><td class="r">'+K(i.lineTotal)+'</td></tr>'}).join('')+
+'<tr class="tot"><td colspan="2">Total</td><td class="r">'+K(tot)+'</td></tr><tr><td colspan="2">Paid</td><td class="r">'+K(paid)+'</td></tr><tr><td colspan="2">Balance</td><td class="r">'+K(Math.max(0,tot-paid))+'</td></tr></table><div class="m">Thank you for choosing Pixel Hub.</div>'}
+catch(e){o.textContent='Could not load receipt.'}})();
+</script></body></html>

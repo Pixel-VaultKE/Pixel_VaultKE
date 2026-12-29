@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Communication Centre — Pixel Hub</title>
+<script src="speed-insights.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/skin-admin.css">
+<style>
+  body{margin:0;padding:16px;max-width:1100px;margin-inline:auto}
+  .hidden{display:none!important}
+  .topbar{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  .topbar a{color:var(--text);text-decoration:none;font-size:.85rem;border:1px solid rgba(255,255,255,.16);padding:8px 12px;border-radius:10px}
+  .tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+  .tabs button{width:auto;white-space:nowrap;background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--text);padding:10px 14px;border-radius:10px}
+  .tabs button.on{background:rgba(124,92,252,.18);border-color:#7C5CFC;color:#CFC4FF}
+  .banner{padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:12px;border:1px solid}
+  .banner.warn{background:rgba(245,166,35,.10);border-color:rgba(245,166,35,.5);color:#F5C26B}
+  .banner.ok{background:rgba(34,211,170,.10);border-color:rgba(34,211,170,.5);color:#7BE9CC}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .bar button,.bar select,.bar input{width:auto;margin:0;max-width:100%}
+  .bar input[type=search],.bar input[type=text]{flex:1;min-width:160px}
+  .crow{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:6px;background:#15151a}
+  .crow input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}
+  .crow .nm{font-weight:600;font-size:.92rem}.crow .mt{color:#8A8A93;font-size:.76rem}
+  .crow .info{flex:1;min-width:0}
+  .pill{font-size:.68rem;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+  .pill.opted_in{background:rgba(34,211,170,.16);color:#7BE9CC}.pill.unknown{background:rgba(255,255,255,.08);color:#aaa}.pill.opted_out{background:rgba(255,84,112,.16);color:#FF8FA2}
+  .grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr}}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.kpis div{background:#15151a;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center}
+  .kpis b{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.5rem}.kpis span{font-size:.66rem;color:#8A8A93;text-transform:uppercase}
+  .preview{white-space:pre-wrap;background:#0f0f13;border:1px dashed rgba(255,255,255,.2);border-radius:10px;padding:12px;font-size:.88rem}
+  textarea{min-height:150px;width:100%}.hint{color:#8A8A93;font-size:.78rem;margin:6px 0}
+  .err{color:#FF8FA2;font-size:.85rem}.okmsg{color:#7BE9CC;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div id="loginSection" class="card" style="max-width:360px;margin:60px auto">
+  <h1>Staff sign in</h1>
+  <p class="sub">Owner / admin accounts only</p>
+  <input type="email" id="aEmail" placeholder="Email">
+  <input type="password" id="aPass" placeholder="Password">
+  <button onclick="doLogin()">Sign In</button>
+  <div class="err" id="loginMsg"></div>
+</div>
+
+<div id="mainSection" class="hidden">
+  <div class="topbar">
+    <div><h1 style="margin:0">Communication Centre</h1><div class="sub" id="countLine">Loading...</div></div>
+    <div style="display:flex;gap:6px"><a href="admin.html?v=2"><i class="bx bx-home-alt"></i> Admin</a><a href="customers.html?v=2"><i class="bx bx-user"></i> Customers</a></div>
+  </div>
+  <div id="statusBanner" class="banner warn">Checking SMS status…</div>
+
+  <div class="tabs" id="tabs">
+    <button class="on" data-tab="contacts" onclick="showTab('contacts')">Contacts</button>
+    <button data-tab="compose" onclick="showTab('compose')">Compose</button>
+    <button data-tab="campaigns" onclick="showTab('campaigns')">Campaigns</button>
+    <button data-tab="settings" onclick="showTab('settings')">WhatsApp &amp; Settings</button>
+  </div>
+
+  <!-- CONTACTS -->
+  <div id="tab-contacts">
+    <div class="bar">
+      <button onclick="syncContacts()"><i class="bx bx-history"></i> Sync from orders</button>
+      <button class="secondary" onclick="document.getElementById('csvFile').click()">Import CSV</button>
+      <button class="secondary" onclick="exportContacts()">Export CSV</button>
+      <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden" onchange="importCsv(this)">
+    </div>
+    <div class="bar">
+      <input type="search" id="cSearch" placeholder="Search name or phone" oninput="renderContacts()">
+      <select id="fConsent" onchange="renderContacts()"><option value="all">All consent</option><option value="opted_in">Opted in</option><option value="unknown">Unknown</option><option value="opted_out">Opted out</option></select>
+      <select id="fSegment" onchange="renderContacts()"><option value="all">All segments</option><option value="new">New (1 order)</option><option value="repeat">Repeat (2+)</option><option value="vip">VIP (KSH 5,000+)</option><option value="lapsed">Lapsed (90d+)</option><option value="no_orders">No orders</option></select>
+    </div>
+    <div class="kpis"><div><b id="kTotal">0</b><span>Contacts</span></div><div><b id="kIn">0</b><span>Can receive promos</span></div><div><b id="kOut">0</b><span>Opted out</span></div></div>
+    <div class="card" style="padding:12px">
+      <div class="hint">With selected (<b id="selCount">0</b>): record consent only for customers who actually agreed to promotional messages.</div>
+      <div class="bar">
+        <input type="text" id="consentMethod" placeholder='How consent was given (e.g. "asked in shop")'>
+        <button onclick="applyConsent('opted_in')">Mark opted in</button>
+        <button class="secondary" onclick="applyConsent('opted_out')">Mark opted out</button>
+        <button class="secondary" onclick="selectAllShown()">Select shown</button><button class="secondary" onclick="clearSel()">Clear</button>
+      </div>
+      <div id="consentMsg" class="hint"></div>
+    </div>
+    <div id="contactList"></div>
+    <div class="card" style="margin-top:12px"><b>Possible duplicates</b><div class="hint">Same name on different numbers. Numbers themselves are already merged (one record per phone).</div><div id="dupList"></div></div>
+  </div>
+
+  <!-- COMPOSE -->
+  <div id="tab-compose" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Campaign</h2>
+        <input type="text" id="campName" placeholder="Campaign name (e.g. 2027 launch)">
+        <select id="tplSelect" onchange="loadTemplate()"></select>
+        <textarea id="msgBody" oninput="updatePreview()"></textarea>
+        <div class="hint">Placeholders: <code>[Customer Name]</code> <code>{{firstName}}</code> <code>{{website}}</code> <code>{{whatsapp}}</code>. The STOP line is added automatically.</div>
+        <div id="audienceLine" class="hint"></div>
+        <div class="bar">
+          <button class="secondary" onclick="setAudience('selected')">Use selected contacts</button>
+          <button class="secondary" onclick="setAudience('eligible')">All opted-in (current filters)</button>
+        </div>
+        <button id="sendBtn" onclick="startCampaign()">Send campaign</button>
+        <div id="sendMsg" class="hint"></div>
+      </div>
+      <div class="card">
+        <h2>Preview</h2>
+        <div id="preview" class="preview"></div>
+        <div id="segInfo" class="hint"></div>
+        <h2 style="margin-top:18px">Single message</h2>
+        <input type="text" id="oPhone" placeholder="Customer phone (must be in Contacts)">
+        <select id="oKind"><option value="promo">Promotional (needs opt-in)</option><option value="service">Order / service update (no promo content)</option></select>
+        <textarea id="oBody" style="min-height:90px" placeholder="Message"></textarea>
+        <button onclick="sendOne()">Send message</button><div id="oMsg" class="hint"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGNS -->
+  <div id="tab-campaigns" class="hidden">
+    <div id="campList"></div>
+    <div id="campDetail" class="card hidden"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="tab-settings" class="hidden">
+    <div class="card">
+      <h2>WhatsApp community &amp; website</h2>
+      <label class="hint">WhatsApp community / group invitation link</label>
+      <input type="text" id="sWa" placeholder="https://chat.whatsapp.com/…">
+      <label class="hint">Website link used in messages</label>
+      <input type="text" id="sSite" placeholder="https://leyke.co.ke">
+      <button onclick="saveSettings()">Save</button><div id="sMsg" class="hint"></div>
+      <div class="bar" style="margin-top:12px">
+        <button class="secondary" onclick="copyJoin()">Copy join link</button>
+        <button class="secondary" onclick="shareWa()">Share on WhatsApp</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2>SMS provider</h2><div id="provInfo" class="hint"></div></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="shared.js"></script>
+<script>
+// db / auth / escapeHtml come from shared.js. All data goes through /api/comms (admin-verified server side).
+var contacts = [], selected = {}, settings = {}, statusInfo = null, audience = null, DAY = 86400000;
+var TEMPLATES = {
+  launch: { label: '2027 launch', body: 'Hello [Customer Name],\n\nPixel Hub is entering 2027 with fresh designs and customization services!\n\nExplore our website:\n{{website}}\n\nJoin our WhatsApp community:\n{{whatsapp}}' },
+  holiday: { label: 'Holiday promotion', body: 'Hello {{firstName}}, Pixel Hub has a holiday offer on custom stickers, branding and prints. Order online: {{website}}' },
+  product: { label: 'New product announcement', body: 'Hello {{firstName}}, new designs just landed at Pixel Hub. See them here: {{website}}' },
+  custom: { label: 'Custom message', body: '' }
+};
+
+function $(id) { return document.getElementById(id); }
+async function api(action, params) {
+  var user = auth.currentUser; if (!user) throw new Error('Not signed in');
+  var token = await user.getIdToken();
+  var res = await fetch('/api/comms', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(Object.assign({ action: action }, params || {})) });
+  var data = {}; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+  return data;
+}
+function showTab(t) {
+  ['contacts', 'compose', 'campaigns', 'settings'].forEach(function (n) { $('tab-' + n).classList.toggle('hidden', n !== t); });
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === t); });
+  if (t === 'campaigns') loadCampaigns();
+  if (t === 'compose') updatePreview();
+}
+function segs(c) {
+  var o = Number(c.orderCount || 0), s = Number(c.totalSpent || 0), l = Number(c.lastOrderAt || 0), r = [];
+  if (!o) r.push('no_orders'); if (o === 1) r.push('new'); if (o >= 2) r.push('repeat'); if (s >= 5000) r.push('vip'); if (l && Date.now() - l > 90 * DAY) r.push('lapsed'); return r;
+}
+function consentOf(c) { return (c.consent && c.consent.status) || 'unknown'; }
+function shown() {
+  var q = $('cSearch').value.trim().toLowerCase(), fc = $('fConsent').value, fs = $('fSegment').value;
+  return contacts.filter(function (c) {
+    if (fc !== 'all' && consentOf(c) !== fc) return false;
+    if (fs !== 'all' && segs(c).indexOf(fs) < 0) return false;
+    if (q && (String(c.name || '').toLowerCase().indexOf(q) < 0 && String(c.phone || '').indexOf(q) < 0 && String(c.phoneKey || '').indexOf(q.replace(/\D/g, '')) < 0)) return false;
+    return true;
+  }).sort(function (a, b) { return (b.lastOrderAt || 0) - (a.lastOrderAt || 0); });
+}
+function renderContacts() {
+  var list = shown();
+  $('kTotal').textContent = contacts.length;
+  $('kIn').textContent = contacts.filter(function (c) { return consentOf(c) === 'opted_in'; }).length;
+  $('kOut').textContent = contacts.filter(function (c) { return consentOf(c) === 'opted_out'; }).length;
+  $('countLine').textContent = contacts.length + ' contacts';
+  $('selCount').textContent = Object.keys(selected).length;
+  $('contactList').innerHTML = list.slice(0, 300).map(function (c) {
+    var st = consentOf(c);
+    return '<label class="crow"><input type="checkbox" ' + (selected[c.id] ? 'checked' : '') + ' onchange="toggleSel(\'' + escapeHtml(c.id) + '\',this.checked)">' +
+      '<div class="info"><div class="nm">' + escapeHtml(c.name || 'No name') + '</div><div class="mt">' + escapeHtml(c.phone || '') + ' · ' + Number(c.orderCount || 0) + ' orders · KSH ' + Number(c.totalSpent || 0).toLocaleString() + '</div></div>' +
+      '<span class="pill ' + st + '">' + st.replace('_', ' ') + '</span></label>';
+  }).join('') || '<div class="hint">No contacts match. Use "Sync from orders" or import a CSV.</div>';
+  if (list.length > 300) $('contactList').insertAdjacentHTML('beforeend', '<div class="hint">Showing first 300 of ' + list.length + '. Narrow with search or filters.</div>');
+  var byName = {}; contacts.forEach(function (c) { var n = String(c.name || '').trim().toLowerCase(); if (n) (byName[n] = byName[n] || []).push(c); });
+  var d = Object.keys(byName).filter(function (n) { return byName[n].length > 1; });
+  $('dupList').innerHTML = d.slice(0, 20).map(function (n) { return '<div class="hint"><b>' + escapeHtml(byName[n][0].name) + '</b>: ' + byName[n].map(function (c) { return escapeHtml(c.phone || c.id); }).join(', ') + '</div>'; }).join('') || '<div class="hint">None found.</div>';
+}
+function toggleSel(id, on) { if (on) selected[id] = 1; else delete selected[id]; $('selCount').textContent = Object.keys(selected).length; }
+function selectAllShown() { shown().forEach(function (c) { selected[c.id] = 1; }); renderContacts(); }
+function clearSel() { selected = {}; renderContacts(); }
+
+async function loadContacts() { var r = await api('listContacts'); contacts = r.contacts; renderContacts(); }
+async function syncContacts() {
+  $('consentMsg').textContent = 'Syncing…';
+  try { var r = await api('syncContacts'); $('consentMsg').textContent = 'Synced: ' + r.added + ' new, ' + r.updated + ' updated from ' + r.ordersScanned + ' orders. New contacts start as "unknown" consent.'; await loadContacts(); }
+  catch (e) { $('consentMsg').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+async function applyConsent(status) {
+  var keys = Object.keys(selected); if (!keys.length) { $('consentMsg').textContent = 'Select contacts first.'; return; }
+  var method = $('consentMethod').value.trim();
+  if (status === 'opted_in' && !confirm('Confirm: these ' + keys.length + ' customers agreed to receive promotional messages from Pixel Hub.')) return;
+  try { var r = await api('setConsent', { keys: keys, status: status, method: method }); $('consentMsg').textContent = r.changed + ' updated' + (r.blockedOptOut ? ', ' + r.blockedOptOut + ' skipped (they had opted out)' : '') + '.'; selected = {}; await loadContacts(); }
+  catch (e) { $('consentMsg').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+function csvCell(v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+function download(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; a.click(); }
+function exportContacts() {
+  var rows = [['name', 'phone', 'consent', 'orders', 'total_spent', 'last_order']].concat(shown().map(function (c) { return [c.name, c.phone, consentOf(c), c.orderCount || 0, c.totalSpent || 0, c.lastOrderAt ? new Date(c.lastOrderAt).toISOString().slice(0, 10) : '']; }));
+  download('pixel-hub-contacts.csv', rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n'));
+}
+function parseCsv(t) {
+  var rows = [], row = [], cur = '', q = false;
+  for (var i = 0; i < t.length; i++) { var ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(Boolean)) rows.push(row); row = []; }
+    else cur += ch; }
+  row.push(cur); if (row.some(Boolean)) rows.push(row); return rows;
+}
+async function importCsv(inp) {
+  var f = inp.files[0]; if (!f) return; var t = await f.text(); inp.value = '';
+  var rows = parseCsv(t); if (rows.length < 2) { $('consentMsg').textContent = 'CSV needs a header row and at least one data row.'; return; }
+  var h = rows[0].map(function (x) { return x.trim().toLowerCase(); }), ni = h.indexOf('name'), pi = h.indexOf('phone'), ci = h.indexOf('consent');
+  if (pi < 0) { $('consentMsg').textContent = 'CSV needs a "phone" column (and optional "name", "consent").'; return; }
+  var data = rows.slice(1).map(function (r) { return { name: ni >= 0 ? r[ni] : '', phone: r[pi], consent: ci >= 0 ? r[ci] : '' }; });
+  var declared = ci >= 0 && confirm('Your CSV has a consent column. Only rows saying "yes" will be marked opted in, and only if you confirm those customers really agreed to promotional messages. Press OK to confirm, Cancel to import everyone as "unknown".');
+  try { var r = await api('importContacts', { rows: data, consentDeclared: declared });
+    $('consentMsg').textContent = 'Imported: ' + r.added + ' new, ' + r.updated + ' existing, ' + r.duplicatesInFile + ' duplicates in file merged, ' + r.invalid + ' invalid numbers, ' + r.consentApplied + ' marked opted in' + (r.optOutKept ? ', ' + r.optOutKept + ' kept opted out' : '') + '.'; await loadContacts(); }
+  catch (e) { $('consentMsg').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+
+/* ---------- compose ---------- */
+function fillTemplates() { $('tplSelect').innerHTML = Object.keys(TEMPLATES).map(function (k) { return '<option value="' + k + '">' + TEMPLATES[k].label + '</option>'; }).join(''); loadTemplate(); }
+function loadTemplate() { $('msgBody').value = TEMPLATES[$('tplSelect').value].body; updatePreview(); }
+function renderLocal(body, name) {
+  var wa = settings.whatsappInviteUrl || '', site = settings.websiteUrl || 'https://leyke.co.ke', n = name || 'Customer', first = n.split(/\s+/)[0];
+  var t = body.replace(/\[\s*Customer Name\s*\]/gi, n).replace(/\{\{\s*name\s*\}\}/gi, n).replace(/\{\{\s*firstName\s*\}\}/gi, first).replace(/\{\{\s*website\s*\}\}/gi, site).replace(/\{\{\s*whatsapp\s*\}\}/gi, wa || '⟨WhatsApp link not set⟩');
+  if (!/reply\s+stop/i.test(t)) t += '\nTo stop promotional messages, reply STOP.'; return t;
+}
+function updatePreview() {
+  var sample = contacts.filter(function (c) { return selected[c.id]; })[0] || contacts[0];
+  var t = renderLocal($('msgBody').value, sample && sample.name);
+  $('preview').textContent = t;
+  var gsm = /^[\x20-\x7E\n£€]*$/.test(t), single = gsm ? 160 : 70, multi = gsm ? 153 : 67, n = t.length <= single ? 1 : Math.ceil(t.length / multi);
+  $('segInfo').textContent = t.length + ' characters · about ' + n + ' SMS per customer' + ((settings.whatsappInviteUrl || !/\{\{\s*whatsapp/i.test($('msgBody').value)) ? '' : ' · set the WhatsApp link in Settings first');
+}
+function eligibleKeys() { return shown().filter(function (c) { return consentOf(c) === 'opted_in'; }).map(function (c) { return c.id; }); }
+function setAudience(kind) {
+  audience = kind === 'selected' ? Object.keys(selected) : eligibleKeys();
+  var inN = audience.filter(function (k) { var c = contacts.filter(function (x) { return x.id === k; })[0]; return c && consentOf(c) === 'opted_in'; }).length;
+  $('audienceLine').textContent = audience.length + ' chosen · ' + inN + ' have opted in and will receive it' + (audience.length - inN ? ' · ' + (audience.length - inN) + ' will be skipped (no consent)' : '') + '.';
+}
+async function startCampaign() {
+  if (!audience || !audience.length) { $('sendMsg').textContent = 'Choose an audience first.'; return; }
+  var mode = statusInfo && statusInfo.mode;
+  var warn = mode === 'dry_run' ? '\n\nSMS is in DRY-RUN mode: messages will be recorded but NOT sent.' : (mode === 'sandbox' ? '\n\nSANDBOX mode: nothing reaches real phones.' : '');
+  if (!confirm('Send "' + $('campName').value + '" to up to ' + audience.length + ' customers who have opted in?' + warn)) return;
+  $('sendBtn').disabled = true; var msg = $('sendMsg');
+  try {
+    var c = await api('createCampaign', { name: $('campName').value, body: $('msgBody').value, keys: audience });
+    var done = 0, sent = 0, bad = 0, drs = 0, skipped = 0;
+    for (var i = 0; i < audience.length; i += 20) {
+      var r = await api('sendBatch', { campaignId: c.campaignId, keys: audience.slice(i, i + 20) });
+      r.results.forEach(function (x) { done++; if (x.status === 'sent') sent++; else if (x.status === 'dry_run') drs++; else if (x.status === 'failed') bad++; else skipped++; });
+      msg.textContent = 'Progress: ' + done + ' processed…';
+    }
+    await api('closeCampaign', { campaignId: c.campaignId });
+    msg.innerHTML = '<span class="okmsg">Finished: ' + sent + ' accepted by provider, ' + drs + ' dry-run (NOT sent), ' + bad + ' failed, ' + skipped + ' skipped.</span> Delivery status updates arrive later in Campaigns.';
+  } catch (e) { msg.innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+  $('sendBtn').disabled = false;
+}
+async function sendOne() {
+  try { var r = await api('sendOne', { phone: $('oPhone').value, kind: $('oKind').value, body: $('oBody').value });
+    $('oMsg').innerHTML = r.status === 'sent' ? '<span class="okmsg">Accepted by provider.</span>' : r.status === 'dry_run' ? 'Dry-run: recorded, NOT sent.' : '<span class="err">Not sent: ' + escapeHtml(r.reason || r.status) + '</span>'; }
+  catch (e) { $('oMsg').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+
+/* ---------- campaigns ---------- */
+async function loadCampaigns() {
+  $('campDetail').classList.add('hidden');
+  try { var r = await api('listCampaigns');
+    $('campList').innerHTML = r.campaigns.map(function (c) { var k = c.counts || {};
+      return '<div class="crow" style="cursor:pointer" onclick="openCampaign(\'' + escapeHtml(c.id) + '\')"><div class="info"><div class="nm">' + escapeHtml(c.name) + '</div><div class="mt">' + (c.createdAt ? new Date(c.createdAt).toLocaleString() : '') + ' · ' + escapeHtml(c.mode) + ' · ' + escapeHtml(c.status) + '</div></div><div class="mt">' + (k.delivered || 0) + ' delivered · ' + (k.sent || 0) + ' sent · ' + (k.failed || 0) + ' failed · ' + (k.dry_run || 0) + ' dry-run</div></div>'; }).join('') || '<div class="hint">No campaigns yet.</div>';
+  } catch (e) { $('campList').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+async function openCampaign(id) {
+  var r = await api('campaignDetail', { campaignId: id }), k = r.campaign.counts || {}, el = $('campDetail');
+  var failed = r.messages.filter(function (m) { return m.status === 'failed' || m.status === 'skipped'; });
+  window._failedRows = failed;
+  el.classList.remove('hidden');
+  el.innerHTML = '<h2>' + escapeHtml(r.campaign.name) + '</h2><div class="kpis"><div><b>' + (k.targeted || 0) + '</b><span>Targeted</span></div><div><b>' + ((k.sent || 0) + (k.delivered || 0)) + '</b><span>Accepted</span></div><div><b>' + (k.delivered || 0) + '</b><span>Delivered</span></div><div><b>' + (k.failed || 0) + '</b><span>Failed</span></div><div><b>' + (k.dry_run || 0) + '</b><span>Dry-run</span></div><div><b>' + (k.skipped || 0) + '</b><span>Skipped</span></div></div>' +
+    '<div class="bar"><button class="secondary" onclick="exportFailed()">Export failed / skipped CSV</button><button class="secondary" onclick="loadCampaigns()">Back</button></div>' +
+    failed.map(function (m) { return '<div class="crow"><div class="info"><div class="nm">' + escapeHtml(m.phone || m.contactKey) + '</div><div class="mt">' + escapeHtml(m.status) + ' · ' + escapeHtml(m.failureReason || '') + '</div></div></div>'; }).join('');
+}
+function exportFailed() { var rows = [['phone', 'status', 'reason']].concat((window._failedRows || []).map(function (m) { return [m.phone, m.status, m.failureReason]; })); download('failed-messages.csv', rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n')); }
+
+/* ---------- settings ---------- */
+function applyStatus() {
+  var s = statusInfo, b = $('statusBanner');
+  if (s.mode === 'live' && s.configured) { b.className = 'banner ok'; b.textContent = 'SMS is LIVE through Africa\u2019s Talking. Messages go to real phones.'; }
+  else if (s.mode === 'sandbox' && s.configured) { b.className = 'banner warn'; b.textContent = 'SANDBOX mode: Africa\u2019s Talking test environment. Nothing reaches real phones.'; }
+  else if (s.mode === 'dry_run') { b.className = 'banner warn'; b.textContent = 'DRY-RUN mode: messages are recorded but NOT sent. Set SMS_MODE, AT_USERNAME and AT_API_KEY in Vercel to go live (see ENVIRONMENT.md).'; }
+  else { b.className = 'banner warn'; b.textContent = 'SMS provider credentials are missing: sending will fail until AT_USERNAME and AT_API_KEY are set in Vercel.'; }
+  $('provInfo').innerHTML = 'Mode: <b>' + escapeHtml(s.mode) + '</b> · credentials: <b>' + (s.configured ? 'set' : 'missing') + '</b> · sender ID: <b>' + (s.senderIdSet ? 'set' : 'not set') + '</b> · webhook secret: <b>' + (s.webhookSecretSet ? 'set' : 'missing') + '</b><br>Reply-STOP only works if your Africa\u2019s Talking number/shortcode accepts incoming messages. With a one-way alphanumeric sender ID, customers cannot reply, so also record opt-outs manually here.';
+  $('sWa').value = s.settings.whatsappInviteUrl || ''; $('sSite').value = s.settings.websiteUrl || '';
+}
+async function saveSettings() {
+  try { settings = await api('saveSettings', { whatsappInviteUrl: $('sWa').value, websiteUrl: $('sSite').value }); $('sMsg').innerHTML = '<span class="okmsg">Saved.</span>'; updatePreview(); }
+  catch (e) { $('sMsg').innerHTML = '<span class="err">' + escapeHtml(e.message) + '</span>'; }
+}
+function copyJoin() { if (!settings.whatsappInviteUrl) { $('sMsg').textContent = 'Save a WhatsApp invitation link first.'; return; } navigator.clipboard.writeText(settings.whatsappInviteUrl).then(function () { $('sMsg').textContent = 'Copied.'; }); }
+function shareWa() { if (!settings.whatsappInviteUrl) { $('sMsg').textContent = 'Save a WhatsApp invitation link first.'; return; } window.open('https://wa.me/?text=' + encodeURIComponent('Join the Pixel Hub community: ' + settings.whatsappInviteUrl + '\nShop: ' + (settings.websiteUrl || 'https://leyke.co.ke')), '_blank', 'noopener'); }
+
+async function boot() {
+  try { statusInfo = await api('status'); settings = statusInfo.settings; applyStatus(); fillTemplates(); await loadContacts(); }
+  catch (e) { $('statusBanner').className = 'banner warn'; $('statusBanner').textContent = 'Could not reach the Communication API: ' + e.message + ' (the /api/comms function needs FIREBASE_SERVICE_ACCOUNT in Vercel).'; }
+}
+auth.onAuthStateChanged(async function (user) {
+  if (!user) { $('loginSection').classList.remove('hidden'); $('mainSection').classList.add('hidden'); return; }
+  try {
+    var snap = await db.collection('workers').doc(user.uid).get();
+    if (!snap.exists || (snap.data().role !== 'owner' && snap.data().role !== 'admin')) { await auth.signOut(); $('loginMsg').textContent = 'This account is not an owner or admin account'; return; }
+    $('loginSection').classList.add('hidden'); $('mainSection').classList.remove('hidden'); boot();
+  } catch (e) { await auth.signOut(); $('loginMsg').textContent = 'Could not verify account'; }
+});
+async function doLogin() {
+  $('loginMsg').textContent = '';
+  var e = $('aEmail').value.trim(), p = $('aPass').value; if (!e || !p) { $('loginMsg').textContent = 'Enter email and password'; return; }
+  try { await auth.signInWithEmailAndPassword(e, p); } catch (x) { $('loginMsg').textContent = x.message; }
+}
+</script>
+</body>
+</html>

@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Customs — Batch 2 Pricing</title>
+<title>Pixel Hub — Batch 2 Pricing</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap');
 :root{--ink:#111114;--surface:#1C1C21;--surface2:#232329;--hot:#FF2E63;--volt:#C6FF3D;--sky:#29D3F5;--gold:#D4AF37;--line:rgba(255,255,255,0.08);--text:#EDEDEF;--muted:#8A8A93;}
 *{box-sizing:border-box}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--text);padding:16px;max-width:640px;margin:0 auto}
@@ -24,14 +23,18 @@ input:focus{outline:none;border-color:var(--gold)}
 button{width:100%;padding:14px;border-radius:10px;border:none;background:var(--hot);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;margin-top:10px}
 button:active{transform:scale(0.98)}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/icons.css">
 </head>
 <body>
-<h1>👑 BATCH 2 PRICING</h1>
+<h1> BATCH 2 PRICING</h1>
 <p class="sub">Set a retail & wholesale price per category, then download the CSV — ready to drop straight into Admin → Bulk Import.</p>
 <div id="categories"></div>
 <div class="summary">
   <div class="count" id="totalCount">100 designs</div>
-  <button onclick="downloadCSV()">⬇️ Download Import CSV</button>
+  <button onclick="downloadCSV()">⬇ Download Import CSV</button>
 </div>
 
 <script>
@@ -134,7 +137,7 @@ function downloadCSV() {
   var blob = new Blob([rows.join('\n')], { type: 'text/csv' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'elite-customs-batch2-import.csv';
+  a.download = 'pixel-hub-batch2-import.csv';
   document.body.appendChild(a);
   a.click();
   a.remove();

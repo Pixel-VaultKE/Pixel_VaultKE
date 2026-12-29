@@ -1,0 +1,117 @@
+TEST EVIDENCE — generated 2026-12-22T23:29:43Z in the delivery sandbox. Levels: 1 static, 2 unit/mock, 3 browser(mocked backend). Levels 4-6 NOT RUN.
+
+=== L2/before-fix: artworkUrl validation, code from main (a77936a) ===
+--- /tmp/co_main.js
+ACCEPTED <- https://x" onmouseover="alert(document.cookie)
+ACCEPTED <- https://a b
+ACCEPTED <- https://a/<script>
+ACCEPTED <- https://res.cloudinary.com/demo/image/upload/v1/a.png
+--- api/createOrder.js
+rejected <- https://x" onmouseover="alert(document.cookie)
+rejected <- https://a b
+rejected <- https://a/<script>
+ACCEPTED <- https://res.cloudinary.com/demo/image/upload/v1/a.png
+
+=== L2: node --test (npm run test:api) ===
+# Subtest: GET rejected
+ok 1 - GET rejected
+# Subtest: no token -> 401
+ok 2 - no token -> 401
+# Subtest: forged/expired token -> 401
+ok 3 - forged/expired token -> 401
+# Subtest: token revocation is checked
+ok 4 - token revocation is checked
+# Subtest: role worker -> 403
+ok 5 - role worker -> 403
+# Subtest: role customer -> 403
+ok 6 - role customer -> 403
+# Subtest: role trial -> 403
+ok 7 - role trial -> 403
+# Subtest: role null -> 403
+ok 8 - role null -> 403
+# Subtest: unknown / prototype actions -> 400
+ok 9 - unknown / prototype actions -> 400
+# Subtest: malformed body does not crash
+ok 10 - malformed body does not crash
+# Subtest: rate limit kicks in after 60 calls/min
+ok 11 - rate limit kicks in after 60 calls/min
+# Subtest: webhook: unconfigured -> 503, wrong secret -> 401, wrong method -> 405
+ok 12 - webhook: unconfigured -> 503, wrong secret -> 401, wrong method -> 405
+# Subtest: webhook: right secret, unknown type -> 400
+ok 13 - webhook: right secret, unknown type -> 400
+# Subtest: artworkUrl attribute-breakout payloads are neutralised (server + render helper)
+ok 14 - artworkUrl attribute-breakout payloads are neutralised (server + render helper)
+# Subtest: phone normalisation and validation
+ok 15 - phone normalisation and validation
+# Subtest: campaign example message renders, includes STOP footer once
+ok 16 - campaign example message renders, includes STOP footer once
+# Subtest: missing WhatsApp URL refuses to render rather than send a broken placeholder
+ok 17 - missing WhatsApp URL refuses to render rather than send a broken placeholder
+# Subtest: eligibility: promo needs opt-in; opted-out blocks everything
+ok 18 - eligibility: promo needs opt-in; opted-out blocks everything
+# Subtest: STOP detection
+ok 19 - STOP detection
+# Subtest: dry_run never touches the network and is never reported as sent
+ok 20 - dry_run never touches the network and is never reported as sent
+# Subtest: live mode without credentials fails loudly, nothing marked sent
+ok 21 - live mode without credentials fails loudly, nothing marked sent
+# Subtest: live send: provider accept -> sent, reject -> failed, correct request shape
+ok 22 - live send: provider accept -> sent, reject -> failed, correct request shape
+# Subtest: non-consenting and opted-out customers are never messaged
+ok 23 - non-consenting and opted-out customers are never messaged
+# Subtest: consent revoked after campaign creation is re-checked at send time
+ok 24 - consent revoked after campaign creation is re-checked at send time
+# Subtest: retrying a batch never double-sends
+ok 25 - retrying a batch never double-sends
+# Subtest: opt-in requires a recorded method; opt-out cannot be silently reversed
+ok 26 - opt-in requires a recorded method; opt-out cannot be silently reversed
+# Subtest: CSV import: dedupes, rejects invalid, consent only when admin declares it, keeps opt-outs
+ok 27 - CSV import: dedupes, rejects invalid, consent only when admin declares it, keeps opt-outs
+# Subtest: sync from orders creates unknown-consent contacts and never alters existing consent
+ok 28 - sync from orders creates unknown-consent contacts and never alters existing consent
+# Subtest: delivery report updates message and campaign counters; failed report carries reason
+ok 29 - delivery report updates message and campaign counters; failed report carries reason
+# Subtest: inbound STOP opts the customer out (and creates the record if unknown)
+ok 30 - inbound STOP opts the customer out (and creates the record if unknown)
+
+=== L1 static: syntax of server code ===
+ok api/comms-webhook.js
+ok api/comms.js
+ok api/createOrder.js
+ok api/trackOrder.js
+ok lib/comms-admin.js
+ok lib/comms-core.js
+ok lib/comms-service.js
+
+=== L1 static: id/handler preservation vs main ===
+track    PASS
+customer PASS
+admin    PASS
+worker   PASS
+
+=== L1 static: rules diff (production file untouched; proposal separate) ===
+162,163c162,164
+<         ((request.auth.uid == workerId && request.resource.data.role == resource.data.role)
+<          || isOwner());
+---
+>         ((request.auth.uid == workerId
+>           && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'archived', 'active', 'trialAdmin', 'businessId']))
+>          || isOwner());  // PROPOSED: self-update can no longer change privilege/state fields
+188,189c189,190
+<       allow get: if true;
+<       allow list: if isStaff() || request.query.limit <= 20;
+---
+>       allow get: if isStaff();   // PROPOSED: was `if true` (public read of every order)
+>       allow list: if isStaff();  // PROPOSED: was `isStaff() || limit <= 20` (anonymous paging of all orders)
+243a245,246
+>         && request.resource.data.count < 1000000
+>         && counterId.matches('(orderCounter|quoteCounter)(_[0-9]{4})?')  // PROPOSED: no arbitrary counter docs
+
+=== L3 browser (mocked backend): tracking page ===
+390 {"res":"EC-2026-00001 CUSTOMER Sample Customer ITEMS 2× Naruto Sticker Pack STATUS Received — Pending LAST UPDATED 12/23/2026, 2:29:45 AM PAYMENT Total KSH 1,500 Paid KSH 900 Balance KSH 600 PICKUP Pixel Hub, RNG Plaza","directOrdersReads":0,"sw":390,"cw":390} apiCalls 1 errs []
+1280 {"res":"EC-2026-00001 CUSTOMER Sample Customer ITEMS 2× Naruto Sticker Pack STATUS Received — Pending LAST UPDATED 12/23/2026, 2:29:46 AM PAYMENT Total KSH 1,500 Paid KSH 900 Balance KSH 600 PICKUP Pixel Hub, RNG Plaza","directOrdersReads":0,"sw":1280,"cw":1280} apiCalls 1 errs []
+
+=== L2 summary (all unit/mock tests) ===
+# tests 37
+# pass 37
+# fail 0
