@@ -46,7 +46,7 @@ function newErrorRef() { return 'ERR-' + Math.random().toString(36).slice(2, 8).
 
 function cleanArtwork(a) {
   if (!a || typeof a !== 'object') return null;
-  if (typeof a.url !== 'string' || a.url.length === 0 || a.url.length > 500 || a.url.indexOf('https://') !== 0) return null;
+  if (typeof a.url !== 'string' || a.url.length === 0 || a.url.length > 500 || a.url.indexOf('https://') !== 0 || /[\s"'<>`\\]/.test(a.url)) return null;
   return {
     url: a.url,
     filename: typeof a.filename === 'string' ? a.filename.slice(0, 200) : null,
@@ -60,10 +60,11 @@ async function createOrderImpl(data) {
   data = data && typeof data === 'object' ? data : {};
   const customerName = typeof data.customerName === 'string' ? data.customerName.trim() : '';
   const phone = typeof data.phone === 'string' ? data.phone.trim() : '';
-  const phoneKey = typeof data.phoneKey === 'string' ? data.phoneKey.trim().slice(0, 20) : '';
+  // SECURITY: never trust a browser-supplied loyalty key. Derived from the phone number itself (last 9 digits,
+  // the same rule shared.js normalizePhone uses) so one customer cannot claim another's order history.
+  const phoneKey = (String(data.phone || '').replace(/\D/g, '').slice(-9).length === 9) ? String(data.phone).replace(/\D/g, '').slice(-9) : '';
   const email = typeof data.email === 'string' && data.email.trim() ? data.email.trim().slice(0, 150) : null;
   const description = typeof data.description === 'string' ? data.description.slice(0, 2000) : '';
-  const receiptNumber = typeof data.receiptNumber === 'string' ? data.receiptNumber : null;
   // Same sanitiser customer.html already applies, repeated here because the
   // server must not trust the browser. Valid existing QR/marketing values pass
   // through unchanged, so attribution is preserved.
@@ -81,9 +82,6 @@ async function createOrderImpl(data) {
   }
   if (!phone || phone.length >= 30) {
     throw new HttpsError('invalid-argument', 'Enter a valid phone number.');
-  }
-  if (!receiptNumber) {
-    throw new HttpsError('invalid-argument', 'Missing receipt number.');
   }
   if (rawItems.length === 0 || rawItems.length > 50) {
     throw new HttpsError('invalid-argument', 'An order needs 1–50 items.');
@@ -215,7 +213,7 @@ async function createOrderImpl(data) {
   const tipAmount = Math.max(0, Math.min(1000000, Math.round(Number(data.tipAmount) || 0)));
   const total = Math.max(0, subtotal - loyaltyDiscountAmount) + tipAmount;
 
-  const orderRef = await d.db.collection('orders').add({
+  const orderData = {
     customerName: customerName,
     phone: phone,
     phoneKey: phoneKey || null,
@@ -235,16 +233,49 @@ async function createOrderImpl(data) {
     productionStatus: 'new',
     overallStatus: 'open',
     description: description,
-    receiptNumber: receiptNumber,
     source: source,
     artworkUrl: artwork ? artwork.url : null,
     artworkFilename: artwork ? artwork.filename : null,
     artworkSize: artwork ? artwork.size : null,
     artworkUploadedAt: artwork ? artwork.uploadedAt : null,
     createdAt: d.serverTimestamp()
-  });
+  };
 
-  return { orderId: orderRef.id, receiptNumber: receiptNumber, total: total };
+
+  // Duplicate-submission protection: an explicit client key (stable across retries of one checkout) or,
+  // failing that, a content fingerprint valid for a 2-minute window.
+  const crypto = require('crypto');
+  const sha = (x) => crypto.createHash('sha256').update(x).digest('hex');
+  const clientKey = typeof data.idempotencyKey === 'string' && /^[A-Za-z0-9_-]{16,80}$/.test(data.idempotencyKey) ? data.idempotencyKey : null;
+  const fingerprint = [phoneKey || phone, rawItems.map((it) => (it && it.productId ? it.productId + ':' + Number(it.qty || it.quantity || 1) : 'c:' + String(it && it.name || ''))).sort().join(','), description, artwork ? artwork.url : '', Math.floor(Date.now() / 120000)].join('|');
+  const idemId = clientKey ? 'k_' + sha(clientKey) : 'f_' + sha(fingerprint);
+  const year = new Date().getFullYear();
+
+  // Receipt numbers are assigned HERE, inside one transaction with the order write: no browser-controlled
+  // counter, no collisions. Format and legacy-counter continuity are identical to the old customer.html logic.
+  const out = await d.db.runTransaction(async (tx) => {
+    const idemRef = d.db.collection('idempotencyKeys').doc(idemId);
+    const counterRef = d.db.collection('counters').doc('orderCounter_' + year);
+    const legacyRef = d.db.collection('counters').doc('orderCounter');
+    const idem = await tx.get(idemRef);
+    if (idem.exists) return Object.assign({ duplicate: true }, idem.data().result);
+    const cdoc = await tx.get(counterRef);
+    let next = 1, migrateLegacy = false;
+    if (cdoc.exists) next = (cdoc.data().count || 0) + 1;
+    else {
+      const legacyDoc = await tx.get(legacyRef);
+      if (legacyDoc.exists && !legacyDoc.data().migrated) { next = (legacyDoc.data().count || 0) + 1; migrateLegacy = true; }
+    }
+    const receiptNumber = 'EC-' + year + '-' + String(next).padStart(5, '0');   // historical receipt prefix preserved on purpose
+    const orderRef = d.db.collection('orders').doc();
+    tx.set(counterRef, { count: next }, { merge: true });
+    if (migrateLegacy) tx.set(legacyRef, { migrated: true }, { merge: true });
+    tx.set(orderRef, Object.assign({}, orderData, { receiptNumber: receiptNumber }));
+    const result = { orderId: orderRef.id, receiptNumber: receiptNumber, total: total };
+    tx.set(idemRef, { result: result, createdAt: d.serverTimestamp(), expiresAtMs: Date.now() + 7 * 86400000 });
+    return result;
+  });
+  return { orderId: out.orderId, receiptNumber: out.receiptNumber, total: out.total, duplicate: out.duplicate === true };
 }
 
 function send(res, status, body) { res.statusCode = status; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); }
